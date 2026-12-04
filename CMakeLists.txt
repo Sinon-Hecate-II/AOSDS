@@ -470,6 +470,13 @@ if(AWDS_BUILD_BATTLE)
   add_executable(awds_battle_live ports/windows/battle_main.c ports/windows/sdl_runtime.c ports/windows/controller_input.c)
   if(WIN32)
     enable_language(RC)
+    # Embed the game icon in the executable for Explorer and Windows shortcuts.
+    # Explicitly depend on the artwork so icon edits trigger a resource rebuild.
+    set(game_icon_resource "${CMAKE_CURRENT_BINARY_DIR}/game_icon.rc")
+    configure_file(ports/windows/game_icon.rc.in "${game_icon_resource}" @ONLY)
+    set_source_files_properties("${game_icon_resource}" PROPERTIES
+      OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/ports/windows/assets/aosds-game-icon.ico")
+    target_sources(awds_battle_live PRIVATE "${game_icon_resource}")
   endif()
   aosds_version_resource(awds_battle_live "Native game")
   target_link_libraries(awds_battle_live PRIVATE awds_battle_runtime ${CMAKE_DL_LIBS})

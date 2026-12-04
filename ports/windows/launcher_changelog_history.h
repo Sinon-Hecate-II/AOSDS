@@ -2,6 +2,10 @@
 #ifndef AWDS_LAUNCHER_CHANGELOG_HISTORY_H
 #define AWDS_LAUNCHER_CHANGELOG_HISTORY_H
 static const wchar_t *const launcher_history_lines[] = {
+ L"Advanced Orbital Strike DS V2.68 \u2014 Native game icon",
+ L"",
+ L"\u2022 Embed the custom AOSDS icon in the Windows game executable.",
+ L"",
  L"Advanced Orbital Strike DS V2.67 \u2014 GitHub release updates",
  L"",
  L"\u2022 Default to the official GitHub release feed and derive the stable update tag from the launcher checkpoint.",

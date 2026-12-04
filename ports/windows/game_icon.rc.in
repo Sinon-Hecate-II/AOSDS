@@ -1,0 +1,2 @@
+// Windows executable icon; the launcher keeps its own artwork.
+101 ICON "@CMAKE_CURRENT_SOURCE_DIR@/ports/windows/assets/aosds-game-icon.ico"

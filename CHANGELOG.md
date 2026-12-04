@@ -1,3 +1,7 @@
+## Advanced Orbital Strike DS V2.68 — Native game icon
+
+- Embed the custom AOSDS icon in the Windows game executable.
+
 ## Advanced Orbital Strike DS V2.67 — GitHub release updates
 
 - Default to the official GitHub release feed and derive the stable update tag from the launcher checkpoint.
