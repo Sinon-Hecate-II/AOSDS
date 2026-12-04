@@ -1,0 +1,1184 @@
+    .text       start:0x02350560 end:0x02367f0c kind:code align:32
+    .rodata     start:0x02367f0c end:0x0236800c kind:rodata align:4
+    .ctor       start:0x0236800c end:0x0236800c kind:rodata align:4
+    .data       start:0x02368020 end:0x0236bb80 kind:data align:32
+    .bss        start:0x0236bb80 end:0x0236bbc0 kind:bss align:32
+
+src/game/ov005/ov005_data_02368288.c:
+    complete
+    .data       start:0x02368288 end:0x02368294
+
+src/game/ov005/ov005_data_02368a08.c:
+    complete
+    .data       start:0x02368a08 end:0x02368a14
+
+src/game/ov005/ov005_data_02369440.c:
+    complete
+    .data       start:0x02369440 end:0x0236944c
+
+src/game/ov005/ov005_data_023694cc.c:
+    complete
+    .data       start:0x023694cc end:0x02369594
+
+src/game/ov005/ov005_data_02369594.c:
+    complete
+    .data       start:0x02369594 end:0x023695a0
+
+src/game/ov005/ov005_data_0236988c.c:
+    complete
+    .data       start:0x0236988c end:0x02369898
+
+src/game/ov005/ov005_data_02369bc8.c:
+    complete
+    .data       start:0x02369bc8 end:0x02369bd4
+
+src/game/ov005/ov005_data_02369bd4.c:
+    complete
+    .data       start:0x02369bd4 end:0x0236a48c
+
+src/game/ov005/ov005_data_0236a624.c:
+    complete
+    .data       start:0x0236a624 end:0x0236a630
+
+src/game/ov005/ov005_data_0236aa80.c:
+    complete
+    .data       start:0x0236aa80 end:0x0236aa8c
+
+src/game/ov005/ov005_data_0236aa8c.c:
+    complete
+    .data       start:0x0236aa8c end:0x0236aaf4
+
+src/game/ov005/ov005_data_0236ae50.c:
+    complete
+    .data       start:0x0236ae50 end:0x0236ae5c
+
+src/game/ov005/sound_room/sound_room_data.c:
+    complete
+    .data       start:0x0236b324 end:0x0236b330
+
+src/game/ov005/shop/shop_data.c:
+    complete
+    .data       start:0x0236b4e0 end:0x0236b4ec
+
+src/game/ov005/shop/shop_data_0236b4ec.c:
+    complete
+    .data       start:0x0236b4ec end:0x0236b5c0
+
+src/game/ov005/shop/shop_data_0236b5c0.c:
+    complete
+    .data       start:0x0236b5c0 end:0x0236bb80
+
+src/game/ov005/func_ov005_02350560.c:
+    complete
+    .text       start:0x02350560 end:0x02350578
+
+src/game/ov005/func_ov005_02350578.c:
+    complete
+    .text       start:0x02350578 end:0x02350588
+
+src/game/ov005/ov005_update_text_prompt_screen.c:
+    complete
+    .text       start:0x02350588 end:0x023507e0
+    .data       start:0x02368020 end:0x02368048
+
+src/game/ov005/ov005_setup_screens_with_affine_bg.c:
+    complete
+    .text       start:0x023507e0 end:0x02350e2c
+
+src/game/ov005/ov005_update_slide_in_text_screen.c:
+    complete
+    .text       start:0x02350e2c end:0x023512dc
+    .data       start:0x02368048 end:0x02368098
+
+src/game/ov005/ov005_setup_screens_with_blend.c:
+    complete
+    .text       start:0x023512dc end:0x02351b50
+    .rodata     start:0x02367f0c end:0x02367f2c
+
+src/game/ov005/ov005_update_scrolling_text_prompt_screen.c:
+    complete
+    .text       start:0x02351b50 end:0x02351dd4
+
+src/game/ov005/ov005_screen_wait_task_then_resume.c:
+    complete
+    .text       start:0x02351dd4 end:0x02351e18
+
+src/game/ov005/ov005_setup_darkened_screens_with_song.c:
+    complete
+    .text       start:0x02351e18 end:0x02352790
+
+src/game/ov005/func_ov005_02352790.c:
+    complete
+    .text       start:0x02352790 end:0x023527bc
+    .bss        start:0x0236bb80 end:0x0236bb84
+
+src/game/ov005/ov005_ripple_release_objects.c:
+    complete
+    .text       start:0x023527bc end:0x02352860
+
+src/game/ov005/ov005_update_affine_bg_screen.c:
+    complete
+    .text       start:0x02352860 end:0x023531d8
+    .data       start:0x02368098 end:0x02368288
+
+src/game/ov005/func_ov005_023531d8.c:
+    complete
+    .text       start:0x023531d8 end:0x023531e4
+
+src/game/ov005/ov005_clear_has_task_b.c:
+    complete
+    .text       start:0x023531e4 end:0x023531f4
+
+src/game/ov005/ov005_set_has_task_b.c:
+    complete
+    .text       start:0x023531f4 end:0x02353204
+
+src/game/ov005/func_ov005_02353204.c:
+    complete
+    .text       start:0x02353204 end:0x02353214
+
+src/game/ov005/func_ov005_02353214.c:
+    complete
+    .text       start:0x02353214 end:0x02353224
+
+src/game/ov005/ov005_ripple_free_buffers.c:
+    complete
+    .text       start:0x02353224 end:0x02353268
+
+src/game/ov005/ov005_update_bg_wave.c:
+    complete
+    .text       start:0x02353268 end:0x02353574
+
+src/game/ov005/func_ov005_02353574.c:
+    complete
+    .text       start:0x02353574 end:0x02353580
+
+src/game/ov005/ov005_ripple_pack_offsets.c:
+    complete
+    .text       start:0x02353580 end:0x023535a4
+
+src/game/ov005/ov005_ripple_add_wave.c:
+    complete
+    .text       start:0x023535a4 end:0x02353618
+
+src/game/ov005/ov005_ripple_fill_offsets.c:
+    complete
+    .text       start:0x02353618 end:0x02353630
+
+src/game/ov005/ov005_ripple_swap_y_buffer.c:
+    complete
+    .text       start:0x02353630 end:0x02353668
+
+src/game/ov005/ov005_ripple_swap_x_buffer.c:
+    complete
+    .text       start:0x02353668 end:0x023536a0
+
+src/game/ov005/func_ov005_023536a0.c:
+    complete
+    .text       start:0x023536a0 end:0x023536a4
+
+src/game/ov005/func_ov005_023536a4.c:
+    complete
+    .text       start:0x023536a4 end:0x023536bc
+
+src/game/ov005/func_ov005_023536bc.c:
+    complete
+    .text       start:0x023536bc end:0x023536d4
+    .data       start:0x02368294 end:0x023683c8
+
+src/game/ov005/func_ov005_023536d4.c:
+    complete
+    .text       start:0x023536d4 end:0x023536e4
+
+src/game/ov005/ov005_update_song_event_script_screen.c:
+    complete
+    .text       start:0x023536e4 end:0x02353a88
+
+src/game/ov005/ov005_set_up_main_screen.c:
+    complete
+    .text       start:0x02353a88 end:0x02353e48
+    .rodata     start:0x02367f2c end:0x02367f4c
+
+src/game/ov005/ov005_update_scrolling_event_script_screen.c:
+    complete
+    .text       start:0x02353e48 end:0x023540bc
+
+src/game/ov005/ov005_setup_main_screen_layers2_and3.c:
+    complete
+    .text       start:0x023540bc end:0x023545c4
+
+src/game/ov005/ov005_update_blend_event_script_screen.c:
+    complete
+    .text       start:0x023545c4 end:0x02354874
+    .data       start:0x023683c8 end:0x02368a08
+
+src/game/ov005/ov005_setup_blend_in_screens_with_song.c:
+    complete
+    .text       start:0x02354874 end:0x023551f8
+
+src/game/ov005/func_ov005_023551f8.c:
+    complete
+    .text       start:0x023551f8 end:0x02355224
+    .bss        start:0x0236bb84 end:0x0236bb88
+
+src/game/ov005/func_ov005_02355224.c:
+    complete
+    .text       start:0x02355224 end:0x02355238
+
+src/game/ov005/func_ov005_02355238.c:
+    complete
+    .text       start:0x02355238 end:0x02355250
+
+src/game/ov005/func_ov005_02355250.c:
+    complete
+    .text       start:0x02355250 end:0x02355268
+
+src/game/ov005/func_ov005_02355268.c:
+    complete
+    .text       start:0x02355268 end:0x02355280
+    .data       start:0x02368a14 end:0x02368b60
+
+src/game/ov005/func_ov005_02355280.c:
+    complete
+    .text       start:0x02355280 end:0x02355290
+
+src/game/ov005/ov005_update_event_script_screen_end_song.c:
+    complete
+    .text       start:0x02355290 end:0x0235560c
+    .data       start:0x02368b60 end:0x02368ca0
+
+src/game/ov005/func_ov005_0235560c.c:
+    complete
+    .text       start:0x0235560c end:0x023559dc
+    .rodata     start:0x02367f4c end:0x02367f6c
+
+src/game/ov005/ov005_update_event_script_screen.c:
+    complete
+    .text       start:0x023559dc end:0x02355bb0
+
+src/game/ov005/func_ov005_02355bb0.c:
+    complete
+    .text       start:0x02355bb0 end:0x02355f80
+
+src/game/ov005/func_ov005_02355f80.c:
+    complete
+    .text       start:0x02355f80 end:0x02356154
+
+src/game/ov005/ov005_setup_main_screen_and_start_song.c:
+    complete
+    .text       start:0x02356154 end:0x02356530
+
+src/game/ov005/ov005_update_event_script_song_screen.c:
+    complete
+    .text       start:0x02356530 end:0x02356768
+    .data       start:0x02368ca0 end:0x02369180
+
+src/game/ov005/func_ov005_02356768.c:
+    complete
+    .text       start:0x02356768 end:0x02356b38
+
+src/game/ov005/ov005_update_blend_event_script_screen_b.c:
+    complete
+    .text       start:0x02356b38 end:0x02356e1c
+    .data       start:0x02369180 end:0x02369440
+
+src/game/ov005/ov005_setup_blend_in_screens_by_difficulty.c:
+    complete
+    .text       start:0x02356e1c end:0x02357804
+
+src/game/ov005/func_ov005_02357804.c:
+    complete
+    .text       start:0x02357804 end:0x02357830
+    .bss        start:0x0236bb88 end:0x0236bb8c
+
+src/game/ov005/func_ov005_02357830.c:
+    complete
+    .text       start:0x02357830 end:0x02357844
+
+src/game/ov005/func_ov005_02357844.c:
+    complete
+    .text       start:0x02357844 end:0x0235785c
+
+src/game/ov005/func_ov005_0235785c.c:
+    complete
+    .text       start:0x0235785c end:0x02357874
+
+src/game/ov005/func_ov005_02357874.c:
+    complete
+    .text       start:0x02357874 end:0x0235788c
+
+src/game/ov005/func_ov005_0235788c.c:
+    complete
+    .text       start:0x0235788c end:0x0235789c
+
+src/game/ov005/ov005_update_message_screen.c:
+    complete
+    .text       start:0x0235789c end:0x02357e0c
+    .data       start:0x0236944c end:0x023694cc
+
+src/game/ov005/ov005_set_up_message_screen.c:
+    complete
+    .text       start:0x02357e0c end:0x02358928
+    .rodata     start:0x02367f6c end:0x02367f8c
+
+src/game/ov005/func_ov005_02358928.c:
+    complete
+    .text       start:0x02358928 end:0x02358954
+    .bss        start:0x0236bb8c end:0x0236bb90
+
+src/game/ov005/func_ov005_02358954.c:
+    complete
+    .text       start:0x02358954 end:0x02358958
+
+src/game/ov005/ov005_message_screen_on_button_confirm.c:
+    complete
+    .text       start:0x02358958 end:0x02358970
+
+src/game/ov005/func_ov005_02358970.c:
+    complete
+    .text       start:0x02358970 end:0x02358988
+
+src/game/ov005/ov005_screen_end_set_flag57.c:
+    complete
+    .text       start:0x02358988 end:0x023589b0
+
+src/game/ov005/ov005_update_timed_screen.c:
+    complete
+    .text       start:0x023589b0 end:0x02358cb8
+
+src/game/ov005/ov005_set_up_main_screen_layer2.c:
+    complete
+    .text       start:0x02358cb8 end:0x02359034
+    .rodata     start:0x02367f8c end:0x02367fac
+
+src/game/ov005/ov005_update_staff_credits_screen.c:
+    complete
+    .text       start:0x02359034 end:0x023598e8
+
+src/game/ov005/ov005_skip_on_input.c:
+    complete
+    .text       start:0x023598e8 end:0x02359a6c
+
+src/game/ov005/ov005_set_up_staff_credits_screen.c:
+    complete
+    .text       start:0x02359a6c end:0x0235a2d0
+
+src/game/ov005/ov005_screen_alloc_large_work.c:
+    complete
+    .text       start:0x0235a2d0 end:0x0235a30c
+    .bss        start:0x0236bb90 end:0x0236bb94
+
+src/game/ov005/func_ov005_0235a30c.c:
+    complete
+    .text       start:0x0235a30c end:0x0235a320
+
+src/game/ov005/ov005_scroll_staff_credits_background.c:
+    complete
+    .text       start:0x0235a320 end:0x0235a560
+
+src/game/ov005/ov005_screen_load_palettes.c:
+    complete
+    .text       start:0x0235a560 end:0x0235a6c4
+
+src/game/ov005/ov005_work_copy_palette_set.c:
+    complete
+    .text       start:0x0235a6c4 end:0x0235a81c
+
+src/game/ov005/func_ov005_0235a81c.c:
+    complete
+    .text       start:0x0235a81c end:0x0235a82c
+
+src/game/ov005/ov005_screen_start_palette_task.c:
+    complete
+    .text       start:0x0235a82c end:0x0235a874
+
+src/game/ov005/ov005_slide_start_entry_b.c:
+    complete
+    .text       start:0x0235a874 end:0x0235a900
+
+src/game/ov005/ov005_slide_start_entry_a.c:
+    complete
+    .text       start:0x0235a900 end:0x0235a98c
+
+src/game/ov005/ov005_slide_update.c:
+    complete
+    .text       start:0x0235a98c end:0x0235aa54
+
+src/game/ov005/ov005_create_entry_task.c:
+    complete
+    .text       start:0x0235aa54 end:0x0235aa98
+    .data       start:0x023695a0 end:0x0236988c
+
+src/game/ov005/ov005_entry_wait_then_turn.c:
+    complete
+    .text       start:0x0235aa98 end:0x0235abcc
+
+src/game/ov005/func_ov005_0235abcc.c:
+    complete
+    .text       start:0x0235abcc end:0x0235abe4
+
+src/game/ov005/func_ov005_0235abe4.c:
+    complete
+    .text       start:0x0235abe4 end:0x0235abfc
+
+src/game/ov005/ov005_destroy_entry_tasks.c:
+    complete
+    .text       start:0x0235abfc end:0x0235ac48
+
+src/game/ov005/ov005_slide_start_all.c:
+    complete
+    .text       start:0x0235ac48 end:0x0235accc
+
+src/game/ov005/ov005_create_entry_tasks.c:
+    complete
+    .text       start:0x0235accc end:0x0235ad30
+
+src/game/ov005/func_ov005_0235ad30.c:
+    complete
+    .text       start:0x0235ad30 end:0x0235ad48
+
+src/game/ov005/func_ov005_0235ad48.c:
+    complete
+    .text       start:0x0235ad48 end:0x0235ad60
+
+src/game/ov005/func_ov005_0235ad60.c:
+    complete
+    .text       start:0x0235ad60 end:0x0235ad90
+
+src/game/ov005/ov005_queue_entry_sprites.c:
+    complete
+    .text       start:0x0235ad90 end:0x0235ae34
+
+src/game/ov005/ov005_queue_sprite_pair.c:
+    complete
+    .text       start:0x0235ae34 end:0x0235aec8
+
+src/game/ov005/ov005_draw_credits_entries_3d.c:
+    complete
+    .text       start:0x0235aec8 end:0x0235b148
+
+src/game/ov005/ov005_send_textured_quad.c:
+    complete
+    .text       start:0x0235b148 end:0x0235b2cc
+
+src/game/ov005/func_ov005_0235b2cc.c:
+    complete
+    .text       start:0x0235b2cc end:0x0235b2f0
+
+src/game/ov005/func_ov005_0235b2f0.c:
+    complete
+    .text       start:0x0235b2f0 end:0x0235b3d4
+    .bss        start:0x0236bb94 end:0x0236bba0
+
+src/game/ov005/ov005_draw_credits_entry_text.c:
+    complete
+    .text       start:0x0235b3d4 end:0x0235b4c0
+
+src/game/ov005/ov005_draw_glyph.c:
+    complete
+    .text       start:0x0235b4c0 end:0x0235b574
+
+src/game/ov005/ov005_upload_tile_buffer.c:
+    complete
+    .text       start:0x0235b574 end:0x0235b5dc
+
+src/game/ov005/ov005_draw_glyph_to_texture.c:
+    complete
+    .text       start:0x0235b5dc end:0x0235b698
+
+src/game/ov005/ov005_char_to_glyph_index.c:
+    complete
+    .text       start:0x0235b698 end:0x0235b6ec
+
+src/game/ov005/ov005_init_centered_entries.c:
+    complete
+    .text       start:0x0235b6ec end:0x0235b754
+
+src/game/ov005/ov005_load_credits_page.c:
+    complete
+    .text       start:0x0235b754 end:0x0235b8ec
+
+src/game/ov005/ov005_screen_init3d_and_entries.c:
+    complete
+    .text       start:0x0235b8ec end:0x0235bab4
+    .data       start:0x02369898 end:0x02369bc8
+
+src/game/ov005/func_ov005_0235bab4.c:
+    complete
+    .text       start:0x0235bab4 end:0x0235bab8
+
+src/game/ov005/func_ov005_0235bab8.c:
+    complete
+    .text       start:0x0235bab8 end:0x0235bad0
+
+src/game/ov005/func_ov005_0235bad0.c:
+    complete
+    .text       start:0x0235bad0 end:0x0235bae0
+
+src/game/ov005/ov005_update_co_list_screen.c:
+    complete
+    .text       start:0x0235bae0 end:0x0235c4cc
+    .data       start:0x0236a48c end:0x0236a4b0
+
+src/game/ov005/ov005_set_up_co_list_screen.c:
+    complete
+    .text       start:0x0235c4cc end:0x0235cc18
+
+src/game/ov005/ov005_alloc_co_list_work.c:
+    complete
+    .text       start:0x0235cc18 end:0x0235cc48
+    .bss        start:0x0236bba0 end:0x0236bba4
+
+src/game/ov005/ov005_find_saved_co_list_entry.c:
+    complete
+    .text       start:0x0235cc48 end:0x0235cc80
+
+src/game/ov005/ov005_save_co_list_entry.c:
+    complete
+    .text       start:0x0235cc80 end:0x0235cc9c
+
+src/game/ov005/ov005_enable_co_list_touch.c:
+    complete
+    .text       start:0x0235cc9c end:0x0235cce8
+
+src/game/ov005/ov005_disable_co_list_touch.c:
+    complete
+    .text       start:0x0235cce8 end:0x0235cd34
+
+src/game/ov005/ov005_clear_co_list_touch_flags.c:
+    complete
+    .text       start:0x0235cd34 end:0x0235cd50
+
+src/game/ov005/ov005_remove_scroll_buttons.c:
+    complete
+    .text       start:0x0235cd50 end:0x0235cddc
+
+src/game/ov005/ov005_update_scroll_buttons.c:
+    complete
+    .text       start:0x0235cddc end:0x0235cee4
+    .data       start:0x0236a4b0 end:0x0236a4d8
+
+src/game/ov005/func_ov005_0235cee4.c:
+    complete
+    .text       start:0x0235cee4 end:0x0235cf0c
+
+src/game/ov005/ov005_set_scroll_speed_minus_on_touch.c:
+    complete
+    .text       start:0x0235cf0c end:0x0235cf38
+
+src/game/ov005/ov005_add_co_list_buttons.c:
+    complete
+    .text       start:0x0235cf38 end:0x0235d0f4
+    .data       start:0x0236a4d8 end:0x0236a528
+
+src/game/ov005/ov005_select_co_list_entry.c:
+    complete
+    .text       start:0x0235d0f4 end:0x0235d13c
+
+src/game/ov005/func_ov005_0235d13c.c:
+    complete
+    .text       start:0x0235d13c end:0x0235d154
+
+src/game/ov005/ov005_move_co_list_cursor.c:
+    complete
+    .text       start:0x0235d154 end:0x0235d344
+
+src/game/ov005/ov005_move_co_list_cursor_vertical.c:
+    complete
+    .text       start:0x0235d344 end:0x0235d430
+
+src/game/ov005/ov005_find_co_list_entry_near_row.c:
+    complete
+    .text       start:0x0235d430 end:0x0235d4fc
+
+src/game/ov005/ov005_is_co_list_entry_active.c:
+    complete
+    .text       start:0x0235d4fc end:0x0235d514
+
+src/game/ov005/ov005_get_co_list_entry_name.c:
+    complete
+    .text       start:0x0235d514 end:0x0235d56c
+
+src/game/ov005/ov005_find_co_list_entry_at.c:
+    complete
+    .text       start:0x0235d56c end:0x0235d5bc
+
+src/game/ov005/ov005_get_co_list_entry_row.c:
+    complete
+    .text       start:0x0235d5bc end:0x0235d5cc
+
+src/game/ov005/ov005_get_co_list_entry_column.c:
+    complete
+    .text       start:0x0235d5cc end:0x0235d5dc
+
+src/game/ov005/ov005_get_cursor_ranges.c:
+    complete
+    .text       start:0x0235d5dc end:0x0235d674
+
+src/game/ov005/ov005_add_state_screen_buttons.c:
+    complete
+    .text       start:0x0235d674 end:0x0235d6fc
+    .data       start:0x0236a528 end:0x0236a624
+
+src/game/ov005/func_ov005_0235d6fc.c:
+    complete
+    .text       start:0x0235d6fc end:0x0235d714
+
+src/game/ov005/func_ov005_0235d714.c:
+    complete
+    .text       start:0x0235d714 end:0x0235d72c
+
+src/game/ov005/func_ov005_0235d72c.c:
+    complete
+    .text       start:0x0235d72c end:0x0235d744
+
+src/game/ov005/ov005_free_state_work.c:
+    complete
+    .text       start:0x0235d744 end:0x0235d780
+
+src/game/ov005/ov005_update_state_screen.c:
+    complete
+    .text       start:0x0235d780 end:0x0235e380
+    .data       start:0x0236a630 end:0x0236a65c
+
+src/game/ov005/ov005_set_up_state_screen.c:
+    complete
+    .text       start:0x0235e380 end:0x0235ea58
+
+src/game/ov005/ov005_alloc_state_work.c:
+    complete
+    .text       start:0x0235ea58 end:0x0235ea90
+    .bss        start:0x0236bba4 end:0x0236bba8
+
+src/game/ov005/ov005_remove_state_screen_arrows.c:
+    complete
+    .text       start:0x0235ea90 end:0x0235eb1c
+
+src/game/ov005/ov005_update_state_screen_buttons.c:
+    complete
+    .text       start:0x0235eb1c end:0x0235ec40
+    .data       start:0x0236a65c end:0x0236a74c
+
+src/game/ov005/func_ov005_0235ec40.c:
+    complete
+    .text       start:0x0235ec40 end:0x0235ec60
+
+src/game/ov005/ov005_run_state.c:
+    complete
+    .text       start:0x0235ec60 end:0x0235eca0
+
+src/game/ov005/ov005_state_is_enabled.c:
+    complete
+    .text       start:0x0235eca0 end:0x0235ecc4
+
+src/game/ov005/ov005_init_state_work.c:
+    complete
+    .text       start:0x0235ecc4 end:0x0235ed38
+    .data       start:0x0236a74c end:0x0236aa80
+
+src/game/ov005/ov005_state_show_total_rank_wall.c:
+    complete
+    .text       start:0x0235ed38 end:0x0235f9f4
+    .rodata     start:0x02367fac end:0x02367fcc
+
+src/game/ov005/ov005_state_show_layer2_picture.c:
+    complete
+    .text       start:0x0235f9f4 end:0x02360604
+    .data       start:0x0236aaf4 end:0x0236ab34
+
+src/game/ov005/ov005_state_show_layer2_picture_a.c:
+    complete
+    .text       start:0x02360604 end:0x02360fec
+    .data       start:0x0236ab34 end:0x0236ab60
+
+src/game/ov005/ov005_state_show_layer2_both_screens.c:
+    complete
+    .text       start:0x02360fec end:0x02361344
+    .data       start:0x0236ab60 end:0x0236ab6c
+
+src/game/ov005/ov005_state_show_picture.c:
+    complete
+    .text       start:0x02361344 end:0x02361484
+
+src/game/ov005/ov005_update_right_touched.c:
+    complete
+    .text       start:0x02361484 end:0x023614b4
+
+src/game/ov005/ov005_update_left_touched.c:
+    complete
+    .text       start:0x023614b4 end:0x023614e4
+
+src/game/ov005/ov005_state_screen_on_next_touched.c:
+    complete
+    .text       start:0x023614e4 end:0x023614fc
+
+src/game/ov005/ov005_state_screen_on_prev_touched.c:
+    complete
+    .text       start:0x023614fc end:0x02361514
+
+src/game/ov005/ov005_state_screen_on_b_touched.c:
+    complete
+    .text       start:0x02361514 end:0x0236152c
+
+src/game/ov005/ov005_state_screen_on_r_touched.c:
+    complete
+    .text       start:0x0236152c end:0x02361544
+
+src/game/ov005/func_ov005_02361544.c:
+    complete
+    .text       start:0x02361544 end:0x0236155c
+
+src/game/ov005/ov005_free_co_screen_work.c:
+    complete
+    .text       start:0x0236155c end:0x02361598
+
+src/game/ov005/ov005_update_co_screen.c:
+    complete
+    .text       start:0x02361598 end:0x02362118
+    .rodata     start:0x02367fcc end:0x02367fec
+
+src/game/ov005/ov005_init_co_screen.c:
+    complete
+    .text       start:0x02362118 end:0x02362618
+    .data       start:0x0236ab6c end:0x0236ab84
+
+src/game/ov005/func_ov005_02362618.c:
+    complete
+    .text       start:0x02362618 end:0x02362644
+    .bss        start:0x0236bba8 end:0x0236bbac
+
+src/game/ov005/ov005_update_co_picture.c:
+    complete
+    .text       start:0x02362644 end:0x0236279c
+
+src/game/ov005/func_ov005_0236279c.c:
+    complete
+    .text       start:0x0236279c end:0x023627a8
+
+src/game/ov005/ov005_read_co_palette_variant.c:
+    complete
+    .text       start:0x023627a8 end:0x023627e4
+
+src/game/ov005/ov005_draw_co_grid_row_icon.c:
+    complete
+    .text       start:0x023627e4 end:0x02362914
+
+src/game/ov005/ov005_unpack_co_screen_picture.c:
+    complete
+    .text       start:0x02362914 end:0x0236297c
+
+src/game/ov005/ov005_queue_co_sprite_on_both_screens.c:
+    complete
+    .text       start:0x0236297c end:0x02362a54
+
+src/game/ov005/ov005_copy_co_palette_to_both_screens.c:
+    complete
+    .text       start:0x02362a54 end:0x02362b00
+
+src/game/ov005/ov005_load_co_graphics_to_both_screens.c:
+    complete
+    .text       start:0x02362b00 end:0x02362bbc
+
+src/game/ov005/ov005_find_co_grid_cell.c:
+    complete
+    .text       start:0x02362bbc end:0x02362bf0
+
+src/game/ov005/func_ov005_02362bf0.c:
+    complete
+    .text       start:0x02362bf0 end:0x02362bfc
+
+src/game/ov005/ov005_add_co_palette_buttons.c:
+    complete
+    .text       start:0x02362bfc end:0x02362cb4
+
+src/game/ov005/ov005_init_co_palette_buttons.c:
+    complete
+    .text       start:0x02362cb4 end:0x02362cf8
+
+src/game/ov005/func_ov005_02362cf8.c:
+    complete
+    .text       start:0x02362cf8 end:0x02362d68
+    .data       start:0x0236ab84 end:0x0236abac
+
+src/game/ov005/func_ov005_02362d68.c:
+    complete
+    .text       start:0x02362d68 end:0x02362dd8
+
+src/game/ov005/ov005_add_co_grid_buttons.c:
+    complete
+    .text       start:0x02362dd8 end:0x02362ea8
+    .data       start:0x0236abac end:0x0236ae50
+
+src/game/ov005/ov005_draw_co_grid_cells.c:
+    complete
+    .text       start:0x02362ea8 end:0x02363014
+
+src/game/ov005/ov005_load_co_grid_textures.c:
+    complete
+    .text       start:0x02363014 end:0x023630c0
+
+src/game/ov005/ov005_set_co_variant_from_button.c:
+    complete
+    .text       start:0x023630c0 end:0x023630e4
+
+src/game/ov005/ov005_on_co_palette_button_confirm.c:
+    complete
+    .text       start:0x023630e4 end:0x02363110
+
+src/game/ov005/ov005_move_co_palette_cursor.c:
+    complete
+    .text       start:0x02363110 end:0x02363210
+
+src/game/ov005/ov005_on_co_grid_button_select.c:
+    complete
+    .text       start:0x02363210 end:0x02363264
+
+src/game/ov005/ov005_on_co_grid_button_confirm.c:
+    complete
+    .text       start:0x02363264 end:0x0236329c
+
+src/game/ov005/ov005_move_co_grid_cursor.c:
+    complete
+    .text       start:0x0236329c end:0x023634b0
+
+src/game/ov005/func_ov005_023634b0.c:
+    complete
+    .text       start:0x023634b0 end:0x023634c8
+
+src/game/ov005/func_ov005_023634c8.c:
+    complete
+    .text       start:0x023634c8 end:0x023634e0
+
+src/game/ov005/func_ov005_023634e0.c:
+    complete
+    .text       start:0x023634e0 end:0x023634f8
+
+src/game/ov005/sound_room/ov005_sound_room_free_work.c:
+    complete
+    .text       start:0x023634f8 end:0x0236356c
+
+src/game/ov005/sound_room/ov005_update_sound_room.c:
+    complete
+    .text       start:0x0236356c end:0x02363b60
+
+src/game/ov005/sound_room/ov005_set_up_sound_room.c:
+    complete
+    .text       start:0x02363b60 end:0x02364014
+
+src/game/ov005/sound_room/ov005_sound_room_alloc_work.c:
+    complete
+    .text       start:0x02364014 end:0x02364058
+    .bss        start:0x0236bbac end:0x0236bbb0
+
+src/game/ov005/sound_room/ov005_sound_room_cell_changed.c:
+    complete
+    .text       start:0x02364058 end:0x023640a4
+
+src/game/ov005/sound_room/ov005_sound_room_is_music_changing.c:
+    complete
+    .text       start:0x023640a4 end:0x023640b8
+
+src/game/ov005/sound_room/ov005_sound_room_clear_music_request.c:
+    complete
+    .text       start:0x023640b8 end:0x023640d4
+
+src/game/ov005/sound_room/ov005_sound_room_save_cell.c:
+    complete
+    .text       start:0x023640d4 end:0x02364108
+
+src/game/ov005/sound_room/ov005_sound_room_destroy_music_task.c:
+    complete
+    .text       start:0x02364108 end:0x02364124
+
+src/game/ov005/sound_room/ov005_sound_room_start_music_task.c:
+    complete
+    .text       start:0x02364124 end:0x02364170
+
+src/game/ov005/sound_room/ov005_update_music.c:
+    complete
+    .text       start:0x02364170 end:0x02364380
+
+src/game/ov005/func_ov005_02364380.c:
+    complete
+    .text       start:0x02364380 end:0x0236438c
+
+src/game/ov005/sound_room/ov005_sound_room_set_slide_direction.c:
+    complete
+    .text       start:0x0236438c end:0x02364418
+
+src/game/ov005/func_ov005_02364418.c:
+    complete
+    .text       start:0x02364418 end:0x02364428
+
+src/game/ov005/func_ov005_02364428.c:
+    complete
+    .text       start:0x02364428 end:0x0236444c
+
+src/game/ov005/sound_room/ov005_update_page_turn.c:
+    complete
+    .text       start:0x0236444c end:0x023646f8
+
+src/game/ov005/func_ov005_023646f8.c:
+    complete
+    .text       start:0x023646f8 end:0x02364708
+
+src/game/ov005/func_ov005_02364708.c:
+    complete
+    .text       start:0x02364708 end:0x02364718
+
+src/game/ov005/sound_room/ov005_sound_room_start_picture_task.c:
+    complete
+    .text       start:0x02364718 end:0x0236474c
+
+src/game/ov005/sound_room/ov005_update_co_picture_swap.c:
+    complete
+    .text       start:0x0236474c end:0x023648e4
+
+src/game/ov005/sound_room/ov005_sound_room_load_picture_step.c:
+    complete
+    .text       start:0x023648e4 end:0x02364928
+
+src/game/ov005/sound_room/ov005_sound_room_queue_sprite.c:
+    complete
+    .text       start:0x02364928 end:0x023649b0
+
+src/game/ov005/ov005_load_co_picture.c:
+    complete
+    .text       start:0x023649b0 end:0x02364a1c
+
+src/game/ov005/func_ov005_02364a1c.c:
+    complete
+    .text       start:0x02364a1c end:0x02364a2c
+
+src/game/ov005/func_ov005_02364a2c.c:
+    complete
+    .text       start:0x02364a2c end:0x02364a50
+    .data       start:0x0236ae5c end:0x0236af24
+
+src/game/ov005/sound_room/ov005_sound_room_draw_bar_meter.c:
+    complete
+    .text       start:0x02364a50 end:0x02364cd0
+    .rodata     start:0x02367fec end:0x0236800c
+
+src/game/ov005/sound_room/ov005_sound_room_load_layer1_tiles.c:
+    complete
+    .text       start:0x02364cd0 end:0x02364d90
+
+src/game/ov005/sound_room/ov005_sound_room_draw_page_number.c:
+    complete
+    .text       start:0x02364d90 end:0x02364f3c
+
+src/game/ov005/sound_room/ov005_sound_room_load_icons.c:
+    complete
+    .text       start:0x02364f3c end:0x02365010
+
+src/game/ov005/sound_room/ov005_sound_room_add_cell_buttons.c:
+    complete
+    .text       start:0x02365010 end:0x02365100
+
+src/game/ov005/func_ov005_02365100.c:
+    complete
+    .text       start:0x02365100 end:0x02365124
+
+src/game/ov005/sound_room/ov005_update_sound_room_sprites.c:
+    complete
+    .text       start:0x02365124 end:0x023656d8
+
+src/game/ov005/sound_room/ov005_sound_room_load_sprites.c:
+    complete
+    .text       start:0x023656d8 end:0x0236597c
+
+src/game/ov005/sound_room/ov005_sound_room_on_cell_touched.c:
+    complete
+    .text       start:0x0236597c end:0x023659b8
+
+src/game/ov005/func_ov005_023659b8.c:
+    complete
+    .text       start:0x023659b8 end:0x023659dc
+
+src/game/ov005/sound_room/ov005_sound_room_move_cursor_on_keys.c:
+    complete
+    .text       start:0x023659dc end:0x02365a8c
+
+src/game/ov005/sound_room/ov005_sound_room_on_r_touched.c:
+    complete
+    .text       start:0x02365a8c end:0x02365aa4
+
+src/game/ov005/sound_room/ov005_sound_room_on_l_touched.c:
+    complete
+    .text       start:0x02365aa4 end:0x02365abc
+
+src/game/ov005/sound_room/ov005_sound_room_on_x_touched.c:
+    complete
+    .text       start:0x02365abc end:0x02365ad4
+
+src/game/ov005/sound_room/ov005_sound_room_on_a_touched.c:
+    complete
+    .text       start:0x02365ad4 end:0x02365aec
+
+src/game/ov005/sound_room/ov005_sound_room_on_b_touched.c:
+    complete
+    .text       start:0x02365aec end:0x02365b04
+
+src/game/ov005/sound_room/ov005_sound_room_pick_cell_co.c:
+    complete
+    .text       start:0x02365b04 end:0x02365b90
+    .data       start:0x0236af24 end:0x0236b10c
+
+src/game/ov005/sound_room/ov005_sound_room_draw_selected_cell_name.c:
+    complete
+    .text       start:0x02365b90 end:0x02365cec
+
+src/game/ov005/sound_room/ov005_sound_room_draw_cell_names.c:
+    complete
+    .text       start:0x02365cec end:0x02365e90
+
+src/game/ov005/func_ov005_02365e90.c:
+    complete
+    .text       start:0x02365e90 end:0x02365ea8
+    .data       start:0x0236b10c end:0x0236b324
+
+src/game/ov005/func_ov005_02365ea8.c:
+    complete
+    .text       start:0x02365ea8 end:0x02365ec0
+
+src/game/ov005/func_ov005_02365ec0.c:
+    complete
+    .text       start:0x02365ec0 end:0x02365ed0
+
+src/game/ov005/shop/ov005_update_shop_screen.c:
+    complete
+    .text       start:0x02365ed0 end:0x02366b40
+    .data       start:0x0236b330 end:0x0236b38c
+
+src/game/ov005/shop/ov005_set_up_shop_screen.c:
+    complete
+    .text       start:0x02366b40 end:0x02366eec
+
+src/game/ov005/shop/ov005_alloc_shop_work.c:
+    complete
+    .text       start:0x02366eec end:0x02366f28
+    .bss        start:0x0236bbb0 end:0x0236bbb4
+
+src/game/ov005/shop/ov005_update_shop_transition.c:
+    complete
+    .text       start:0x02366f28 end:0x0236701c
+
+src/game/ov005/func_ov005_0236701c.c:
+    complete
+    .text       start:0x0236701c end:0x0236703c
+
+src/game/ov005/func_ov005_0236703c.c:
+    complete
+    .text       start:0x0236703c end:0x0236705c
+
+src/game/ov005/shop/ov005_remove_shop_buttons.c:
+    complete
+    .text       start:0x0236705c end:0x023670f0
+
+src/game/ov005/shop/ov005_add_shop_page_buttons.c:
+    complete
+    .text       start:0x023670f0 end:0x023671f4
+    .data       start:0x0236b38c end:0x0236b498
+
+src/game/ov005/shop/ov005_init_shop_paging.c:
+    complete
+    .text       start:0x023671f4 end:0x02367258
+    .data       start:0x0236b498 end:0x0236b4e0
+
+src/game/ov005/shop/ov005_draw_shop_page_number.c:
+    complete
+    .text       start:0x02367258 end:0x02367420
+
+src/game/ov005/shop/ov005_draw_shop_points.c:
+    complete
+    .text       start:0x02367420 end:0x0236772c
+
+src/game/ov005/shop/ov005_buy_selected_shop_item.c:
+    complete
+    .text       start:0x0236772c end:0x0236775c
+
+src/game/ov005/shop/ov005_draw_shop_page.c:
+    complete
+    .text       start:0x0236775c end:0x02367a60
+
+src/game/ov005/shop/ov005_collect_shop_items.c:
+    complete
+    .text       start:0x02367a60 end:0x02367ad8
+
+src/game/ov005/shop/ov005_load_shop_items.c:
+    complete
+    .text       start:0x02367ad8 end:0x02367b68
+
+src/game/ov005/shop/ov005_copy_shop_item_if_for_sale.c:
+    complete
+    .text       start:0x02367b68 end:0x02367bd0
+
+src/game/ov005/shop/ov005_get_shop_items_from_page.c:
+    complete
+    .text       start:0x02367bd0 end:0x02367be8
+
+src/game/ov005/shop/ov005_get_selected_shop_item_index.c:
+    complete
+    .text       start:0x02367be8 end:0x02367bfc
+
+src/game/ov005/shop/ov005_load_shop_icon.c:
+    complete
+    .text       start:0x02367bfc end:0x02367cac
+
+src/game/ov005/shop/ov005_init_shop_icon_bank.c:
+    complete
+    .text       start:0x02367cac end:0x02367d28
+
+src/game/ov005/shop/ov005_set_shop_cursor_row.c:
+    complete
+    .text       start:0x02367d28 end:0x02367d4c
+
+src/game/ov005/shop/ov005_request_shop_buy.c:
+    complete
+    .text       start:0x02367d4c end:0x02367d70
+
+src/game/ov005/shop/ov005_move_shop_cursor.c:
+    complete
+    .text       start:0x02367d70 end:0x02367e08
+
+src/game/ov005/shop/ov005_request_shop_next_page.c:
+    complete
+    .text       start:0x02367e08 end:0x02367e20
+
+src/game/ov005/shop/ov005_request_shop_prev_page.c:
+    complete
+    .text       start:0x02367e20 end:0x02367e38
+
+src/game/ov005/shop/ov005_request_shop_leave.c:
+    complete
+    .text       start:0x02367e38 end:0x02367e50
+
+src/game/ov005/shop/ov005_is_shop_sold_out.c:
+    complete
+    .text       start:0x02367e50 end:0x02367e70
+
+src/game/ov005/shop/ov005_add_shop_visit.c:
+    complete
+    .text       start:0x02367e70 end:0x02367e8c
+
+src/game/ov005/shop/ov005_get_shop_visits.c:
+    complete
+    .text       start:0x02367e8c end:0x02367e9c
+
+src/game/ov005/shop/ov005_is_shop_script_running.c:
+    complete
+    .text       start:0x02367e9c end:0x02367eac
+    .bss        start:0x0236bbb4 end:0x0236bbb8
+
+src/game/ov005/func_ov005_02367eac.c:
+    complete
+    .text       start:0x02367eac end:0x02367ec0
+
+src/game/ov005/func_ov005_02367ec0.c:
+    complete
+    .text       start:0x02367ec0 end:0x02367edc
+
+src/game/ov005/ov005_start_event_script_task.c:
+    complete
+    .text       start:0x02367edc end:0x02367f0c

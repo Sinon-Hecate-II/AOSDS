@@ -1,0 +1,35 @@
+#include "types.h"
+#include "game/Unk_02080440.h"
+#include "game/weather.h"
+
+BOOL Player_IsInGame(u8 player);
+
+/* Sets how many days a new weather lasts for every player still in the
+ * game: two days for power snow, one for anything else. */
+void Weather_SetDays(int weather) {
+  int days;
+  int player;
+
+  switch (weather) {
+    case WEATHER_SNOW:
+    default:
+      days = 1;
+      break;
+    case WEATHER_RAIN:
+      days = 1;
+      break;
+    case WEATHER_SAND:
+      days = 1;
+      break;
+    case WEATHER_POWER_SNOW:
+      days = 2;
+      break;
+  }
+
+  for (player = 1; player < ARMY_SLOT_COUNT; player++) {
+    if (Player_IsInGame(player)) {
+      data_027c027c->unk_5c[data_027c0284]->weatherDays[player] =
+          (u8)days; /* needed to match: the cast */
+    }
+  }
+}

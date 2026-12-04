@@ -1,0 +1,22 @@
+name: Contributor checks (ROM-free)
+on:
+  pull_request:
+  push:
+permissions:
+  contents: read
+jobs:
+  contributor-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate contributor documentation
+        run: python3 ports/tools/check_contributor_docs.py
+      - name: Configure portable targets only
+        run: >-
+          cmake -S . -B build/core -G Ninja
+          -DAWDS_BUILD_SDL=OFF -DAWDS_BUILD_BATTLE=OFF
+          -DAWDS_BUILD_LAUNCHER=OFF -DAWDS_BUILD_ROM_TESTS=OFF
+      - name: Build
+        run: cmake --build build/core --parallel 2
+      - name: Test
+        run: ctest --test-dir build/core --output-on-failure

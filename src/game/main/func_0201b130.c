@@ -1,0 +1,9 @@
+#include "types.h"
+#include "game/task.h"
+#include "game/song.h"
+
+void func_0201b130(Task* task) {
+  if (Sound_IsSongFadingOut() == FALSE) {
+    task->pc = NULL;
+  }
+}

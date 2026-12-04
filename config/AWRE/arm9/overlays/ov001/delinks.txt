@@ -1,0 +1,452 @@
+    .text       start:0x02350560 end:0x02352290 kind:code align:32
+    .ctor       start:0x02352290 end:0x02352290 kind:rodata align:4
+    .data       start:0x023522a0 end:0x0237a5a0 kind:data align:32
+    .bss        start:0x0237a5a0 end:0x0237a5a0 kind:bss align:32
+
+src/game/ov001/map_scripts/defeat_scripts.c:
+    complete
+    .data       start:0x023522a0 end:0x02352460
+
+src/game/ov001/map_scripts/terms_and_hint_scripts.c:
+    complete
+    .data       start:0x02352460 end:0x02353ba0
+
+src/game/ov001/map_scripts/campaign_0e0_jakes_trial.c:
+    complete
+    .data       start:0x02353ba0 end:0x02354754
+
+src/game/ov001/map_scripts/campaign_0e1_the_new_black.c:
+    complete
+    .data       start:0x02354754 end:0x023554d8
+
+src/game/ov001/map_scripts/campaign_0e2_max_attacks.c:
+    complete
+    .data       start:0x023554d8 end:0x023564b4
+
+src/game/ov001/map_scripts/campaign_0e3_reclaim_the_skies.c:
+    complete
+    .data       start:0x023564b4 end:0x02357068
+
+src/game/ov001/map_scripts/campaign_0e4_neverending_war.c:
+    complete
+    .data       start:0x02357068 end:0x02357e64
+
+src/game/ov001/map_scripts/campaign_0e5_the_ocean_blue.c:
+    complete
+    .data       start:0x02357e64 end:0x02358988
+
+src/game/ov001/map_scripts/campaign_0e6_fog_rolls_in.c:
+    complete
+    .data       start:0x02358988 end:0x0235943c
+
+src/game/ov001/map_scripts/campaign_0e7_tag_battle.c:
+    complete
+    .data       start:0x0235943c end:0x02359f28
+
+src/game/ov001/map_scripts/campaign_0e8_victory_or_death.c:
+    complete
+    .data       start:0x02359f28 end:0x0235b6f4
+
+src/game/ov001/map_scripts/campaign_0e9_black_boats_ahoy.c:
+    complete
+    .data       start:0x0235b6f4 end:0x0235c490
+
+src/game/ov001/map_scripts/campaign_0ea_lightning_strikes.c:
+    complete
+    .data       start:0x0235c490 end:0x0235cf24
+
+src/game/ov001/map_scripts/campaign_0eb_frozen_fortress.c:
+    complete
+    .data       start:0x0235cf24 end:0x0235de50
+
+src/game/ov001/map_scripts/campaign_0ec_verdant_hills.c:
+    complete
+    .data       start:0x0235de50 end:0x0235eacc
+
+src/game/ov001/map_scripts/campaign_0ed_snow_hunters.c:
+    complete
+    .data       start:0x0235eacc end:0x0235fb88
+
+src/game/ov001/map_scripts/campaign_0ee_omens_and_signs.c:
+    complete
+    .data       start:0x0235fb88 end:0x023612a4
+
+src/game/ov001/map_scripts/campaign_0ef_into_the_woods.c:
+    complete
+    .data       start:0x023612a4 end:0x023624a8
+
+src/game/ov001/map_scripts/campaign_0f0_muck_amok.c:
+    complete
+    .data       start:0x023624a8 end:0x02363724
+
+src/game/ov001/map_scripts/campaign_0f1_healing_touch.c:
+    complete
+    .data       start:0x02363724 end:0x02364ad0
+
+src/game/ov001/map_scripts/campaign_0f2_crystal_calamity.c:
+    complete
+    .data       start:0x02364ad0 end:0x0236604c
+
+src/game/ov001/map_scripts/campaign_0f3_dark_ambition.c:
+    complete
+    .data       start:0x0236669c end:0x02368280
+
+src/game/ov001/map_scripts/campaign_0f4_pincer_strike.c:
+    complete
+    .data       start:0x02368280 end:0x02369bac
+
+src/game/ov001/map_scripts/campaign_0f5_ring_of_fire.c:
+    complete
+    .data       start:0x02369bac end:0x0236b5a8
+
+src/game/ov001/map_scripts/campaign_0f6_surrounded.c:
+    complete
+    .data       start:0x0236b5a8 end:0x0236cfb4
+
+src/game/ov001/map_scripts/campaign_0f7_for_the_future.c:
+    complete
+    .data       start:0x0236cfb4 end:0x0236d5b8
+
+src/game/ov001/map_scripts/campaign_0f7_for_the_future_2.c:
+    complete
+    .data       start:0x0236d5b8 end:0x0236d658
+
+src/game/ov001/map_scripts/campaign_0f8_means_to_an_end.c:
+    complete
+    .data       start:0x0236e7c8 end:0x023704fc
+
+src/game/ov001/map_scripts/campaign_0f9_the_long_march.c:
+    complete
+    .data       start:0x023717dc end:0x023721c8
+
+src/game/ov001/map_scripts/campaign_0fa_lashs_test.c:
+    complete
+    .data       start:0x023721c8 end:0x02373264
+
+src/game/ov001/map_scripts/campaign_0fb_spiral_garden.c:
+    complete
+    .data       start:0x02373264 end:0x02374840
+
+src/game/ov001/map_scripts/mission_scripts.c:
+    complete
+    .data       start:0x02374840 end:0x02379290
+
+src/game/ov001/map_scripts/survival_scripts.c:
+    complete
+    .data       start:0x02379290 end:0x0237a5a0
+
+src/game/ov001/map_scripts/campaign_0f2_crystal_calamity_2.c:
+    complete
+    .data       start:0x0236604c end:0x0236669c
+
+src/game/ov001/map_scripts/campaign_0f7_for_the_future_3.c:
+    complete
+    .data       start:0x0236d658 end:0x0236e7c8
+
+src/game/ov001/map_scripts/campaign_0f8_means_to_an_end_2.c:
+    complete
+    .data       start:0x023704fc end:0x023717dc
+
+src/game/ov001/ov001_map_lacks_object_kinds11_to13.c:
+    complete
+    .text       start:0x02350560 end:0x023505c0
+
+src/game/ov001/ov001_map_lacks_object_kind10.c:
+    complete
+    .text       start:0x023505c0 end:0x023505e8
+
+src/game/ov001/ov001_map_lacks_object_kind9.c:
+    complete
+    .text       start:0x023505e8 end:0x02350610
+
+src/game/ov001/ov001_map_lacks_object_kind4.c:
+    complete
+    .text       start:0x02350610 end:0x02350638
+
+src/game/ov001/ov001_acting_unit_dest_x_above7.c:
+    complete
+    .text       start:0x02350638 end:0x0235066c
+
+src/game/ov001/ov001_all_current_player_units_waited.c:
+    complete
+    .text       start:0x0235066c end:0x02350708
+
+src/game/ov001/ov001_all_current_player_units_out_of_fuel.c:
+    complete
+    .text       start:0x02350708 end:0x023507a8
+
+src/game/ov001/ov001_player1_has_no_infantry.c:
+    complete
+    .text       start:0x023507a8 end:0x02350824
+
+src/game/ov001/ov001_infantry_and_apc_waited_and_artillery_has_waited.c:
+    complete
+    .text       start:0x02350824 end:0x02350900
+
+src/game/ov001/func_ov001_02350900.c:
+    complete
+    .text       start:0x02350900 end:0x02350940
+
+src/game/ov001/ov001_rockets_and_missiles_waited_and_anti_air_has_waited.c:
+    complete
+    .text       start:0x02350940 end:0x02350a1c
+
+src/game/ov001/ov001_has_no_ready_ship_or_b_copter.c:
+    complete
+    .text       start:0x02350a1c end:0x02350b28
+
+src/game/ov001/ov001_current_player_has_waited_foot_unit.c:
+    complete
+    .text       start:0x02350b28 end:0x02350be4
+
+src/game/ov001/ov001_player2_has_no_piperunner.c:
+    complete
+    .text       start:0x02350be4 end:0x02350c60
+
+src/game/ov001/ov001_is_move_dest_player1_airport.c:
+    complete
+    .text       start:0x02350c60 end:0x02350cd4
+
+src/game/ov001/ov001_is_kind4_object_count_not4.c:
+    complete
+    .text       start:0x02350cd4 end:0x02350d44
+
+src/game/ov001/func_ov001_02350d44.c:
+    complete
+    .text       start:0x02350d44 end:0x02350d60
+
+src/game/ov001/ov001_has_no_player1_lander.c:
+    complete
+    .text       start:0x02350d60 end:0x02350ddc
+
+src/game/ov001/ov001_is_tile_owned_by_player1_x9y1.c:
+    complete
+    .text       start:0x02350ddc end:0x02350e34
+
+src/game/ov001/func_ov001_02350e34.c:
+    complete
+    .text       start:0x02350e34 end:0x02350e6c
+
+src/game/ov001/ov001_is_tile_owned_by_player1_x7y6.c:
+    complete
+    .text       start:0x02350e6c end:0x02350ec4
+
+src/game/ov001/ov001_is_tile_owned_by_player1_or2_x17y1.c:
+    complete
+    .text       start:0x02350ec4 end:0x02350f28
+
+src/game/ov001/ov001_is_move_dest_com_tower_of_player1_or2.c:
+    complete
+    .text       start:0x02350f28 end:0x02350fa8
+
+src/game/ov001/func_ov001_02350fa8.c:
+    complete
+    .text       start:0x02350fa8 end:0x02350fb8
+
+src/game/ov001/func_ov001_02350fb8.c:
+    complete
+    .text       start:0x02350fb8 end:0x02350ff0
+
+src/game/ov001/ov001_has_no_player3_megatank.c:
+    complete
+    .text       start:0x02350ff0 end:0x0235106c
+
+src/game/ov001/ov001_is_tile_owned_by_player1_x23y14.c:
+    complete
+    .text       start:0x0235106c end:0x023510c4
+
+src/game/ov001/func_ov001_023510c4.c:
+    complete
+    .text       start:0x023510c4 end:0x023510fc
+
+src/game/ov001/ov001_is_full_hp_kind4_object_count_not4.c:
+    complete
+    .text       start:0x023510fc end:0x02351174
+
+src/game/ov001/ov001_has_stealth_low_on_fuel.c:
+    complete
+    .text       start:0x02351174 end:0x02351268
+
+src/game/ov001/ov001_is_acting_stealth_low_on_fuel.c:
+    complete
+    .text       start:0x02351268 end:0x023512ec
+
+src/game/ov001/acting_unit_is_waited_carrier.c:
+    complete
+    .text       start:0x023512ec end:0x02351334
+
+src/game/ov001/ov001_show_low_fuel_stealth.c:
+    complete
+    .text       start:0x02351334 end:0x02351444
+
+src/game/ov001/map_has_oozium_on_marked_tile.c:
+    complete
+    .text       start:0x02351444 end:0x02351538
+
+src/game/ov001/func_ov001_02351538.c:
+    complete
+    .text       start:0x02351538 end:0x02351640
+
+src/game/ov001/func_ov001_02351640.c:
+    complete
+    .text       start:0x02351640 end:0x023516a4
+
+src/game/ov001/func_ov001_023516a4.c:
+    complete
+    .text       start:0x023516a4 end:0x023516b8
+
+src/game/ov001/func_ov001_023516b8.c:
+    complete
+    .text       start:0x023516b8 end:0x023516c8
+
+src/game/ov001/func_ov001_023516c8.c:
+    complete
+    .text       start:0x023516c8 end:0x02351708
+
+src/game/ov001/func_ov001_02351708.c:
+    complete
+    .text       start:0x02351708 end:0x0235172c
+
+src/game/ov001/func_ov001_0235172c.c:
+    complete
+    .text       start:0x0235172c end:0x02351738
+
+src/game/ov001/func_ov001_02351738.c:
+    complete
+    .text       start:0x02351738 end:0x02351744
+
+src/game/ov001/func_ov001_02351744.c:
+    complete
+    .text       start:0x02351744 end:0x023517c4
+
+src/game/ov001/ov001_set_weather_clear.c:
+    complete
+    .text       start:0x023517c4 end:0x023517d4
+
+src/game/ov001/func_ov001_023517d4.c:
+    complete
+    .text       start:0x023517d4 end:0x023517e4
+
+src/game/ov001/func_ov001_023517e4.c:
+    complete
+    .text       start:0x023517e4 end:0x023517f4
+
+src/game/ov001/func_ov001_023517f4.c:
+    complete
+    .text       start:0x023517f4 end:0x02351804
+
+src/game/ov001/func_ov001_02351804.c:
+    complete
+    .text       start:0x02351804 end:0x023518cc
+
+src/game/ov001/map_objects_clear_kind2_variants.c:
+    complete
+    .text       start:0x023518cc end:0x02351988
+
+src/game/ov001/other_map_objects_clear_kind2_variants.c:
+    complete
+    .text       start:0x02351988 end:0x02351a4c
+
+src/game/ov001/func_ov001_02351a4c.c:
+    complete
+    .text       start:0x02351a4c end:0x02351af0
+
+src/game/ov001/func_ov001_02351af0.c:
+    complete
+    .text       start:0x02351af0 end:0x02351b88
+
+src/game/ov001/func_ov001_02351b88.c:
+    complete
+    .text       start:0x02351b88 end:0x02351c58
+
+src/game/ov001/func_ov001_02351c58.c:
+    complete
+    .text       start:0x02351c58 end:0x02351cc8
+
+src/game/ov001/func_ov001_02351cc8.c:
+    complete
+    .text       start:0x02351cc8 end:0x02351d28
+
+src/game/ov001/func_ov001_02351d28.c:
+    complete
+    .text       start:0x02351d28 end:0x02351d3c
+
+src/game/ov001/func_ov001_02351d3c.c:
+    complete
+    .text       start:0x02351d3c end:0x02351d50
+
+src/game/ov001/func_ov001_02351d50.c:
+    complete
+    .text       start:0x02351d50 end:0x02351d74
+
+src/game/ov001/func_ov001_02351d74.c:
+    complete
+    .text       start:0x02351d74 end:0x02351d9c
+
+src/game/ov001/func_ov001_02351d9c.c:
+    complete
+    .text       start:0x02351d9c end:0x02351dc8
+
+src/game/ov001/func_ov001_02351dc8.c:
+    complete
+    .text       start:0x02351dc8 end:0x02351dd8
+
+src/game/ov001/func_ov001_02351dd8.c:
+    complete
+    .text       start:0x02351dd8 end:0x02351de8
+
+src/game/ov001/func_ov001_02351de8.c:
+    complete
+    .text       start:0x02351de8 end:0x02351e04
+
+src/game/ov001/func_ov001_02351e04.c:
+    complete
+    .text       start:0x02351e04 end:0x02351e20
+
+src/game/ov001/func_ov001_02351e20.c:
+    complete
+    .text       start:0x02351e20 end:0x02351e3c
+
+src/game/ov001/ov001_start_unit_task_at15_10.c:
+    complete
+    .text       start:0x02351e3c end:0x02351eb8
+
+src/game/ov001/ov001_start_unit_task_at9_12.c:
+    complete
+    .text       start:0x02351eb8 end:0x02351f34
+
+src/game/ov001/ov001_start_unit_task_at3_10.c:
+    complete
+    .text       start:0x02351f34 end:0x02351fb0
+
+src/game/ov001/ov001_spawn_oozium_at15_10.c:
+    complete
+    .text       start:0x02351fb0 end:0x02351fe4
+
+src/game/ov001/ov001_spawn_oozium_at9_12.c:
+    complete
+    .text       start:0x02351fe4 end:0x02352018
+
+src/game/ov001/ov001_spawn_oozium_at3_10.c:
+    complete
+    .text       start:0x02352018 end:0x0235204c
+
+src/game/ov001/ov001_can_spawn_oozium_at15_10.c:
+    complete
+    .text       start:0x0235204c end:0x023520f8
+
+src/game/ov001/ov001_can_spawn_oozium_at9_12.c:
+    complete
+    .text       start:0x023520f8 end:0x023521a4
+
+src/game/ov001/ov001_can_spawn_oozium_at3_10.c:
+    complete
+    .text       start:0x023521a4 end:0x02352250
+
+src/game/ov001/func_ov001_02352250.c:
+    complete
+    .text       start:0x02352250 end:0x02352280
+
+src/game/ov001/func_ov001_02352280.c:
+    complete
+    .text       start:0x02352280 end:0x02352290

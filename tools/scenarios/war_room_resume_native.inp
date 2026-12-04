@@ -1,0 +1,15 @@
+@ Ov004Task_RunPressStartScreen
++60 press start until MainMenu_Setup
++90 shot menu
++15 press up
++30 shot selected
++15 press a until MainMenu_BuildPage2
++60 shot war-page
++15 press a
++120 shot after-confirm
+@ Game_State15_RunStep within 1200
+expect mem data_02183b08+0x58 u8 == 1
+expect mem data_02183b08+0x1b8 u16 == 0x8b
+expect mem data_02183b08+0x0 u16 == 1
+expect mem data_02183b08+0x2 u16 == 1
++30 shot resumed

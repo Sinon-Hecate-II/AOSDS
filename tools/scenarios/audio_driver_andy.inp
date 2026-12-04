@@ -1,0 +1,19 @@
+@ Ov004Task_RunPressStartScreen
++60 press start until MainMenu_Setup
++60 press right until MainMenu_BuildPage6
++90 hold -
++10 press down
++10 press down
++10 press down
++10 press a
+@ Ov005_SetUpSoundRoom within 3000
++180 hold -
++15 press down
++15 press down
++15 press down
++15 press down
++10 press a
++1200 hold -
++10 press x
++120 hold -
+end

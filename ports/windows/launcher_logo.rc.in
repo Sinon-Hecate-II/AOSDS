@@ -1,0 +1,2 @@
+#include "@CMAKE_CURRENT_SOURCE_DIR@/ports/windows/launcher_logo_resource.h"
+AWDS_LOGO_RESOURCE_ID RCDATA "@CMAKE_CURRENT_SOURCE_DIR@/ports/windows/assets/aosds-logo.png"

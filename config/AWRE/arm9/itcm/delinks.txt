@@ -1,0 +1,462 @@
+    .text       start:0x01ff8000 end:0x01ffde78 kind:code align:32
+    .bss        start:0x01ffde80 end:0x01ffde80 kind:bss align:32
+
+src/game/itcm/oam/oam_get_shape_cells.c:
+    complete
+    .text       start:0x01ff8000 end:0x01ff817c
+
+src/game/itcm/oam/oam_put_flipped_cells.c:
+    complete
+    .text       start:0x01ff817c end:0x01ff8368
+
+src/game/itcm/oam/oam_put_flipped_sprite.c:
+    complete
+    .text       start:0x01ff8368 end:0x01ff8524
+
+src/game/itcm/oam/oam_put_obj_list.c:
+    complete
+    .text       start:0x01ff8524 end:0x01ff85d8
+
+src/game/itcm/oam/oam_put_clipped_cells.c:
+    complete
+    .text       start:0x01ff85d8 end:0x01ff8748
+
+src/game/itcm/oam/oam_put_cells.c:
+    complete
+    .text       start:0x01ff8748 end:0x01ff8850
+
+src/game/itcm/oam/oam_put_sprite.c:
+    complete
+    .text       start:0x01ff8850 end:0x01ff8a00
+
+src/game/itcm/screen/tile_map_add_to_entries.c:
+    complete
+    .text       start:0x01ff8a00 end:0x01ff8a2c
+
+src/game/itcm/screen/bg_fill_rect.c:
+    complete
+    .text       start:0x01ff8a2c end:0x01ff8a98
+
+src/game/itcm/screen/bg_get_map_entry_ptr.c:
+    complete
+    .text       start:0x01ff8a98 end:0x01ff8b18
+
+src/game/itcm/screen/screen_set_layer3_scroll.c:
+    complete
+    .text       start:0x01ff8b18 end:0x01ff8b44
+
+src/game/itcm/screen/screen_set_layer2_scroll.c:
+    complete
+    .text       start:0x01ff8b44 end:0x01ff8b70
+
+src/game/itcm/screen/screen_set_layer1_scroll.c:
+    complete
+    .text       start:0x01ff8b70 end:0x01ff8b9c
+
+src/game/itcm/screen/screen_set_layer0_scroll.c:
+    complete
+    .text       start:0x01ff8b9c end:0x01ff8bc8
+
+src/game/itcm/screen/bg_set_scroll.c:
+    complete
+    .text       start:0x01ff8bc8 end:0x01ff8c1c
+
+src/game/itcm/screen/gfx_clear_layer_blank_tile.c:
+    complete
+    .text       start:0x01ff8c1c end:0x01ff8c84
+
+src/game/itcm/screen/gfx_clear_layer_map.c:
+    complete
+    .text       start:0x01ff8c84 end:0x01ff8d60
+
+src/game/itcm/gfx_request_layer_copy.c:
+    complete
+    .text       start:0x01ff8d60 end:0x01ff8d94
+
+src/game/itcm/screen/gfx_copy_layer_map_to_vram.c:
+    complete
+    .text       start:0x01ff8d94 end:0x01ff8e58
+
+src/game/itcm/screen/gfx_copy_requested_layers.c:
+    complete
+    .text       start:0x01ff8e58 end:0x01ff8ef8
+
+src/game/itcm/screen/screen_is_text_bg.c:
+    complete
+    .text       start:0x01ff8ef8 end:0x01ff8f64
+
+src/game/itcm/screen/screen_panel_h_blank_handlers.c:
+    complete
+    .text       start:0x01ff8f64 end:0x01ff8f6c
+
+src/game/itcm/screen/screen_h_blank_bottom_panel.c:
+    complete
+    .text       start:0x01ff8f6c end:0x01ff9230
+
+src/game/itcm/screen/screen_h_blank_top_panel.c:
+    complete
+    .text       start:0x01ff9230 end:0x01ff94e4
+
+src/game/itcm/func_01ff94e4.c:
+    complete
+    .text       start:0x01ff94e4 end:0x01ff94fc
+
+src/game/itcm/main_loop/func_01ff94fc.c:
+    complete
+    .text       start:0x01ff94fc end:0x01ff9548
+
+src/game/itcm/main_loop/update_sleep.c:
+    complete
+    .text       start:0x01ff9548 end:0x01ff95fc
+
+src/game/itcm/func_01ff95fc.c:
+    complete
+    .text       start:0x01ff95fc end:0x01ff9610
+
+src/game/itcm/func_01ff9610.c:
+    complete
+    .text       start:0x01ff9610 end:0x01ff9624
+
+src/game/itcm/main_loop/check_reset_combo.c:
+    complete
+    .text       start:0x01ff9624 end:0x01ff96b4
+
+src/game/itcm/main_loop/terminate.c:
+    complete
+    .text       start:0x01ff96b4 end:0x01ff9738
+
+src/game/itcm/oam/put_text_char.c:
+    complete
+    .text       start:0x01ff9738 end:0x01ff9a04
+
+src/game/itcm/oam/put_text_tile.c:
+    complete
+    .text       start:0x01ff9a04 end:0x01ff9a3c
+
+src/game/itcm/oam/put_text_string.c:
+    complete
+    .text       start:0x01ff9a3c end:0x01ff9a90
+
+src/game/itcm/screen/copy_bg_buffer.c:
+    complete
+    .text       start:0x01ff9a90 end:0x01ff9ac4
+
+src/game/itcm/func_01ff9ac4.c:
+    complete
+    .text       start:0x01ff9ac4 end:0x01ff9af0
+
+src/game/itcm/screen/number_font_load_high.c:
+    complete
+    .text       start:0x01ff9af0 end:0x01ff9b48
+
+src/game/itcm/screen/number_font_load_low.c:
+    complete
+    .text       start:0x01ff9b48 end:0x01ff9ba0
+
+src/game/itcm/func_01ff9ba0.c:
+    complete
+    .text       start:0x01ff9ba0 end:0x01ff9bb4
+
+src/game/itcm/func_01ff9bb4.c:
+    complete
+    .text       start:0x01ff9bb4 end:0x01ff9bd0
+
+src/game/itcm/main_loop/finish_vblank.c:
+    complete
+    .text       start:0x01ff9bd0 end:0x01ff9c28
+
+src/game/itcm/func_01ff9c28.c:
+    complete
+    .text       start:0x01ff9c28 end:0x01ff9c38
+
+src/game/itcm/func_01ff9c38.c:
+    complete
+    .text       start:0x01ff9c38 end:0x01ff9c48
+
+src/game/itcm/main_loop/set_screen_callback.c:
+    complete
+    .text       start:0x01ff9c48 end:0x01ff9c7c
+
+src/game/itcm/main_loop/main_loop_run_frame.c:
+    complete
+    .text       start:0x01ff9c7c end:0x01ff9eac
+
+src/game/itcm/func_01ff9eac.c:
+    complete
+    .text       start:0x01ff9eac end:0x01ff9ebc
+
+src/game/itcm/func_01ff9ebc.c:
+    complete
+    .text       start:0x01ff9ebc end:0x01ff9ed0
+
+src/game/itcm/func_01ff9ed0.c:
+    complete
+    .text       start:0x01ff9ed0 end:0x01ff9ee4
+
+src/game/itcm/func_01ff9ee4.c:
+    complete
+    .text       start:0x01ff9ee4 end:0x01ff9ef8
+
+src/game/itcm/func_01ff9ef8.c:
+    complete
+    .text       start:0x01ff9ef8 end:0x01ff9f0c
+
+src/game/itcm/func_01ff9f0c.c:
+    complete
+    .text       start:0x01ff9f0c end:0x01ff9f1c
+
+src/game/itcm/func_01ff9f1c.c:
+    complete
+    .text       start:0x01ff9f1c end:0x01ff9f2c
+
+src/game/itcm/func_01ff9f2c.c:
+    complete
+    .text       start:0x01ff9f2c end:0x01ff9f44
+
+src/game/itcm/func_01ff9f44.c:
+    complete
+    .text       start:0x01ff9f44 end:0x01ff9f54
+
+src/game/itcm/func_01ff9f54.c:
+    complete
+    .text       start:0x01ff9f54 end:0x01ff9f64
+
+src/game/itcm/MainLoop_CountFrame.c:
+    complete
+    .text       start:0x01ff9f64 end:0x01ff9f7c
+
+src/game/itcm/main_loop_get_frame_count.c:
+    complete
+    .text       start:0x01ff9f7c end:0x01ff9f8c
+
+src/game/itcm/func_01ff9f8c.c:
+    complete
+    .text       start:0x01ff9f8c end:0x01ff9f9c
+
+src/game/itcm/main_loop/init.c:
+    complete
+    .text       start:0x01ff9f9c end:0x01ff9fd0
+
+src/game/itcm/map/path_reverse.c:
+    complete
+    .text       start:0x01ff9fd0 end:0x01ffa02c
+
+src/game/itcm/range_map/trace_path.c:
+    complete
+    .text       start:0x01ffa02c end:0x01ffa294
+
+src/game/itcm/range_map/set_adjacent_reachable.c:
+    complete
+    .text       start:0x01ffa294 end:0x01ffa380
+
+src/game/itcm/range_map/fill_attack_range.c:
+    complete
+    .text       start:0x01ffa380 end:0x01ffa44c
+
+src/game/itcm/range_map/fill_unit_moves.c:
+    complete
+    .text       start:0x01ffa44c end:0x01ffa488
+
+src/game/itcm/range_map/fill_moves_for_player.c:
+    complete
+    .text       start:0x01ffa488 end:0x01ffa4fc
+
+src/game/itcm/range_map/mark_attack_range.c:
+    complete
+    .text       start:0x01ffa4fc end:0x01ffa610
+
+src/game/itcm/range_map/fill_diamond.c:
+    complete
+    .text       start:0x01ffa610 end:0x01ffa744
+
+src/game/itcm/range_map/mark_direct_attack_range.c:
+    complete
+    .text       start:0x01ffa744 end:0x01ffaa3c
+
+src/game/itcm/range_map/mark_adjacent_tiles.c:
+    complete
+    .text       start:0x01ffaa3c end:0x01ffabcc
+
+src/game/itcm/range_map/fill_row_and_column.c:
+    complete
+    .text       start:0x01ffabcc end:0x01ffaca0
+
+src/game/itcm/range_map/fill_columns_below.c:
+    complete
+    .text       start:0x01ffaca0 end:0x01ffad44
+
+src/game/itcm/range_map/fill_cone.c:
+    complete
+    .text       start:0x01ffad44 end:0x01ffb078
+
+src/game/itcm/range_map/fill_diamond_u16.c:
+    complete
+    .text       start:0x01ffb078 end:0x01ffb200
+
+src/game/itcm/range_map/set_buffer.c:
+    complete
+    .text       start:0x01ffb200 end:0x01ffb2c0
+
+src/game/itcm/range_map/load_move_costs.c:
+    complete
+    .text       start:0x01ffb2c0 end:0x01ffb3a0
+
+src/game/itcm/range_map/fill.c:
+    complete
+    .text       start:0x01ffb3a0 end:0x01ffb448
+
+src/game/itcm/range_map/queue_step.c:
+    complete
+    .text       start:0x01ffb448 end:0x01ffb614
+
+src/game/itcm/range_map/fill_moves.c:
+    complete
+    .text       start:0x01ffb614 end:0x01ffb95c
+
+src/game/itcm/map3d/map3d_tables.c:
+    complete
+    .text       start:0x01ffb95c end:0x01ffbc44
+
+src/game/itcm/map3d/map3d_draw_scrolling_quad.c:
+    complete
+    .text       start:0x01ffbc44 end:0x01ffbda8
+
+src/game/itcm/map3d/map3d_draw_icon.c:
+    complete
+    .text       start:0x01ffbda8 end:0x01ffbf20
+
+src/game/itcm/map3d/map3d_draw_unit_sprite.c:
+    complete
+    .text       start:0x01ffbf20 end:0x01ffc070
+
+src/game/itcm/map3d/map_tile3d_draw_quad_a.c:
+    complete
+    .text       start:0x01ffc070 end:0x01ffc168
+
+src/game/itcm/map3d/map_tile3d_draw_quad_b.c:
+    complete
+    .text       start:0x01ffc168 end:0x01ffc260
+
+src/game/itcm/map3d/map3d_draw_tall_tile.c:
+    complete
+    .text       start:0x01ffc260 end:0x01ffc36c
+
+src/game/itcm/map3d/map3d_draw_tile.c:
+    complete
+    .text       start:0x01ffc36c end:0x01ffc4c8
+
+src/game/itcm/map3d/unit3d_get_texture_offset.c:
+    complete
+    .text       start:0x01ffc4c8 end:0x01ffc4f4
+
+src/game/itcm/map3d/key_icon_get_texture_offset.c:
+    complete
+    .text       start:0x01ffc4f4 end:0x01ffc568
+
+src/game/itcm/map3d/digit3d_get_texture_offset.c:
+    complete
+    .text       start:0x01ffc568 end:0x01ffc578
+
+src/game/itcm/map3d/map_tile3d_get_texture_offset.c:
+    complete
+    .text       start:0x01ffc578 end:0x01ffc5b8
+
+src/game/itcm/map3d/map_tile3d_get_image_scale.c:
+    complete
+    .text       start:0x01ffc5b8 end:0x01ffc5c8
+
+src/game/itcm/map3d/map3d_draw_map_tile.c:
+    complete
+    .text       start:0x01ffc5c8 end:0x01ffc844
+
+src/game/itcm/map3d/unit3d_draw.c:
+    complete
+    .text       start:0x01ffc844 end:0x01ffc890
+
+src/game/itcm/map3d/map3d_draw_unit.c:
+    complete
+    .text       start:0x01ffc890 end:0x01ffca00
+
+src/game/itcm/map3d/map3d_draw_tile_unit.c:
+    complete
+    .text       start:0x01ffca00 end:0x01ffcc78
+
+src/game/itcm/map3d/map3d_draw_tiles.c:
+    complete
+    .text       start:0x01ffcc78 end:0x01ffd1b8
+
+src/game/itcm/map3d/map3d_load_textures.c:
+    complete
+    .text       start:0x01ffd1b8 end:0x01ffd32c
+
+src/game/itcm/map3d/map3d_init_layout.c:
+    complete
+    .text       start:0x01ffd32c end:0x01ffd44c
+
+src/game/itcm/map3d/map3d_init_screen.c:
+    complete
+    .text       start:0x01ffd44c end:0x01ffd648
+
+src/game/itcm/map3d/map3d_draw.c:
+    complete
+    .text       start:0x01ffd648 end:0x01ffd6f4
+
+src/game/itcm/map3d/map3d_begin_frame.c:
+    complete
+    .text       start:0x01ffd6f4 end:0x01ffd7b8
+
+src/game/itcm/map3d/map3d_init.c:
+    complete
+    .text       start:0x01ffd7b8 end:0x01ffd814
+
+src/game/itcm/map3d/gx_set_grey_emission.c:
+    complete
+    .text       start:0x01ffd814 end:0x01ffd854
+
+src/game/itcm/func_01ffd854.c:
+    complete
+    .text       start:0x01ffd854 end:0x01ffd878
+
+src/sdk/os/os_irq_handler.c:
+    complete
+    .text       start:0x01ffd878 end:0x01ffd8d0
+
+src/sdk/os/os_irq_handler_thread_switch.c:
+    complete
+    .text       start:0x01ffd8d0 end:0x01ffda24
+
+src/sdk/mi/reset_clear_and_jump_to_entry.c:
+    complete
+    .text       start:0x01ffda24 end:0x01ffdad4
+
+src/sdk/mi/mem_repeat_word_asm.c:
+    complete
+    .text       start:0x01ffdad4 end:0x01ffdae8
+
+src/sdk/mi/osi_read_card_rom32.c:
+    complete
+    .text       start:0x01ffdae8 end:0x01ffdc18
+
+src/sdk/mi/reset_reload_programs_from_card.c:
+    complete
+    .text       start:0x01ffdc18 end:0x01ffdcdc
+
+src/sdk/mi/os_reset_system.c:
+    complete
+    .text       start:0x01ffdcdc end:0x01ffdd1c
+
+src/sdk/mi/dma_load_channel_and_settle.c:
+    complete
+    .text       start:0x01ffdd1c end:0x01ffdd7c
+
+src/sdk/mi/mii_dma_set_params.c:
+    complete
+    .text       start:0x01ffdd7c end:0x01ffddb4
+
+src/sdk/mi/dma_load_channel_masked_settle.c:
+    complete
+    .text       start:0x01ffddb4 end:0x01ffde28
+
+src/sdk/mi/dma_load_channel_masked.c:
+    complete
+    .text       start:0x01ffde28 end:0x01ffde78

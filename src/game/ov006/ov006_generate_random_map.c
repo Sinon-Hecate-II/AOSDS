@@ -1,0 +1,48 @@
+#include "types.h"
+#include "game/Unk_02080440.h"
+#include "game/tile_point.h"
+
+u32 Rng_Next(void);
+u32 MainLoop_GetFrameCount(void);
+void Rng_SetState(u32 state);
+void Ov006_SetMapCell(int x, int y, int cell);
+void Ov006_ScatterSea(void);
+void Ov006_ScatterMountains(void);
+void Ov006_PlaceHqs(TilePoint* hq1, TilePoint* hq2);
+void Ov006_AddCities(TilePoint* hq1, TilePoint* hq2, TilePoint* city1,
+                     TilePoint* city2, TilePoint* middle);
+void Ov006_AddRoads(TilePoint* hq1, TilePoint* hq2, TilePoint* city1,
+                    TilePoint* city2, TilePoint* middle);
+void Ov006_ScatterWoods(void);
+void Ov006_AddShoals(void);
+void Ov006_ScatterReefs(void);
+
+#define CELL_PLAIN 1
+
+/* Builds a random 2-army map: reseeds the random generator from the frame
+ * count, fills the map with plain, then adds sea, mountains, the two HQs,
+ * cities around them, roads between them, woods, shoals and reefs. */
+void Ov006_GenerateRandomMap(void) {
+  TilePoint hq1;
+  TilePoint hq2;
+  TilePoint city1;
+  TilePoint city2;
+  TilePoint middle;
+  int x;
+  int y;
+
+  Rng_SetState(Rng_Next() + MainLoop_GetFrameCount());
+  for (y = 0; y < MAP_STATE->unk_1c4->mapHeight; y++) {
+    for (x = 0; x < MAP_STATE->unk_1c4->mapWidth; x++) {
+      Ov006_SetMapCell(x, y, CELL_PLAIN);
+    }
+  }
+  Ov006_ScatterSea();
+  Ov006_ScatterMountains();
+  Ov006_PlaceHqs(&hq1, &hq2);
+  Ov006_AddCities(&hq1, &hq2, &city1, &city2, &middle);
+  Ov006_AddRoads(&hq1, &hq2, &city1, &city2, &middle);
+  Ov006_ScatterWoods();
+  Ov006_AddShoals();
+  Ov006_ScatterReefs();
+}

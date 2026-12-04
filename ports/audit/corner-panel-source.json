@@ -1,0 +1,64 @@
+{
+  "source": [
+    {
+      "path": "src/game/main/map/info_panel_count_unit_boxes.c",
+      "sha256": "067497e6a10e906454a90a6d9167c2a3a48efcc2cae3a60fb5125ff007adc6a0"
+    },
+    {
+      "path": "src/game/main/map/info_panel_follow_cursor.c",
+      "sha256": "79c2494eafba4af6967f46b341ce77abbfcce15d3dd07409413e4e4e3509a006"
+    },
+    {
+      "path": "src/game/main/map/info_panel_slide_left.c",
+      "sha256": "f6278a86d9d857741a4b1e87c897d315d0f10b968f3b5a24bbbe6aba463ad922"
+    },
+    {
+      "path": "src/game/main/map/info_panel_slide_right.c",
+      "sha256": "2fc0f1eead428cb4328e9299a8b09c4f0095bb1615dc963b3955bca2950429d2"
+    },
+    {
+      "path": "src/game/main/map/info_panel_pick_side.c",
+      "sha256": "671a9a53063e0692e68cb635fbc006fd034e0cf65e54668bc2b717f2c4ea21a5"
+    },
+    {
+      "path": "src/game/main/map/info_panel_draw_number.c",
+      "sha256": "851601aed2c63f4162e13f1a228a822ff1d519ccf675ff3dac81ade36696c720"
+    },
+    {
+      "path": "src/game/main/map/info_panel_draw_unit.c",
+      "sha256": "864ce42a6258508d52e594c003a8be58814f8f1f8afaa3fc1c890531990dccf4"
+    },
+    {
+      "path": "src/game/main/map/info_panel_draw_hidden_cargo.c",
+      "sha256": "4866195e8549747c580de4792685ecaeda5094b1a1fff6ce789b9aa304e741ce"
+    },
+    {
+      "path": "src/game/main/map/info_panel_draw_unit_picture.c",
+      "sha256": "df315661ba79463aa053518f164e5052522a3a954a03a39990825b3330962a78"
+    },
+    {
+      "path": "src/game/main/map/info_panel_draw_terrain_picture.c",
+      "sha256": "37bd1bbfee5580b55e7f5daf8a49bbeb6683a1fab9eba3bdb5e7eeec566d6107"
+    },
+    {
+      "path": "src/game/main/map/info_panel_draw.c",
+      "sha256": "ad3d8e33ca5acdb00b6163a369264e6536d9ad65293ea7c1e6bfbc166a5d721a"
+    },
+    {
+      "path": "src/game/main/number_sprite_put_digits.c",
+      "sha256": "662eae7a0fe1130cc13b706d56e73bd3ea393bef55b8815f34d397900cdcb6b6"
+    },
+    {
+      "path": "src/game/main/func_020d2df0.c",
+      "sha256": "36ddd43d367fa46d93bada11643aa7d091f096e642e1b282c57661e95b81fe45"
+    },
+    {
+      "path": "src/game/main/graphics/anim_get_pulse_frame.c",
+      "sha256": "27976fbf5f9f2dcccaeab06ef431029bb951bbfdd954be037d860a1dc18871bd"
+    }
+  ],
+  "damage_file": "ROM filename at 0x02166e08",
+  "retail_damage_first_tile": 112,
+  "window_height": 56,
+  "original_darken_evy": 5
+}

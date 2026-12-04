@@ -1,0 +1,18 @@
+@ Ov004Task_RunPressStartScreen
++60 press start until MainMenu_Setup
++60 press right until MainMenu_BuildPage6
++90 shot other
++10 press a
+@ Ov005_SetUpShopScreen within 3000
++180 shot entry
++10 press a
++120 shot next
++10 press a
++120 shot list
++10 press r
++120 shot next-page
++10 press a
++120 shot confirm
++10 press b
++90 shot back
+end

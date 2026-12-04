@@ -1,0 +1,1069 @@
+    .text       start:0x022ad560 end:0x022b3834 kind:code align:32
+    .rodata     start:0x022b3834 end:0x022db55c kind:rodata align:4
+    .ctor       start:0x022db55c end:0x022db55c kind:rodata align:4
+    .data       start:0x022db560 end:0x02350320 kind:data align:32
+    .bss        start:0x02350320 end:0x02350560 kind:bss align:32
+
+src/game/ov000/map/map_tiles.c:
+    complete
+    .rodata     start:0x022b386c end:0x022c9254
+
+src/game/ov000/map/map_headers.c:
+    complete
+    .data       start:0x022dbd28 end:0x022e6548
+
+src/game/ov000/map/map_units.c:
+    complete
+    .data       start:0x022e6548 end:0x022f4498
+
+src/game/ov000/ov000_bss_02350320.c:
+    complete
+    .bss        start:0x02350320 end:0x023503a0
+
+src/game/ov000/ov000_rodata_022c9254.c:
+    complete
+    .rodata     start:0x022c9254 end:0x022ca1bc
+
+src/game/ov000/ov000_rodata_022ca1bc.c:
+    complete
+    .rodata     start:0x022ca1bc end:0x022caf24
+
+src/game/ov000/ov000_rodata_022caf24.c:
+    complete
+    .rodata     start:0x022caf24 end:0x022cb4ac
+
+src/game/ov000/ov000_rodata_022cb4ac.c:
+    complete
+    .rodata     start:0x022cb4ac end:0x022cb630
+
+src/game/ov000/ov000_rodata_022cb630.c:
+    complete
+    .rodata     start:0x022cb630 end:0x022cb900
+
+src/game/ov000/ov000_rodata_022cb900.c:
+    complete
+    .rodata     start:0x022cb900 end:0x022cbf40
+
+src/game/ov000/ov000_rodata_022cbf40.c:
+    complete
+    .rodata     start:0x022cbf40 end:0x022cc040
+
+src/game/ov000/ov000_rodata_022cc040.c:
+    complete
+    .rodata     start:0x022cc040 end:0x022cc1a0
+
+src/game/ov000/ov000_rodata_022cc1a0.c:
+    complete
+    .rodata     start:0x022cc1a0 end:0x022cc230
+
+src/game/ov000/ov000_rodata_022cc230.c:
+    complete
+    .rodata     start:0x022cc230 end:0x022cc260
+
+src/game/ov000/ov000_rodata_022cc260.c:
+    complete
+    .rodata     start:0x022cc260 end:0x022cc290
+
+src/game/ov000/ov000_rodata_022cc290.c:
+    complete
+    .rodata     start:0x022cc290 end:0x022cc4b0
+
+src/game/ov000/ov000_rodata_022cc4b0.c:
+    complete
+    .rodata     start:0x022cc4b0 end:0x022cc5d0
+
+src/game/ov000/ov000_rodata_022cc5d0.c:
+    complete
+    .rodata     start:0x022cc5d0 end:0x022cc750
+
+src/game/ov000/ov000_rodata_022cc750.c:
+    complete
+    .rodata     start:0x022cc750 end:0x022cc830
+
+src/game/ov000/ov000_rodata_022cc830.c:
+    complete
+    .rodata     start:0x022cc830 end:0x022cca20
+
+src/game/ov000/ov000_rodata_022cca20.c:
+    complete
+    .rodata     start:0x022cca20 end:0x022ccab0
+
+src/game/ov000/ov000_rodata_022ccab0.c:
+    complete
+    .rodata     start:0x022ccab0 end:0x022ccb00
+
+src/game/ov000/ov000_rodata_022ccb00.c:
+    complete
+    .rodata     start:0x022ccb00 end:0x022ccb50
+
+src/game/ov000/ov000_rodata_022ccb50.c:
+    complete
+    .rodata     start:0x022ccb50 end:0x022ccb90
+
+src/game/ov000/ov000_rodata_022ccb90.c:
+    complete
+    .rodata     start:0x022ccb90 end:0x022ccc00
+
+src/game/ov000/ov000_rodata_022ccc00.c:
+    complete
+    .rodata     start:0x022ccc00 end:0x022ccc80
+
+src/game/ov000/ov000_rodata_022ccc80.c:
+    complete
+    .rodata     start:0x022ccc80 end:0x022cccd0
+
+src/game/ov000/ov000_rodata_022cccd0.c:
+    complete
+    .rodata     start:0x022cccd0 end:0x022ccd10
+
+src/game/ov000/ov000_rodata_022ccd10.c:
+    complete
+    .rodata     start:0x022ccd10 end:0x022ccea0
+
+src/game/ov000/ov000_rodata_022ccea0.c:
+    complete
+    .rodata     start:0x022ccea0 end:0x022ccef0
+
+src/game/ov000/ov000_rodata_022ccef0.c:
+    complete
+    .rodata     start:0x022ccef0 end:0x022ccf10
+
+src/game/ov000/ov000_rodata_022ccf10.c:
+    complete
+    .rodata     start:0x022ccf10 end:0x022cd030
+
+src/game/ov000/ov000_rodata_022cd030.c:
+    complete
+    .rodata     start:0x022cd030 end:0x022cd080
+
+src/game/ov000/ov000_rodata_022cd080.c:
+    complete
+    .rodata     start:0x022cd080 end:0x022cd3b0
+
+src/game/ov000/ov000_rodata_022cd3b0.c:
+    complete
+    .rodata     start:0x022cd3b0 end:0x022cd400
+
+src/game/ov000/ov000_rodata_022cd400.c:
+    complete
+    .rodata     start:0x022cd400 end:0x022cd760
+
+src/game/ov000/ov000_rodata_022cd760.c:
+    complete
+    .rodata     start:0x022cd760 end:0x022cd980
+
+src/game/ov000/ov000_rodata_022cd980.c:
+    complete
+    .rodata     start:0x022cd980 end:0x022cdd70
+
+src/game/ov000/ov000_rodata_022cdd70.c:
+    complete
+    .rodata     start:0x022cdd70 end:0x022cde90
+
+src/game/ov000/ov000_rodata_022cde90.c:
+    complete
+    .rodata     start:0x022cde90 end:0x022cdf90
+
+src/game/ov000/ov000_rodata_022cdf90.c:
+    complete
+    .rodata     start:0x022cdf90 end:0x022ce040
+
+src/game/ov000/ov000_rodata_022ce040.c:
+    complete
+    .rodata     start:0x022ce040 end:0x022ce130
+
+src/game/ov000/ov000_rodata_022ce130.c:
+    complete
+    .rodata     start:0x022ce130 end:0x022ce1d0
+
+src/game/ov000/ov000_rodata_022ce1d0.c:
+    complete
+    .rodata     start:0x022ce1d0 end:0x022ce2d0
+
+src/game/ov000/ov000_rodata_022ce2d0.c:
+    complete
+    .rodata     start:0x022ce2d0 end:0x022ce380
+
+src/game/ov000/ov000_rodata_022ce380.c:
+    complete
+    .rodata     start:0x022ce380 end:0x022ce4c0
+
+src/game/ov000/ov000_rodata_022ce4c0.c:
+    complete
+    .rodata     start:0x022ce4c0 end:0x022ce5c0
+
+src/game/ov000/ov000_rodata_022ce5c0.c:
+    complete
+    .rodata     start:0x022ce5c0 end:0x022ce670
+
+src/game/ov000/ov000_rodata_022ce670.c:
+    complete
+    .rodata     start:0x022ce670 end:0x022ce710
+
+src/game/ov000/ov000_rodata_022ce710.c:
+    complete
+    .rodata     start:0x022ce710 end:0x022ce7b0
+
+src/game/ov000/ov000_rodata_022ce7b0.c:
+    complete
+    .rodata     start:0x022ce7b0 end:0x022ce870
+
+src/game/ov000/ov000_rodata_022ce870.c:
+    complete
+    .rodata     start:0x022ce870 end:0x022ce910
+
+src/game/ov000/ov000_rodata_022ce910.c:
+    complete
+    .rodata     start:0x022ce910 end:0x022cf3b0
+
+src/game/ov000/ov000_rodata_022cf3b0.c:
+    complete
+    .rodata     start:0x022cf3b0 end:0x022cf9b0
+
+src/game/ov000/ov000_rodata_022cf9b0.c:
+    complete
+    .rodata     start:0x022cf9b0 end:0x022d17ec
+
+src/game/ov000/ov000_rodata_022d17ec.c:
+    complete
+    .rodata     start:0x022d17ec end:0x022d3118
+
+src/game/ov000/ov000_rodata_022d3118.c:
+    complete
+    .rodata     start:0x022d3118 end:0x022d36c0
+
+src/game/ov000/ov000_rodata_022d36c0.c:
+    complete
+    .rodata     start:0x022d36c0 end:0x022d3ab0
+
+src/game/ov000/ov000_rodata_022d3ab0.c:
+    complete
+    .rodata     start:0x022d3ab0 end:0x022d4028
+
+src/game/ov000/ov000_rodata_022d4028.c:
+    complete
+    .rodata     start:0x022d4028 end:0x022d45f0
+
+src/game/ov000/ov000_rodata_022d45f0.c:
+    complete
+    .rodata     start:0x022d45f0 end:0x022d4b18
+
+src/game/ov000/ov000_rodata_022d4b18.c:
+    complete
+    .rodata     start:0x022d4b18 end:0x022d4f6c
+
+src/game/ov000/ov000_rodata_022d4f6c.c:
+    complete
+    .rodata     start:0x022d4f6c end:0x022d54e8
+
+src/game/ov000/ov000_rodata_022d54e8.c:
+    complete
+    .rodata     start:0x022d54e8 end:0x022d59ec
+
+src/game/ov000/ov000_rodata_022d59ec.c:
+    complete
+    .rodata     start:0x022d59ec end:0x022d5fa8
+
+src/game/ov000/ov000_rodata_022d5fa8.c:
+    complete
+    .rodata     start:0x022d5fa8 end:0x022d64d8
+
+src/game/ov000/ov000_rodata_022d64d8.c:
+    complete
+    .rodata     start:0x022d64d8 end:0x022d6ad0
+
+src/game/ov000/ov000_rodata_022d6ad0.c:
+    complete
+    .rodata     start:0x022d6ad0 end:0x022d6f6c
+
+src/game/ov000/ov000_rodata_022d6f6c.c:
+    complete
+    .rodata     start:0x022d6f6c end:0x022d7514
+
+src/game/ov000/ov000_rodata_022d7514.c:
+    complete
+    .rodata     start:0x022d7514 end:0x022d7b4c
+
+src/game/ov000/ov000_rodata_022d7b4c.c:
+    complete
+    .rodata     start:0x022d7b4c end:0x022d814c
+
+src/game/ov000/ov000_rodata_022d814c.c:
+    complete
+    .rodata     start:0x022d814c end:0x022d878c
+
+src/game/ov000/ov000_rodata_022d878c.c:
+    complete
+    .rodata     start:0x022d878c end:0x022d8cf4
+
+src/game/ov000/ov000_rodata_022d8cf4.c:
+    complete
+    .rodata     start:0x022d8cf4 end:0x022d92d8
+
+src/game/ov000/ov000_rodata_022d92d8.c:
+    complete
+    .rodata     start:0x022d92d8 end:0x022d98f4
+
+src/game/ov000/ov000_rodata_022d98f4.c:
+    complete
+    .rodata     start:0x022d98f4 end:0x022d9f88
+
+src/game/ov000/ov000_rodata_022d9f88.c:
+    complete
+    .rodata     start:0x022d9f88 end:0x022da5d4
+
+src/game/ov000/ov000_rodata_022db3fc.c:
+    complete
+    .rodata     start:0x022db3fc end:0x022db55c
+
+src/game/ov000/ov000_rodata_022b3834.c:
+    complete
+    .rodata     start:0x022b3834 end:0x022b3850
+
+src/game/ov000/ov000_data_022f4498.c:
+    complete
+    .data       start:0x022f4498 end:0x022f4fb8
+
+src/game/ov000/ov000_data_022f5b1c.c:
+    complete
+    .data       start:0x022f5b1c end:0x022f5bc4
+
+src/game/ov000/ov000_data_022f5bc4.c:
+    complete
+    .data       start:0x022f5bc4 end:0x022f5c2c
+
+src/game/ov000/ov000_data_022f5c2c.c:
+    complete
+    .data       start:0x022f5c2c end:0x022f5c50
+
+src/game/ov000/ov000_data_022f64cc.c:
+    complete
+    .data       start:0x022f64cc end:0x022f655c
+
+src/game/ov000/ov000_data_022f655c.c:
+    complete
+    .data       start:0x022f655c end:0x022f65c0
+
+src/game/ov000/ov000_data_022f65c0.c:
+    complete
+    .data       start:0x022f65c0 end:0x022f65fc
+
+src/game/ov000/ov000_data_022f65fc.c:
+    complete
+    .data       start:0x022f65fc end:0x022f6bd8
+
+src/game/ov000/ov000_data_022f6bd8.c:
+    complete
+    .data       start:0x022f6bd8 end:0x022f6bf0
+
+src/game/ov000/text/text_banks.c:
+    complete
+    .data       start:0x022f6bf0 end:0x022f6d78
+
+src/game/ov000/text/banks/text_bank_f0000000.c:
+    complete
+    .data       start:0x022f6d78 end:0x022ff7b0
+
+src/game/ov000/text/banks/text_bank_c0000000.c:
+    complete
+    .data       start:0x022ff7b0 end:0x02307564
+
+src/game/ov000/text/banks/text_bank_80000000.c:
+    complete
+    .data       start:0x02307564 end:0x02307d14
+
+src/game/ov000/text/banks/text_bank_7f000000.c:
+    complete
+    .data       start:0x02307d14 end:0x02308324
+
+src/game/ov000/text/banks/text_bank_7e000000.c:
+    complete
+    .data       start:0x02308324 end:0x023088c0
+
+src/game/ov000/text/banks/text_bank_7d000000.c:
+    complete
+    .data       start:0x023088c0 end:0x02308b08
+
+src/game/ov000/text/banks/text_bank_7c000000.c:
+    complete
+    .data       start:0x02308b08 end:0x02309424
+
+src/game/ov000/text/banks/text_bank_7b000000.c:
+    complete
+    .data       start:0x02309424 end:0x02309ed4
+
+src/game/ov000/text/banks/text_bank_7a000000.c:
+    complete
+    .data       start:0x02309ed4 end:0x0230e714
+
+src/game/ov000/text/banks/text_bank_79000000.c:
+    complete
+    .data       start:0x0230e714 end:0x0230e7e8
+
+src/game/ov000/text/banks/text_bank_50000000.c:
+    complete
+    .data       start:0x0230e7e8 end:0x02311db4
+
+src/game/ov000/text/banks/text_bank_48000000.c:
+    complete
+    .data       start:0x02311db4 end:0x0231205c
+
+src/game/ov000/text/banks/text_bank_45000000.c:
+    complete
+    .data       start:0x0231205c end:0x02312708
+
+src/game/ov000/text/banks/text_bank_44000000.c:
+    complete
+    .data       start:0x02312708 end:0x02312ac0
+
+src/game/ov000/text/banks/text_bank_43000000.c:
+    complete
+    .data       start:0x02312ac0 end:0x02312df8
+
+src/game/ov000/text/banks/text_bank_42000000.c:
+    complete
+    .data       start:0x02312df8 end:0x02313358
+
+src/game/ov000/text/banks/text_bank_41000000.c:
+    complete
+    .data       start:0x02313358 end:0x02313390
+
+src/game/ov000/text/banks/text_bank_40000000.c:
+    complete
+    .data       start:0x02313390 end:0x02315174
+
+src/game/ov000/text/banks/text_bank_3e000000.c:
+    complete
+    .data       start:0x02315174 end:0x02316ff8
+
+src/game/ov000/text/banks/text_bank_3d000000.c:
+    complete
+    .data       start:0x02316ff8 end:0x02318a2c
+
+src/game/ov000/text/banks/text_bank_3c000000.c:
+    complete
+    .data       start:0x02318a2c end:0x0231adc4
+
+src/game/ov000/text/banks/text_bank_3b000000.c:
+    complete
+    .data       start:0x0231adc4 end:0x0231c6a0
+
+src/game/ov000/text/banks/text_bank_3a000000.c:
+    complete
+    .data       start:0x0231c6a0 end:0x0231e4b0
+
+src/game/ov000/text/banks/text_bank_39000000.c:
+    complete
+    .data       start:0x0231e4b0 end:0x023203bc
+
+src/game/ov000/text/banks/text_bank_38000000.c:
+    complete
+    .data       start:0x023203bc end:0x02321c94
+
+src/game/ov000/text/banks/text_bank_37000000.c:
+    complete
+    .data       start:0x02321c94 end:0x0232310c
+
+src/game/ov000/text/banks/text_bank_36000000.c:
+    complete
+    .data       start:0x0232310c end:0x02325ebc
+
+src/game/ov000/text/banks/text_bank_35000000.c:
+    complete
+    .data       start:0x02325ebc end:0x02327528
+
+src/game/ov000/text/banks/text_bank_34000000.c:
+    complete
+    .data       start:0x02327528 end:0x02328cac
+
+src/game/ov000/text/banks/text_bank_33000000.c:
+    complete
+    .data       start:0x02328cac end:0x0232a3a4
+
+src/game/ov000/text/banks/text_bank_32000000.c:
+    complete
+    .data       start:0x0232a3a4 end:0x0232ba68
+
+src/game/ov000/text/banks/text_bank_31000000.c:
+    complete
+    .data       start:0x0232ba68 end:0x0232d6ac
+
+src/game/ov000/text/banks/text_bank_30000000.c:
+    complete
+    .data       start:0x0232d6ac end:0x0232fd24
+
+src/game/ov000/text/banks/text_bank_2f000000.c:
+    complete
+    .data       start:0x0232fd24 end:0x02331c84
+
+src/game/ov000/text/banks/text_bank_2e000000.c:
+    complete
+    .data       start:0x02331c84 end:0x02333d00
+
+src/game/ov000/text/banks/text_bank_2d000000.c:
+    complete
+    .data       start:0x02333d00 end:0x02335960
+
+src/game/ov000/text/banks/text_bank_2c000000.c:
+    complete
+    .data       start:0x02335960 end:0x02338ae0
+
+src/game/ov000/text/banks/text_bank_2b000000.c:
+    complete
+    .data       start:0x02338ae0 end:0x0233b2cc
+
+src/game/ov000/text/banks/text_bank_2a000000.c:
+    complete
+    .data       start:0x0233b2cc end:0x0233d4ec
+
+src/game/ov000/text/banks/text_bank_29000000.c:
+    complete
+    .data       start:0x0233d4ec end:0x0233f978
+
+src/game/ov000/text/banks/text_bank_28000000.c:
+    complete
+    .data       start:0x0233f978 end:0x02341f98
+
+src/game/ov000/text/banks/text_bank_27000000.c:
+    complete
+    .data       start:0x02341f98 end:0x02344330
+
+src/game/ov000/text/banks/text_bank_26000000.c:
+    complete
+    .data       start:0x02344330 end:0x023499d0
+
+src/game/ov000/text/banks/text_bank_25000000.c:
+    complete
+    .data       start:0x023499d0 end:0x0234abf0
+
+src/game/ov000/text/banks/text_bank_24000000.c:
+    complete
+    .data       start:0x0234abf0 end:0x0234c794
+
+src/game/ov000/text/banks/text_bank_23000000.c:
+    complete
+    .data       start:0x0234c794 end:0x0234e778
+
+src/game/ov000/text/banks/text_bank_21000000.c:
+    complete
+    .data       start:0x0234e778 end:0x0234eb60
+
+src/game/ov000/text/banks/text_bank_00000000.c:
+    complete
+    .data       start:0x0234eb60 end:0x0234eb64
+
+src/game/ov000/ov000_data_0234eb64.c:
+    complete
+    .data       start:0x0234eb64 end:0x0234ebe8
+
+src/game/ov000/player_hud/player_hud_data.c:
+    complete
+    .data       start:0x0234ebe8 end:0x0234ec6c
+
+src/game/ov000/unit_info_panel/unit_info_panel_data.c:
+    complete
+    .data       start:0x0234ec6c end:0x0234f9d8
+
+src/game/ov000/unit_info_panel/unit_info_panel_data_0234f9d8.c:
+    complete
+    .data       start:0x0234f9d8 end:0x023500a8
+
+src/game/ov000/text/text_bss.c:
+    complete
+    .bss        start:0x023503a4 end:0x023504d4
+
+src/game/ov000/ov000_bss_023504d4.c:
+    complete
+    .bss        start:0x023504d4 end:0x02350510
+
+src/game/ov000/task/unit_path_count_steps.c:
+    complete
+    .text       start:0x022ad560 end:0x022ad5cc
+
+src/game/ov000/task/unit_show_task_find_free_slot.c:
+    complete
+    .text       start:0x022ad5cc end:0x022ad610
+
+src/game/ov000/func_ov000_022ad610.c:
+    complete
+    .text       start:0x022ad610 end:0x022ad630
+
+src/game/ov000/task/unit_show_task_on_destroy.c:
+    complete
+    .text       start:0x022ad630 end:0x022ad674
+
+src/game/ov000/task/unit_show_task_update.c:
+    complete
+    .text       start:0x022ad674 end:0x022ad6f4
+
+src/game/ov000/task/unit_show_task_state_move.c:
+    complete
+    .text       start:0x022ad6f4 end:0x022ad7dc
+
+src/game/ov000/func_ov000_022ad7dc.c:
+    complete
+    .text       start:0x022ad7dc end:0x022ad7e0
+
+src/game/ov000/func_ov000_022ad7e0.c:
+    complete
+    .text       start:0x022ad7e0 end:0x022ad7e4
+
+src/game/ov000/func_ov000_022ad7e4.c:
+    complete
+    .text       start:0x022ad7e4 end:0x022ad7f4
+
+src/game/ov000/task/unit_show_task_state_script.c:
+    complete
+    .text       start:0x022ad7f4 end:0x022ad820
+
+src/game/ov000/func_ov000_022ad820.c:
+    complete
+    .text       start:0x022ad820 end:0x022ad840
+
+src/game/ov000/task/unit_show_task_run_script.c:
+    complete
+    .text       start:0x022ad840 end:0x022ada98
+
+src/game/ov000/task/unit_show_task_play_special_sound.c:
+    complete
+    .text       start:0x022ada98 end:0x022adad8
+
+src/game/ov000/task/show_entry_play_sound.c:
+    complete
+    .text       start:0x022adad8 end:0x022adb50
+
+src/game/ov000/task/unit_show_task_play_entry_sound.c:
+    complete
+    .text       start:0x022adb50 end:0x022adbc0
+
+src/game/ov000/task/show_entry_finish.c:
+    complete
+    .text       start:0x022adbc0 end:0x022adc10
+
+src/game/ov000/task/unit_show_task_play_step_sound.c:
+    complete
+    .text       start:0x022adc10 end:0x022add0c
+
+src/game/ov000/func_ov000_022add0c.c:
+    complete
+    .text       start:0x022add0c end:0x022add10
+
+src/game/ov000/task/show_entry_task_update.c:
+    complete
+    .text       start:0x022add10 end:0x022add3c
+
+src/game/ov000/func_ov000_022add3c.c:
+    complete
+    .text       start:0x022add3c end:0x022add48
+
+src/game/ov000/task/unit_show_task_get_terrain_sound.c:
+    complete
+    .text       start:0x022add48 end:0x022adedc
+
+src/game/ov000/task/unit_show_entry_get_sprite_path.c:
+    complete
+    .text       start:0x022adedc end:0x022adf24
+
+src/game/ov000/task/unit_show_task_get_palette_path.c:
+    complete
+    .text       start:0x022adf24 end:0x022adf98
+
+src/game/ov000/task/unit_show_entry_get_step_size.c:
+    complete
+    .text       start:0x022adf98 end:0x022adff4
+
+src/game/ov000/task/unit_show_task_check_visible.c:
+    complete
+    .text       start:0x022adff4 end:0x022ae1c4
+
+src/game/ov000/task/unit_show_task_place_sprite.c:
+    complete
+    .text       start:0x022ae1c4 end:0x022ae2dc
+    .data       start:0x022db560 end:0x022db6e4
+
+src/game/ov000/map/map_view_scroll_to_pixel.c:
+    complete
+    .text       start:0x022ae2dc end:0x022ae47c
+
+src/game/ov000/func_ov000_022ae47c.c:
+    complete
+    .text       start:0x022ae47c end:0x022ae488
+
+src/game/ov000/func_ov000_022ae488.c:
+    complete
+    .text       start:0x022ae488 end:0x022ae4a8
+
+src/game/ov000/task/unit_show_task_create_at_tile.c:
+    complete
+    .text       start:0x022ae4a8 end:0x022ae530
+    .data       start:0x022db6e4 end:0x022dbd1c
+
+src/game/ov000/task/unit_show_task_destroy.c:
+    complete
+    .text       start:0x022ae530 end:0x022ae560
+
+src/game/ov000/task/unit_show_task_destroy_running.c:
+    complete
+    .text       start:0x022ae560 end:0x022ae594
+
+src/game/ov000/task/unit_show_task_create_moving.c:
+    complete
+    .text       start:0x022ae594 end:0x022ae5c0
+
+src/game/ov000/task/unit_show_task_set_path.c:
+    complete
+    .text       start:0x022ae5c0 end:0x022ae690
+
+src/game/ov000/task/unit_show_task_start_path.c:
+    complete
+    .text       start:0x022ae690 end:0x022ae6c0
+
+src/game/ov000/task/unit_show_task_get_obj_base.c:
+    complete
+    .text       start:0x022ae6c0 end:0x022ae6e4
+
+src/game/ov000/task/unit_show_task_spawn.c:
+    complete
+    .text       start:0x022ae6e4 end:0x022ae964
+    .data       start:0x022dbd1c end:0x022dbd28
+
+src/game/ov000/task/unit_show_task_create.c:
+    complete
+    .text       start:0x022ae964 end:0x022ae9ec
+
+src/game/ov000/task/unit_show_task_clear_slots.c:
+    complete
+    .text       start:0x022ae9ec end:0x022aea20
+
+src/game/ov000/map_script/map_script_get.c:
+    complete
+    .text       start:0x022aea20 end:0x022aea98
+
+src/game/ov000/event_triggers_skip_block.c:
+    complete
+    .text       start:0x022aea98 end:0x022aeaf4
+
+src/game/ov000/event_triggers_run.c:
+    complete
+    .text       start:0x022aeaf4 end:0x022af22c
+
+src/game/ov000/map_script/map_script_run_list18.c:
+    complete
+    .text       start:0x022af22c end:0x022af270
+
+src/game/ov000/map_script/map_script_run_list00.c:
+    complete
+    .text       start:0x022af270 end:0x022af2bc
+
+src/game/ov000/map_script/map_script_run_list14.c:
+    complete
+    .text       start:0x022af2bc end:0x022af308
+
+src/game/ov000/map_script/map_script_run_list10.c:
+    complete
+    .text       start:0x022af308 end:0x022af35c
+
+src/game/ov000/map_script/map_script_run_list0c.c:
+    complete
+    .text       start:0x022af35c end:0x022af3a0
+
+src/game/ov000/script_task_reload_army_bg_palette.c:
+    complete
+    .text       start:0x022af3a0 end:0x022af400
+
+src/game/ov000/gfx_load_current_army_palette.c:
+    complete
+    .text       start:0x022af400 end:0x022af45c
+
+src/game/ov000/map_script/map_script_run_list08.c:
+    complete
+    .text       start:0x022af45c end:0x022af520
+
+src/game/ov000/map_script/map_script_run_list04.c:
+    complete
+    .text       start:0x022af520 end:0x022af56c
+
+src/game/ov000/mission_has_pending_event.c:
+    complete
+    .text       start:0x022af56c end:0x022af790
+
+src/game/ov000/campaign_is_map248_first_state.c:
+    complete
+    .text       start:0x022af790 end:0x022af7e8
+
+src/game/ov000/text/text_get.c:
+    complete
+    .text       start:0x022af7e8 end:0x022af828
+
+src/game/ov000/second_screen_update_player_panels.c:
+    complete
+    .text       start:0x022af828 end:0x022af8f0
+
+src/game/ov000/second_screen_draw_player_row.c:
+    complete
+    .text       start:0x022af8f0 end:0x022afbf0
+
+src/game/ov000/player_panels_refresh.c:
+    complete
+    .text       start:0x022afbf0 end:0x022afee8
+
+src/game/ov000/player_panels_init.c:
+    complete
+    .text       start:0x022afee8 end:0x022affbc
+
+src/game/ov000/ov000_clear_right_panel_box.c:
+    complete
+    .text       start:0x022affbc end:0x022b0054
+
+src/game/ov000/func_ov000_022b0054.c:
+    complete
+    .text       start:0x022b0054 end:0x022b00b8
+
+src/game/ov000/first_screen_task_start_or_refresh.c:
+    complete
+    .text       start:0x022b00b8 end:0x022b0138
+
+src/game/ov000/func_ov000_022b0138.c:
+    complete
+    .text       start:0x022b0138 end:0x022b0184
+
+src/game/ov000/second_screen_load_icons.c:
+    complete
+    .text       start:0x022b0184 end:0x022b03d8
+
+src/game/ov000/second_screen_unit_is_stale.c:
+    complete
+    .text       start:0x022b03d8 end:0x022b0448
+
+src/game/ov000/second_screen_tasks_destroy.c:
+    complete
+    .text       start:0x022b0448 end:0x022b04ec
+
+src/game/ov000/func_ov000_022b04ec.c:
+    complete
+    .text       start:0x022b04ec end:0x022b0500
+
+src/game/ov000/func_ov000_022b0500.c:
+    complete
+    .text       start:0x022b0500 end:0x022b052c
+
+src/game/ov000/second_screen_show_cursor_info.c:
+    complete
+    .text       start:0x022b052c end:0x022b0640
+
+src/game/ov000/unit_info_panel/unit_info_panel_open_on_second_screen.c:
+    complete
+    .text       start:0x022b0640 end:0x022b0680
+
+src/game/ov000/second_screen_task_is_running.c:
+    complete
+    .text       start:0x022b0680 end:0x022b06ec
+
+src/game/ov000/second_screen_task_create.c:
+    complete
+    .text       start:0x022b06ec end:0x022b07bc
+
+src/game/ov000/power_meter_queue_stars.c:
+    complete
+    .text       start:0x022b07bc end:0x022b0954
+
+src/game/ov000/power_meter_draw.c:
+    complete
+    .text       start:0x022b0954 end:0x022b0b9c
+
+src/game/ov000/co_panel_draw.c:
+    complete
+    .text       start:0x022b0b9c end:0x022b0de0
+
+src/game/ov000/player_hud/player_hud_draw_slot.c:
+    complete
+    .text       start:0x022b0de0 end:0x022b105c
+
+src/game/ov000/player_hud/player_hud_queue_power_icon.c:
+    complete
+    .text       start:0x022b105c end:0x022b1190
+
+src/game/ov000/palette_load_army_obj_row.c:
+    complete
+    .text       start:0x022b1190 end:0x022b11f0
+
+src/game/ov000/player_hud/player_hud_draw_player.c:
+    complete
+    .text       start:0x022b11f0 end:0x022b14bc
+
+src/game/ov000/load_obj_gfx.c:
+    complete
+    .text       start:0x022b14bc end:0x022b157c
+    .bss        start:0x023503a0 end:0x023503a4
+
+src/game/ov000/player_animate_palette_colour.c:
+    complete
+    .text       start:0x022b157c end:0x022b1658
+
+src/game/ov000/unit_info_panel/unit_info_panel_add_buttons.c:
+    complete
+    .text       start:0x022b1658 end:0x022b16d0
+
+src/game/ov000/unit_info_panel/unit_info_panel_request_copies.c:
+    complete
+    .text       start:0x022b16d0 end:0x022b1704
+
+src/game/ov000/unit_info_panel/unit_info_panel_reset_screen.c:
+    complete
+    .text       start:0x022b1704 end:0x022b1770
+
+src/game/ov000/unit_info_panel/unit_info_panel_task_create.c:
+    complete
+    .text       start:0x022b1770 end:0x022b17cc
+
+src/game/ov000/func_ov000_022b17cc.c:
+    complete
+    .text       start:0x022b17cc end:0x022b17f0
+
+src/game/ov000/unit_info_panel/unit_info_panel_next_page.c:
+    complete
+    .text       start:0x022b17f0 end:0x022b18bc
+    .rodata     start:0x022b3850 end:0x022b386c
+
+src/game/ov000/unit_info_panel/unit_info_panel_prev_page.c:
+    complete
+    .text       start:0x022b18bc end:0x022b1988
+
+src/game/ov000/unit_info_panel/unit_info_panel_button_on_keys_right_down.c:
+    complete
+    .text       start:0x022b1988 end:0x022b19ec
+
+src/game/ov000/unit_info_panel/unit_info_panel_button_on_keys_left_up.c:
+    complete
+    .text       start:0x022b19ec end:0x022b1a40
+
+src/game/ov000/func_ov000_022b1a40.c:
+    complete
+    .text       start:0x022b1a40 end:0x022b1ad8
+
+src/game/ov000/unit_info_panel/unit_info_panel_draw_frame.c:
+    complete
+    .text       start:0x022b1ad8 end:0x022b1b1c
+
+src/game/ov000/unit_info_panel/unit_info_panel_draw_contents.c:
+    complete
+    .text       start:0x022b1b1c end:0x022b1b6c
+
+src/game/ov000/unit_info_panel/unit_info_panel_draw_icons.c:
+    complete
+    .text       start:0x022b1b6c end:0x022b1c54
+
+src/game/ov000/unit_info_panel/unit_info_panel_draw_icon_pair.c:
+    complete
+    .text       start:0x022b1c54 end:0x022b1cf4
+
+src/game/ov000/unit_info_panel/unit_info_panel_set_unit_type.c:
+    complete
+    .text       start:0x022b1cf4 end:0x022b1dbc
+    .bss        start:0x02350510 end:0x02350530
+
+src/game/ov000/unit_info_panel/unit_info_panel_set_unit.c:
+    complete
+    .text       start:0x022b1dbc end:0x022b1e70
+
+src/game/ov000/unit_info_panel/unit_info_panel_open_for_type.c:
+    complete
+    .text       start:0x022b1e70 end:0x022b1f90
+
+src/game/ov000/unit_info_panel/unit_info_panel_open_for_unit.c:
+    complete
+    .text       start:0x022b1f90 end:0x022b20fc
+
+src/game/ov000/unit_info_panel/unit_info_panel_clear_unit.c:
+    complete
+    .text       start:0x022b20fc end:0x022b2114
+
+src/game/ov000/unit_info_panel/unit_info_panel_draw_page.c:
+    complete
+    .text       start:0x022b2114 end:0x022b2240
+
+src/game/ov000/unit_info_panel/unit_info_panel_start_task.c:
+    complete
+    .text       start:0x022b2240 end:0x022b228c
+
+src/game/ov000/unit_info_panel/unit_info_panel_draw_page_marker.c:
+    complete
+    .text       start:0x022b228c end:0x022b239c
+    .data       start:0x022f4fb8 end:0x022f5b1c
+
+src/game/ov000/unit_info_panel/unit_info_panel_close.c:
+    complete
+    .text       start:0x022b239c end:0x022b2410
+
+src/game/ov000/func_ov000_022b2410.c:
+    complete
+    .text       start:0x022b2410 end:0x022b241c
+
+src/game/ov000/unit_info_panel/unit_info_panel_draw.c:
+    complete
+    .text       start:0x022b241c end:0x022b2484
+
+src/game/ov000/unit_info_panel/unit_info_panel_redraw.c:
+    complete
+    .text       start:0x022b2484 end:0x022b24c4
+
+src/game/ov000/unit_info_panel/unit_info_panel_draw_unit_name.c:
+    complete
+    .text       start:0x022b24c4 end:0x022b2628
+
+src/game/ov000/unit_info_panel/unit_info_panel_draw_picture_and_stats.c:
+    complete
+    .text       start:0x022b2628 end:0x022b2838
+
+src/game/ov000/unit_info_panel/unit_info_panel_draw_unit.c:
+    complete
+    .text       start:0x022b2838 end:0x022b2a3c
+    .data       start:0x022f5c50 end:0x022f64cc
+
+src/game/ov000/unit_info_panel/unit_info_panel_draw_ammo_and_range.c:
+    complete
+    .text       start:0x022b2a3c end:0x022b2c64
+
+src/game/ov000/func_ov000_022b2c64.c:
+    complete
+    .text       start:0x022b2c64 end:0x022b2c74
+
+src/game/ov000/layer1_put_block.c:
+    complete
+    .text       start:0x022b2c74 end:0x022b2cb8
+    .rodata     start:0x022da5d4 end:0x022db3fc
+
+src/game/ov000/func_ov000_022b2cb8.c:
+    complete
+    .text       start:0x022b2cb8 end:0x022b2cc4
+
+src/game/ov000/second_screen_refresh_if_changed.c:
+    complete
+    .text       start:0x022b2cc4 end:0x022b2d48
+    .bss        start:0x02350530 end:0x02350550
+
+src/game/ov000/second_screen_redraw_panel.c:
+    complete
+    .text       start:0x022b2d48 end:0x022b2f30
+
+src/game/ov000/layers_clear_left_block.c:
+    complete
+    .text       start:0x022b2f30 end:0x022b2fa8
+
+src/game/ov000/layer0_reset_scroll.c:
+    complete
+    .text       start:0x022b2fa8 end:0x022b2fd8
+
+src/game/ov000/second_screen_draw_terrain_panel.c:
+    complete
+    .text       start:0x022b2fd8 end:0x022b3180
+
+src/game/ov000/second_screen_draw_terrain_details.c:
+    complete
+    .text       start:0x022b3180 end:0x022b34a4
+    .data       start:0x023500a8 end:0x023500c0
+
+src/game/ov000/second_screen_draw_terrain_move_costs.c:
+    complete
+    .text       start:0x022b34a4 end:0x022b3834
+    .data       start:0x023500c0 end:0x02350320

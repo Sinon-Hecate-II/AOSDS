@@ -1,0 +1,68 @@
+# `ports/runtime/frontend_campaign_ending.inc.c`
+
+[Source index](README.md) · [Contributor guides](../README.md)
+
+[Open source](../../../ports/runtime/frontend_campaign_ending.inc.c) · 548 lines.
+
+Generated lexical navigation. Signatures and selected declarations are copied from source; call names are syntactic candidates, not a verified call graph. See the linked mode guide for behaviour and state semantics. Unknown identifiers remain unknown.
+
+## Definitions
+
+| Definition | Source lines | Call names (first 18, if any) |
+|---|---|---|
+| `static int ending_load_credits(void)` | [41–68](../../../ports/runtime/frontend_campaign_ending.inc.c#L41-L68) | `port_native_data_open`, `fread`, `memcmp`, `ARRAY_COUNT`, `fgetc`, `ferror`, `fclose` |
+| `static unsigned credit_turn_frames(const CampaignCreditPage *page)` | [72–77](../../../ports/runtime/frontend_campaign_ending.inc.c#L72-L77) | `ARRAY_COUNT` |
+| `static unsigned credit_hold_end(const CampaignCreditPage *page)` | [78–81](../../../ports/runtime/frontend_campaign_ending.inc.c#L78-L81) | `credit_turn_frames` |
+| `static unsigned credit_page_frames(const CampaignCreditPage *page)` | [82–85](../../../ports/runtime/frontend_campaign_ending.inc.c#L82-L85) | `credit_hold_end` |
+| `static int ending_load_layer(unsigned layer, const char *tiles, const char *map, const char *palette, unsigned tile_bytes, unsigned palette_bytes)` | [90–102](../../../ports/runtime/frontend_campaign_ending.inc.c#L90-L102) | `memset`, `load` |
+| `static void ending_select_line(void)` | [191–194](../../../ports/runtime/frontend_campaign_ending.inc.c#L191-L194) | `campaign_text` |
+| `static void ending_begin_epilogue(void)` | [195–212](../../../ports/runtime/frontend_campaign_ending.inc.c#L195-L212) | `snprintf`, `ending_load_layer`, `port_task_fault`, `ending_select_line` |
+| `static unsigned ending_text_id(void)` | [213–215](../../../ports/runtime/frontend_campaign_ending.inc.c#L213-L215) | — |
+| `static int ending_draw_dialogue(u32 *pixels)` | [216–233](../../../ports/runtime/frontend_campaign_ending.inc.c#L216-L233) | `ending_draw_layer_at`, `campaign_fill`, `port_front_draw_dialogue_portrait`, `campaign_draw_text`, `campaign_visible`, `strlen`, `sprite` |
+| `static void ending_begin(void)` | [235–244](../../../ports/runtime/frontend_campaign_ending.inc.c#L235-L244) | `ending_load_layer`, `port_task_fault` |
+| `static void ending_begin_credits(void)` | [246–265](../../../ports/runtime/frontend_campaign_ending.inc.c#L246-L265) | `ending_load_credits`, `port_task_fault`, `port_audio_music_fade`, `GameFlag_IsSet`, `ending_load_layer`, `load` |
+| `static void ending_begin_card(void)` | [267–273](../../../ports/runtime/frontend_campaign_ending.inc.c#L267-L273) | `ending_load_layer`, `port_task_fault` |
+| `static int ending_keys(unsigned pressed)` | [277–312](../../../ports/runtime/frontend_campaign_ending.inc.c#L277-L312) | `port_campaign_progress_awards`, `ending_begin_epilogue`, `campaign_visible`, `strlen`, `campaign_text_age`, `campaign_text_end`, `ending_select_line`, `ARRAY_COUNT`, `port_audio_music_fade` |
+| `static unsigned ending_music(void)` | [314–323](../../../ports/runtime/frontend_campaign_ending.inc.c#L314-L323) | — |
+| `static void ending_advance(void)` | [325–381](../../../ports/runtime/frontend_campaign_ending.inc.c#L325-L381) | `ending_begin_epilogue`, `ARRAY_COUNT`, `campaign_text_age`, `ending_begin_recap`, `ending_advance_recap`, `port_map_editor_close`, `ending_begin_credits`, `credit_page_frames`, `port_audio_music_fade`, `ending_begin_card`, `port_campaign_progress_credits_seen`, `port_diagnostic`, `port_retail_save_enabled`, `ending_begin_rank` |
+| `static void ending_render_lines(u32 *pixels, const CampaignCreditPage *page, int y_offset, int rotating, unsigned age)` | [383–424](../../../ports/runtime/frontend_campaign_ending.inc.c#L383-L424) | `ARRAY_COUNT`, `Ov005_CharToGlyphIndex`, `strlen`, `sprite`, `colour` |
+| `static int ending_draw_layer_at(u32 *pixels, unsigned layer, int scroll_y, unsigned alpha)` | [426–442](../../../ports/runtime/frontend_campaign_ending.inc.c#L426-L442) | `port_text_bg` |
+| `static int ending_draw_layer(u32 *pixels, unsigned layer)` | [443–446](../../../ports/runtime/frontend_campaign_ending.inc.c#L443-L446) | `ending_draw_layer_at` |
+| `static int ending_draw_credit_strip(u32 *pixels)` | [450–479](../../../ports/runtime/frontend_campaign_ending.inc.c#L450-L479) | `memcpy`, `port_text_bg` |
+| `static int ending_draw(u32 *pixels, int top)` | [481–548](../../../ports/runtime/frontend_campaign_ending.inc.c#L481-L548) | `campaign_fill`, `ending_rank_draw`, `recap_draw`, `ending_advance`, `ending_draw_layer`, `ending_draw_layer_at`, `ending_draw_dialogue`, `ending_draw_credit_strip`, `credit_hold_end`, `ending_render_lines`, `credit_turn_frames` |
+
+## File-scope declaration landmarks
+
+The declaration excerpt is intentionally truncated; consult the linked source for initialisers and additional comma-separated variables. These may include declarations as well as definitions.
+
+| Declaration | Line | Source excerpt |
+|---|---|---|
+| `static CampaignCreditPage campaign_credit_pages[28]` | [38](../../../ports/runtime/frontend_campaign_ending.inc.c#L38) | `static CampaignCreditPage campaign_credit_pages[28];` |
+| `static char campaign_credit_text[28][6][64]` | [39](../../../ports/runtime/frontend_campaign_ending.inc.c#L39) | `static char campaign_credit_text[28][6][64];` |
+| `static unsigned ending_frame` | [70](../../../ports/runtime/frontend_campaign_ending.inc.c#L70) | `static unsigned ending_frame, credits_page, credits_age, credits_scroll_frame;` |
+| `static int credits_skippable` | [71](../../../ports/runtime/frontend_campaign_ending.inc.c#L71) | `static int credits_skippable;` |
+| `static u8 credits_font[8192]` | [86](../../../ports/runtime/frontend_campaign_ending.inc.c#L86) | `static u8 credits_font[8192], credits_palette[32];` |
+| `static CampaignPictureLayer ending_layers[4]` | [87](../../../ports/runtime/frontend_campaign_ending.inc.c#L87) | `static CampaignPictureLayer ending_layers[4];` |
+| `static u8 credits_panels[4][8][64]` | [88](../../../ports/runtime/frontend_campaign_ending.inc.c#L88) | `static u8 credits_panels[4][8][64];` |
+| `const char *palette` | [91](../../../ports/runtime/frontend_campaign_ending.inc.c#L91) | `const char *palette, unsigned tile_bytes,` |
+| `static const EndingDialogue ending_dialogue_0[]` | [110](../../../ports/runtime/frontend_campaign_ending.inc.c#L110) | `static const EndingDialogue ending_dialogue_0[]={` |
+| `static const EndingDialogue ending_dialogue_1[]` | [132](../../../ports/runtime/frontend_campaign_ending.inc.c#L132) | `static const EndingDialogue ending_dialogue_1[]={` |
+| `static const EndingDialogue ending_dialogue_2[]` | [145](../../../ports/runtime/frontend_campaign_ending.inc.c#L145) | `static const EndingDialogue ending_dialogue_2[]={` |
+| `static const EndingDialogue ending_dialogue_3[]` | [158](../../../ports/runtime/frontend_campaign_ending.inc.c#L158) | `static const EndingDialogue ending_dialogue_3[]={` |
+| `static const EndingDialogue ending_dialogue_4[]` | [171](../../../ports/runtime/frontend_campaign_ending.inc.c#L171) | `static const EndingDialogue ending_dialogue_4[]={` |
+| `static unsigned ending_scene` | [188](../../../ports/runtime/frontend_campaign_ending.inc.c#L188) | `static unsigned ending_scene,ending_line;` |
+| `static int ending_scene_out` | [189](../../../ports/runtime/frontend_campaign_ending.inc.c#L189) | `static int ending_scene_out;` |
+
+## Selected local variable landmarks
+
+These are lexical declaration candidates, not exhaustive variable documentation. Parameters are in the function signatures above. Read the original function body for initialisers, units, lifetime and invariants.
+
+- `ending_load_credits` ([41–68](../../../ports/runtime/frontend_campaign_ending.inc.c#L41-L68)): `FILE *file` ([43](../../../ports/runtime/frontend_campaign_ending.inc.c#L43)); `char magic[4]` ([45](../../../ports/runtime/frontend_campaign_ending.inc.c#L45)); `int ok` ([46](../../../ports/runtime/frontend_campaign_ending.inc.c#L46)); `CampaignCreditPage *credit` ([49](../../../ports/runtime/frontend_campaign_ending.inc.c#L49)); `u8 frames[4]` ([50](../../../ports/runtime/frontend_campaign_ending.inc.c#L50)); `int kind` ([56](../../../ports/runtime/frontend_campaign_ending.inc.c#L56)); `char *line` ([57](../../../ports/runtime/frontend_campaign_ending.inc.c#L57))
+- `credit_turn_frames` ([72–77](../../../ports/runtime/frontend_campaign_ending.inc.c#L72-L77)): `unsigned n` ([74](../../../ports/runtime/frontend_campaign_ending.inc.c#L74))
+- `ending_load_layer` ([90–102](../../../ports/runtime/frontend_campaign_ending.inc.c#L90-L102)): `CampaignPictureLayer *bg` ([94](../../../ports/runtime/frontend_campaign_ending.inc.c#L94))
+- `ending_begin_epilogue` ([195–212](../../../ports/runtime/frontend_campaign_ending.inc.c#L195-L212)): `char tiles[32]` ([204](../../../ports/runtime/frontend_campaign_ending.inc.c#L204)); `unsigned art` ([205](../../../ports/runtime/frontend_campaign_ending.inc.c#L205))
+- `ending_draw_dialogue` ([216–233](../../../ports/runtime/frontend_campaign_ending.inc.c#L216-L233)): `extern u8 Ov000_gGlyphWidths[]` ([224](../../../ports/runtime/frontend_campaign_ending.inc.c#L224)); `unsigned width` ([225](../../../ports/runtime/frontend_campaign_ending.inc.c#L225)); `unsigned x` ([228](../../../ports/runtime/frontend_campaign_ending.inc.c#L228)); `unsigned t` ([229](../../../ports/runtime/frontend_campaign_ending.inc.c#L229))
+- `ending_render_lines` ([383–424](../../../ports/runtime/frontend_campaign_ending.inc.c#L383-L424)): `int height` ([385](../../../ports/runtime/frontend_campaign_ending.inc.c#L385)); `int y` ([389](../../../ports/runtime/frontend_campaign_ending.inc.c#L389)); `const CampaignCreditLine *line` ([392](../../../ports/runtime/frontend_campaign_ending.inc.c#L392)); `const unsigned length` ([393](../../../ports/runtime/frontend_campaign_ending.inc.c#L393)); `int x` ([394](../../../ports/runtime/frontend_campaign_ending.inc.c#L394)); `unsigned glyph` ([397](../../../ports/runtime/frontend_campaign_ending.inc.c#L397)); `unsigned offset` ([399](../../../ports/runtime/frontend_campaign_ending.inc.c#L399)); `unsigned delay` ([401](../../../ports/runtime/frontend_campaign_ending.inc.c#L401)); `unsigned elapsed` ([402](../../../ports/runtime/frontend_campaign_ending.inc.c#L402)); `static const short cosine[25]` ([409](../../../ports/runtime/frontend_campaign_ending.inc.c#L409)); `int c` ([410](../../../ports/runtime/frontend_campaign_ending.inc.c#L410)); `int left` ([411](../../../ports/runtime/frontend_campaign_ending.inc.c#L411)); `int right` ([412](../../../ports/runtime/frontend_campaign_ending.inc.c#L412)); `int width` ([413](../../../ports/runtime/frontend_campaign_ending.inc.c#L413)); `int sx` ([415](../../../ports/runtime/frontend_campaign_ending.inc.c#L415)); `unsigned at` ([416](../../../ports/runtime/frontend_campaign_ending.inc.c#L416)); `unsigned ink` ([417](../../../ports/runtime/frontend_campaign_ending.inc.c#L417))
+- `ending_draw_layer_at` ([426–442](../../../ports/runtime/frontend_campaign_ending.inc.c#L426-L442)): `const CampaignPictureLayer *art` ([428](../../../ports/runtime/frontend_campaign_ending.inc.c#L428)); `u32 src` ([435](../../../ports/runtime/frontend_campaign_ending.inc.c#L435))
+- `ending_draw_credit_strip` ([450–479](../../../ports/runtime/frontend_campaign_ending.inc.c#L450-L479)): `CampaignPictureLayer *art` ([452](../../../ports/runtime/frontend_campaign_ending.inc.c#L452)); `static u8 window[4096]` ([453](../../../ports/runtime/frontend_campaign_ending.inc.c#L453)); `unsigned scroll` ([454](../../../ports/runtime/frontend_campaign_ending.inc.c#L454)); `unsigned column_start` ([456](../../../ports/runtime/frontend_campaign_ending.inc.c#L456)); `unsigned world_column` ([459](../../../ports/runtime/frontend_campaign_ending.inc.c#L459)); `unsigned panel` ([460](../../../ports/runtime/frontend_campaign_ending.inc.c#L460)); `unsigned cell` ([461](../../../ports/runtime/frontend_campaign_ending.inc.c#L461)); `const u8 *source` ([466](../../../ports/runtime/frontend_campaign_ending.inc.c#L466)); `u32 pixel` ([473](../../../ports/runtime/frontend_campaign_ending.inc.c#L473)); `unsigned a` ([474](../../../ports/runtime/frontend_campaign_ending.inc.c#L474))
+- `ending_draw` ([481–548](../../../ports/runtime/frontend_campaign_ending.inc.c#L481-L548)): `unsigned brightness` ([483](../../../ports/runtime/frontend_campaign_ending.inc.c#L483)); `int result` ([487](../../../ports/runtime/frontend_campaign_ending.inc.c#L487)); `unsigned reveal` ([494](../../../ports/runtime/frontend_campaign_ending.inc.c#L494)); `unsigned reveal` ([504](../../../ports/runtime/frontend_campaign_ending.inc.c#L504)); `int left` ([507](../../../ports/runtime/frontend_campaign_ending.inc.c#L507)); `int scroll` ([508](../../../ports/runtime/frontend_campaign_ending.inc.c#L508)); `const CampaignCreditPage *page` ([513](../../../ports/runtime/frontend_campaign_ending.inc.c#L513)); `unsigned hold` ([514](../../../ports/runtime/frontend_campaign_ending.inc.c#L514)); `unsigned slide` ([515](../../../ports/runtime/frontend_campaign_ending.inc.c#L515)); `int shift` ([521](../../../ports/runtime/frontend_campaign_ending.inc.c#L521)); `unsigned pixel` ([539](../../../ports/runtime/frontend_campaign_ending.inc.c#L539)); `unsigned red` ([540](../../../ports/runtime/frontend_campaign_ending.inc.c#L540)); `unsigned green` ([541](../../../ports/runtime/frontend_campaign_ending.inc.c#L541)); `unsigned blue` ([542](../../../ports/runtime/frontend_campaign_ending.inc.c#L542))

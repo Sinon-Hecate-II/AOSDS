@@ -1,0 +1,24 @@
+@ Ov004Task_RunPressStartScreen
++60 press start until MainMenu_Setup
++180 shot main
++10 shot touch-128-120
++4 shot release-touch
++90 shot submenu
++10 press up
++10 press a
++180 shot types
++10 press a
++180 shot overwrite
++10 press a
++180 shot money-courses
++10 press r
++180 shot money-records
++10 press right
++90 shot money-records-next
++10 press b
++90 shot courses-return
++10 press down
++90 shot champion-course
++10 press r
++180 shot champion-records
+end

@@ -1,0 +1,52 @@
+{
+  "parity_verified": false,
+  "generated": "build/gen/native-retail-ai/cargo_callbacks.c",
+  "generated_sha256": "183c76f42af83c325e55bf8867ac8ee301ba58c511a305b8da561d8562b8b727",
+  "callbacks": [
+    {
+      "source": "src/game/ov000/task/unit_show_task_run_script.c",
+      "sha256": "86b1a2bbd785342d12bfe27604e49f7987b9a9aafb89963e224014fb70ae832b"
+    },
+    {
+      "source": "src/game/ov000/task/unit_show_task_set_path.c",
+      "sha256": "de89af4313f2973ee6a2d1b701ee2a1b4de21f2dae08012bac96dac8e7e4021b"
+    },
+    {
+      "source": "src/game/ov000/task/unit_show_task_update.c",
+      "sha256": "dcb3ca96a5607aae0b508f6dc05fb0d4927010d78b19b08ff20bd8d7c7c6e389"
+    },
+    {
+      "source": "src/game/ov000/task/unit_show_task_check_visible.c",
+      "sha256": "10165cf886dab9a8decfd07699ec9f981186cef0ce192fcd18f045d98ea48ec3"
+    },
+    {
+      "source": "src/game/ov000/task/unit_show_task_state_move.c",
+      "sha256": "a85257823998fd6cf80cdeada6bc647414bb8eab575f3c7eea4d724f4b1f4a3e"
+    },
+    {
+      "source": "src/game/ov000/task/unit_show_task_state_script.c",
+      "sha256": "60f50d99eef59579884c1db02fecc7433cf2ce9c1bbfc1f1a96dd0b81efac13e"
+    },
+    {
+      "source": "src/game/ov000/task/show_entry_play_sound.c",
+      "sha256": "3cfda071421b87eacf3b1c619212b46603fd8d163233498a7d0fd72e4d301581"
+    },
+    {
+      "source": "src/game/ov000/task/unit_show_task_play_special_sound.c",
+      "sha256": "aa4bb229defb4f88b8f742f2fa4b9203e53a58f24bc1169e51b75d1bdfa8fd55"
+    },
+    {
+      "source": "src/game/ov000/task/unit_show_task_play_step_sound.c",
+      "sha256": "4b44637bda844e4984c706a2fb958b9892d2a2bfed547e0d0da905e9a78d6a41"
+    },
+    {
+      "source": "src/game/ov000/task/unit_show_task_get_terrain_sound.c",
+      "sha256": "b82dc4f2c281c98374a5c0d42e76fa51d8652878b75ae1b3879bcb663ea0c11e"
+    }
+  ],
+  "native_adaptations": [
+    "two standalone native cargo actors; original command/state handlers",
+    "bounded route argument instead of reading beyond original two-byte table entry",
+    "native camera, sound and rendering callbacks; link mode rejected"
+  ]
+}

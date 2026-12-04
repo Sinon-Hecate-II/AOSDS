@@ -1,0 +1,1350 @@
+    .text       start:0x02350560 end:0x0236a1d4 kind:code align:32
+    .ctor       start:0x0236a1d4 end:0x0236a1d4 kind:rodata align:4
+    .data       start:0x0236a1e0 end:0x0236d640 kind:data align:32
+    .bss        start:0x0236d640 end:0x0236d9a0 kind:bss align:32
+
+src/game/ov006/ov006_data_0236ab28.c:
+    complete
+    .data       start:0x0236ab28 end:0x0236ab34
+
+src/game/ov006/ov006_data_0236b56c.c:
+    complete
+    .data       start:0x0236b56c end:0x0236b5cc
+
+src/game/ov006/ov006_data_0236b5cc.c:
+    complete
+    .data       start:0x0236b5cc end:0x0236b62c
+
+src/game/ov006/ov006_data_0236b6ac.c:
+    complete
+    .data       start:0x0236b6ac end:0x0236b6b8
+
+src/game/ov006/ov006_data_0236b800.c:
+    complete
+    .data       start:0x0236b800 end:0x0236b8a4
+
+src/game/ov006/ov006_data_0236b8a4.c:
+    complete
+    .data       start:0x0236b8a4 end:0x0236b8b0
+
+src/game/ov006/ov006_data_0236c0c8.c:
+    complete
+    .data       start:0x0236c0c8 end:0x0236c0d4
+
+src/game/ov006/ov006_data_0236d2dc.c:
+    complete
+    .data       start:0x0236d2dc end:0x0236d534
+
+src/game/ov006/ov006_data_0236d534.c:
+    complete
+    .data       start:0x0236d534 end:0x0236d5e8
+
+src/game/ov006/ov006_refresh_slots.c:
+    complete
+    .text       start:0x02350560 end:0x023505c4
+    .bss        start:0x0236d640 end:0x0236d644
+
+src/game/ov006/func_ov006_023505c4.c:
+    complete
+    .text       start:0x023505c4 end:0x023505dc
+
+src/game/ov006/ov006_start_script_after_delay.c:
+    complete
+    .text       start:0x023505dc end:0x0235068c
+
+src/game/ov006/func_ov006_0235068c.c:
+    complete
+    .text       start:0x0235068c end:0x0235069c
+
+src/game/ov006/ov006_update_touch.c:
+    complete
+    .text       start:0x0235069c end:0x0235079c
+
+src/game/ov006/design_room_update.c:
+    complete
+    .text       start:0x0235079c end:0x02350874
+
+src/game/ov006/design_room_init.c:
+    complete
+    .text       start:0x02350874 end:0x02350cdc
+    .data       start:0x0236a1e0 end:0x0236a1f0
+
+src/game/ov006/ov006_reset_map_view.c:
+    complete
+    .text       start:0x02350cdc end:0x02350e38
+
+src/game/ov006/design_room_exit.c:
+    complete
+    .text       start:0x02350e38 end:0x02350eb0
+
+src/game/ov006/func_ov006_02350eb0.c:
+    complete
+    .text       start:0x02350eb0 end:0x02350ec0
+
+src/game/ov006/func_ov006_02350ec0.c:
+    complete
+    .text       start:0x02350ec0 end:0x02350ee8
+    .data       start:0x0236a1f0 end:0x0236a408
+
+src/game/ov006/func_ov006_02350ee8.c:
+    complete
+    .text       start:0x02350ee8 end:0x02350f10
+
+src/game/ov006/func_ov006_02350f10.c:
+    complete
+    .text       start:0x02350f10 end:0x02350f20
+
+src/game/ov006/ov006_post_request.c:
+    complete
+    .text       start:0x02350f20 end:0x02350f44
+
+src/game/ov006/ov006_match_cell_to_left_tile.c:
+    complete
+    .text       start:0x02350f44 end:0x02351238
+    .data       start:0x0236a408 end:0x0236a4cc
+
+src/game/ov006/ov006_get_cell_matched_to_left.c:
+    complete
+    .text       start:0x02351238 end:0x02351288
+
+src/game/ov006/ov006_is_land_tile.c:
+    complete
+    .text       start:0x02351288 end:0x02351304
+
+src/game/ov006/ov006_is_not_sea_tile.c:
+    complete
+    .text       start:0x02351304 end:0x02351380
+
+src/game/ov006/ov006_is_land_neighbor.c:
+    complete
+    .text       start:0x02351380 end:0x02351458
+
+src/game/ov006/ov006_get_property_cell.c:
+    complete
+    .text       start:0x02351458 end:0x02351714
+
+src/game/ov006/ov006_set_terrain.c:
+    complete
+    .text       start:0x02351714 end:0x02351780
+
+src/game/ov006/ov006_tile_matches.c:
+    complete
+    .text       start:0x02351780 end:0x02351828
+
+src/game/ov006/ov006_store_map_cell.c:
+    complete
+    .text       start:0x02351828 end:0x0235189c
+
+src/game/ov006/ov006_set_up_darken_window.c:
+    complete
+    .text       start:0x0235189c end:0x02351aa4
+
+src/game/ov006/func_ov006_02351aa4.c:
+    complete
+    .text       start:0x02351aa4 end:0x02351ac4
+
+src/game/ov006/func_ov006_02351ac4.c:
+    complete
+    .text       start:0x02351ac4 end:0x02351b2c
+
+src/game/ov006/ov006_load_slot_tiles.c:
+    complete
+    .text       start:0x02351b2c end:0x02351bf0
+    .bss        start:0x0236d644 end:0x0236d744
+
+src/game/ov006/ov006_queue_slot_sprites.c:
+    complete
+    .text       start:0x02351bf0 end:0x02351c80
+    .data       start:0x0236a4cc end:0x0236a7a0
+
+src/game/ov006/ov006_set_entry_tile.c:
+    complete
+    .text       start:0x02351c80 end:0x02351f4c
+
+src/game/ov006/ov006_load_terrain_icons.c:
+    complete
+    .text       start:0x02351f4c end:0x02351fac
+    .data       start:0x0236a7a0 end:0x0236a7b4
+
+src/game/ov006/ov006_load_army_tiles.c:
+    complete
+    .text       start:0x02351fac end:0x02352048
+
+src/game/ov006/ov006_load_terrain_tiles.c:
+    complete
+    .text       start:0x02352048 end:0x023520b4
+
+src/game/ov006/ov006_load_terrain_palettes.c:
+    complete
+    .text       start:0x023520b4 end:0x023521b4
+
+src/game/ov006/ov006_queue_terrain_entry_sprites.c:
+    complete
+    .text       start:0x023521b4 end:0x02352400
+
+src/game/ov006/func_ov006_02352400.c:
+    complete
+    .text       start:0x02352400 end:0x0235248c
+    .data       start:0x0236a7b4 end:0x0236a810
+
+src/game/ov006/ov006_load_co_icons.c:
+    complete
+    .text       start:0x0235248c end:0x0235257c
+
+src/game/ov006/ov006_queue_entry_sprites.c:
+    complete
+    .text       start:0x0235257c end:0x023526c8
+    .data       start:0x0236a810 end:0x0236a9d8
+
+src/game/ov006/func_ov006_023526c8.c:
+    complete
+    .text       start:0x023526c8 end:0x02352708
+
+src/game/ov006/func_ov006_02352708.c:
+    complete
+    .text       start:0x02352708 end:0x02352764
+
+src/game/ov006/func_ov006_02352764.c:
+    complete
+    .text       start:0x02352764 end:0x023527ac
+
+src/game/ov006/ov006_set_up_screens.c:
+    complete
+    .text       start:0x023527ac end:0x02352ab8
+
+src/game/ov006/ov006_draw_property_counts.c:
+    complete
+    .text       start:0x02352ab8 end:0x02352f2c
+
+src/game/ov006/ov006_load_property_count_graphics.c:
+    complete
+    .text       start:0x02352f2c end:0x02353304
+
+src/game/ov006/ov006_load_army_terrain_graphics.c:
+    complete
+    .text       start:0x02353304 end:0x023533f0
+
+src/game/ov006/ov006_reset_screen1_effects.c:
+    complete
+    .text       start:0x023533f0 end:0x02353598
+
+src/game/ov006/ov006_load_mapedit_graphics.c:
+    complete
+    .text       start:0x02353598 end:0x0235382c
+
+src/game/ov006/ov006_draw_name_field.c:
+    complete
+    .text       start:0x0235382c end:0x023538e8
+
+src/game/ov006/ov006_update_sub_screen.c:
+    complete
+    .text       start:0x023538e8 end:0x02353c28
+
+src/game/ov006/ov006_load_tool_unit_preview.c:
+    complete
+    .text       start:0x02353c28 end:0x02353d44
+
+src/game/ov006/ov006_load_entry_terrain_graphics.c:
+    complete
+    .text       start:0x02353d44 end:0x02353e24
+
+src/game/ov006/ov006_queue_screen1_sprites.c:
+    complete
+    .text       start:0x02353e24 end:0x02353f7c
+    .data       start:0x0236a9d8 end:0x0236ab28
+
+src/game/ov006/func_ov006_02353f7c.c:
+    complete
+    .text       start:0x02353f7c end:0x0235402c
+
+src/game/ov006/func_ov006_0235402c.c:
+    complete
+    .text       start:0x0235402c end:0x02354090
+
+src/game/ov006/func_ov006_02354090.c:
+    complete
+    .text       start:0x02354090 end:0x023540ec
+
+src/game/ov006/func_ov006_023540ec.c:
+    complete
+    .text       start:0x023540ec end:0x02354108
+
+src/game/ov006/func_ov006_02354108.c:
+    complete
+    .text       start:0x02354108 end:0x02354168
+
+src/game/ov006/func_ov006_02354168.c:
+    complete
+    .text       start:0x02354168 end:0x0235418c
+
+src/game/ov006/func_ov006_0235418c.c:
+    complete
+    .text       start:0x0235418c end:0x023541b0
+
+src/game/ov006/func_ov006_023541b0.c:
+    complete
+    .text       start:0x023541b0 end:0x023541d4
+
+src/game/ov006/func_ov006_023541d4.c:
+    complete
+    .text       start:0x023541d4 end:0x023541f8
+
+src/game/ov006/func_ov006_023541f8.c:
+    complete
+    .text       start:0x023541f8 end:0x0235421c
+
+src/game/ov006/ov006_prepare_script_screen.c:
+    complete
+    .text       start:0x0235421c end:0x02354250
+
+src/game/ov006/func_ov006_02354250.c:
+    complete
+    .text       start:0x02354250 end:0x0235427c
+
+src/game/ov006/func_ov006_0235427c.c:
+    complete
+    .text       start:0x0235427c end:0x023542a8
+    .data       start:0x0236ab34 end:0x0236abc4
+
+src/game/ov006/func_ov006_023542a8.c:
+    complete
+    .text       start:0x023542a8 end:0x023542d4
+    .data       start:0x0236abc4 end:0x0236abfc
+
+src/game/ov006/func_ov006_023542d4.c:
+    complete
+    .text       start:0x023542d4 end:0x02354300
+    .data       start:0x0236abfc end:0x0236ac34
+
+src/game/ov006/func_ov006_02354300.c:
+    complete
+    .text       start:0x02354300 end:0x0235432c
+    .data       start:0x0236ac34 end:0x0236acc4
+
+src/game/ov006/func_ov006_0235432c.c:
+    complete
+    .text       start:0x0235432c end:0x0235433c
+
+src/game/ov006/func_ov006_0235433c.c:
+    complete
+    .text       start:0x0235433c end:0x0235434c
+
+src/game/ov006/func_ov006_0235434c.c:
+    complete
+    .text       start:0x0235434c end:0x0235435c
+
+src/game/ov006/func_ov006_0235435c.c:
+    complete
+    .text       start:0x0235435c end:0x0235436c
+
+src/game/ov006/func_ov006_0235436c.c:
+    complete
+    .text       start:0x0235436c end:0x0235437c
+
+src/game/ov006/ov006_open_screen.c:
+    complete
+    .text       start:0x0235437c end:0x023543c4
+
+src/game/ov006/func_ov006_023543c4.c:
+    complete
+    .text       start:0x023543c4 end:0x023543e8
+
+src/game/ov006/func_ov006_023543e8.c:
+    complete
+    .text       start:0x023543e8 end:0x02354414
+
+src/game/ov006/func_ov006_02354414.c:
+    complete
+    .text       start:0x02354414 end:0x02354444
+
+src/game/ov006/func_ov006_02354444.c:
+    complete
+    .text       start:0x02354444 end:0x023544c4
+    .data       start:0x0236acc4 end:0x0236af9c
+
+src/game/ov006/func_ov006_023544c4.c:
+    complete
+    .text       start:0x023544c4 end:0x023545ac
+
+src/game/ov006/func_ov006_023545ac.c:
+    complete
+    .text       start:0x023545ac end:0x023545dc
+
+src/game/ov006/func_ov006_023545dc.c:
+    complete
+    .text       start:0x023545dc end:0x023545ec
+
+src/game/ov006/func_ov006_023545ec.c:
+    complete
+    .text       start:0x023545ec end:0x02354648
+
+src/game/ov006/ov006_open_popup_menu.c:
+    complete
+    .text       start:0x02354648 end:0x02354680
+    .data       start:0x0236af9c end:0x0236b56c
+
+src/game/ov006/func_ov006_02354680.c:
+    complete
+    .text       start:0x02354680 end:0x02354684
+
+src/game/ov006/func_ov006_02354684.c:
+    complete
+    .text       start:0x02354684 end:0x023546a0
+
+src/game/ov006/func_ov006_023546a0.c:
+    complete
+    .text       start:0x023546a0 end:0x023546bc
+
+src/game/ov006/ov006_popup_choice_start_script_a.c:
+    complete
+    .text       start:0x023546bc end:0x023546ec
+
+src/game/ov006/ov006_popup_choice_start_script_b.c:
+    complete
+    .text       start:0x023546ec end:0x02354724
+
+src/game/ov006/ov006_clear_layer1_menu_box.c:
+    complete
+    .text       start:0x02354724 end:0x02354778
+
+src/game/ov006/func_ov006_02354778.c:
+    complete
+    .text       start:0x02354778 end:0x023547b4
+
+src/game/ov006/func_ov006_023547b4.c:
+    complete
+    .text       start:0x023547b4 end:0x023547bc
+
+src/game/ov006/func_ov006_023547bc.c:
+    complete
+    .text       start:0x023547bc end:0x02354870
+    .data       start:0x0236b62c end:0x0236b634
+
+src/game/ov006/ov006_load_slot_button_graphics.c:
+    complete
+    .text       start:0x02354870 end:0x02354910
+
+src/game/ov006/ov006_slots_are_shown.c:
+    complete
+    .text       start:0x02354910 end:0x02354968
+
+src/game/ov006/ov006_start_slots_slide_out.c:
+    complete
+    .text       start:0x02354968 end:0x023549ac
+
+src/game/ov006/ov006_start_slots_slide_in.c:
+    complete
+    .text       start:0x023549ac end:0x023549f0
+
+src/game/ov006/ov006_init_slot_buttons.c:
+    complete
+    .text       start:0x023549f0 end:0x02354a20
+
+src/game/ov006/ov006_remove_slot_buttons.c:
+    complete
+    .text       start:0x02354a20 end:0x02354a44
+
+src/game/ov006/ov006_add_slot_buttons.c:
+    complete
+    .text       start:0x02354a44 end:0x02354b2c
+
+src/game/ov006/ov006_toggle_chosen_button.c:
+    complete
+    .text       start:0x02354b2c end:0x02354bac
+
+src/game/ov006/ov006_press_menu_button.c:
+    complete
+    .text       start:0x02354bac end:0x02354fd4
+
+src/game/ov006/func_ov006_02354fd4.c:
+    complete
+    .text       start:0x02354fd4 end:0x02354ffc
+
+src/game/ov006/ov006_update_slot_button.c:
+    complete
+    .text       start:0x02354ffc end:0x023552d4
+
+src/game/ov006/ov006_choose_button36.c:
+    complete
+    .text       start:0x023552d4 end:0x02355318
+
+src/game/ov006/ov006_choose_button39.c:
+    complete
+    .text       start:0x02355318 end:0x0235535c
+
+src/game/ov006/ov006_choose_button34.c:
+    complete
+    .text       start:0x0235535c end:0x023553a0
+
+src/game/ov006/ov006_choose_button38.c:
+    complete
+    .text       start:0x023553a0 end:0x023553e4
+
+src/game/ov006/ov006_remove_screen0_button241.c:
+    complete
+    .text       start:0x023553e4 end:0x02355444
+
+src/game/ov006/func_ov006_02355444.c:
+    complete
+    .text       start:0x02355444 end:0x023554a4
+
+src/game/ov006/ov006_add_screen0_button.c:
+    complete
+    .text       start:0x023554a4 end:0x02355514
+    .data       start:0x0236b634 end:0x0236b65c
+
+src/game/ov006/func_ov006_02355514.c:
+    complete
+    .text       start:0x02355514 end:0x02355584
+    .data       start:0x0236b65c end:0x0236b6ac
+
+src/game/ov006/func_ov006_02355584.c:
+    complete
+    .text       start:0x02355584 end:0x023555bc
+
+src/game/ov006/func_ov006_023555bc.c:
+    complete
+    .text       start:0x023555bc end:0x02355610
+
+src/game/ov006/func_ov006_02355610.c:
+    complete
+    .text       start:0x02355610 end:0x0235566c
+
+src/game/ov006/ov006_add_tool_buttons.c:
+    complete
+    .text       start:0x0235566c end:0x023557b8
+
+src/game/ov006/ov006_queue_tool_button_icons.c:
+    complete
+    .text       start:0x023557b8 end:0x02355a10
+    .data       start:0x0236b6b8 end:0x0236b7e4
+
+src/game/ov006/ov006_set_entry_page.c:
+    complete
+    .text       start:0x02355a10 end:0x02355ac4
+
+src/game/ov006/ov006_on_tool_button.c:
+    complete
+    .text       start:0x02355ac4 end:0x02355b44
+
+src/game/ov006/func_ov006_02355b44.c:
+    complete
+    .text       start:0x02355b44 end:0x02355bd4
+
+src/game/ov006/func_ov006_02355bd4.c:
+    complete
+    .text       start:0x02355bd4 end:0x02355c58
+
+src/game/ov006/ov006_add_entry_buttons.c:
+    complete
+    .text       start:0x02355c58 end:0x02355d84
+
+src/game/ov006/func_ov006_02355d84.c:
+    complete
+    .text       start:0x02355d84 end:0x02355d98
+
+src/game/ov006/ov006_entry_button_keys.c:
+    complete
+    .text       start:0x02355d98 end:0x02356328
+
+src/game/ov006/ov006_update_entry_view.c:
+    complete
+    .text       start:0x02356328 end:0x023564b0
+
+src/game/ov006/func_ov006_023564b0.c:
+    complete
+    .text       start:0x023564b0 end:0x023564c4
+
+src/game/ov006/ov006_update_army_co_panel.c:
+    complete
+    .text       start:0x023564c4 end:0x02357674
+    .data       start:0x0236b7e4 end:0x0236b800
+
+src/game/ov006/func_ov006_02357674.c:
+    complete
+    .text       start:0x02357674 end:0x02357694
+
+src/game/ov006/func_ov006_02357694.c:
+    complete
+    .text       start:0x02357694 end:0x023576c4
+
+src/game/ov006/func_ov006_023576c4.c:
+    complete
+    .text       start:0x023576c4 end:0x023576f4
+
+src/game/ov006/func_ov006_023576f4.c:
+    complete
+    .text       start:0x023576f4 end:0x02357734
+
+src/game/ov006/func_ov006_02357734.c:
+    complete
+    .text       start:0x02357734 end:0x02357760
+
+src/game/ov006/func_ov006_02357760.c:
+    complete
+    .text       start:0x02357760 end:0x02357770
+
+src/game/ov006/func_ov006_02357770.c:
+    complete
+    .text       start:0x02357770 end:0x0235779c
+
+src/game/ov006/ov006_open_save_menu.c:
+    complete
+    .text       start:0x0235779c end:0x023578bc
+
+src/game/ov006/func_ov006_023578bc.c:
+    complete
+    .text       start:0x023578bc end:0x023578e8
+
+src/game/ov006/func_ov006_023578e8.c:
+    complete
+    .text       start:0x023578e8 end:0x0235790c
+
+src/game/ov006/func_ov006_0235790c.c:
+    complete
+    .text       start:0x0235790c end:0x02357920
+
+src/game/ov006/func_ov006_02357920.c:
+    complete
+    .text       start:0x02357920 end:0x0235794c
+
+src/game/ov006/ov006_open_load_menu.c:
+    complete
+    .text       start:0x0235794c end:0x02357a6c
+    .data       start:0x0236b8b0 end:0x0236c040
+
+src/game/ov006/func_ov006_02357a6c.c:
+    complete
+    .text       start:0x02357a6c end:0x02357a98
+
+src/game/ov006/func_ov006_02357a98.c:
+    complete
+    .text       start:0x02357a98 end:0x02357aa8
+
+src/game/ov006/func_ov006_02357aa8.c:
+    complete
+    .text       start:0x02357aa8 end:0x02357ab8
+
+src/game/ov006/func_ov006_02357ab8.c:
+    complete
+    .text       start:0x02357ab8 end:0x02357ac8
+
+src/game/ov006/ov006_start_id_script.c:
+    complete
+    .text       start:0x02357ac8 end:0x02357bcc
+
+src/game/ov006/ov006_load_id_text.c:
+    complete
+    .text       start:0x02357bcc end:0x02357c80
+
+src/game/ov006/func_ov006_02357c80.c:
+    complete
+    .text       start:0x02357c80 end:0x02357c90
+
+src/game/ov006/func_ov006_02357c90.c:
+    complete
+    .text       start:0x02357c90 end:0x02357ca0
+
+src/game/ov006/func_ov006_02357ca0.c:
+    complete
+    .text       start:0x02357ca0 end:0x02357cb8
+
+src/game/ov006/func_ov006_02357cb8.c:
+    complete
+    .text       start:0x02357cb8 end:0x02357d40
+
+src/game/ov006/func_ov006_02357d40.c:
+    complete
+    .text       start:0x02357d40 end:0x02357dc8
+
+src/game/ov006/func_ov006_02357dc8.c:
+    complete
+    .text       start:0x02357dc8 end:0x02357e14
+
+src/game/ov006/func_ov006_02357e14.c:
+    complete
+    .text       start:0x02357e14 end:0x02357e60
+
+src/game/ov006/func_ov006_02357e60.c:
+    complete
+    .text       start:0x02357e60 end:0x02357eac
+
+src/game/ov006/func_ov006_02357eac.c:
+    complete
+    .text       start:0x02357eac end:0x02357ef4
+
+src/game/ov006/func_ov006_02357ef4.c:
+    complete
+    .text       start:0x02357ef4 end:0x02357f84
+
+src/game/ov006/func_ov006_02357f84.c:
+    complete
+    .text       start:0x02357f84 end:0x02357f94
+
+src/game/ov006/func_ov006_02357f94.c:
+    complete
+    .text       start:0x02357f94 end:0x02357fa4
+
+src/game/ov006/func_ov006_02357fa4.c:
+    complete
+    .text       start:0x02357fa4 end:0x02357fb4
+
+src/game/ov006/ov006_update_id_flag.c:
+    complete
+    .text       start:0x02357fb4 end:0x023580c0
+
+src/game/ov006/func_ov006_023580c0.c:
+    complete
+    .text       start:0x023580c0 end:0x02358148
+
+src/game/ov006/ov006_draw_menu_line.c:
+    complete
+    .text       start:0x02358148 end:0x023581d8
+
+src/game/ov006/ov006_draw_menu_line_with_icon.c:
+    complete
+    .text       start:0x023581d8 end:0x02358284
+
+src/game/ov006/ov006_draw_menu_line_fixed_text.c:
+    complete
+    .text       start:0x02358284 end:0x023582c0
+
+src/game/ov006/func_ov006_023582c0.c:
+    complete
+    .text       start:0x023582c0 end:0x023582d0
+
+src/game/ov006/func_ov006_023582d0.c:
+    complete
+    .text       start:0x023582d0 end:0x023582e0
+
+src/game/ov006/func_ov006_023582e0.c:
+    complete
+    .text       start:0x023582e0 end:0x023582f0
+
+src/game/ov006/func_ov006_023582f0.c:
+    complete
+    .text       start:0x023582f0 end:0x02358388
+
+src/game/ov006/ov006_clear_layer0_box.c:
+    complete
+    .text       start:0x02358388 end:0x023583d8
+
+src/game/ov006/ov006_clear_windows_and_blend.c:
+    complete
+    .text       start:0x023583d8 end:0x023584e0
+
+src/game/ov006/ov006_darken_preview_box.c:
+    complete
+    .text       start:0x023584e0 end:0x0235864c
+
+src/game/ov006/ov006_clear_layer1_box.c:
+    complete
+    .text       start:0x0235864c end:0x0235869c
+
+src/game/ov006/func_ov006_0235869c.c:
+    complete
+    .text       start:0x0235869c end:0x023586ac
+
+src/game/ov006/ov006_has_non_space.c:
+    complete
+    .text       start:0x023586ac end:0x023586e0
+
+src/game/ov006/func_ov006_023586e0.c:
+    complete
+    .text       start:0x023586e0 end:0x02358750
+
+src/game/ov006/ov006_update_text_pages.c:
+    complete
+    .text       start:0x02358750 end:0x023589fc
+
+src/game/ov006/ov006_draw_text_page2.c:
+    complete
+    .text       start:0x023589fc end:0x02358b20
+
+src/game/ov006/ov006_draw_text_page1.c:
+    complete
+    .text       start:0x02358b20 end:0x02358dd0
+
+src/game/ov006/ov006_queue_page2_icons.c:
+    complete
+    .text       start:0x02358dd0 end:0x02358ef0
+
+src/game/ov006/ov006_queue_menu_sprites.c:
+    complete
+    .text       start:0x02358ef0 end:0x02358fec
+    .data       start:0x0236c040 end:0x0236c0c8
+
+src/game/ov006/func_ov006_02358fec.c:
+    complete
+    .text       start:0x02358fec end:0x02359030
+
+src/game/ov006/func_ov006_02359030.c:
+    complete
+    .text       start:0x02359030 end:0x023590c0
+
+src/game/ov006/ov006_refit_tile_cell.c:
+    complete
+    .text       start:0x023590c0 end:0x02359234
+
+src/game/ov006/ov006_generate_random_map.c:
+    complete
+    .text       start:0x02359234 end:0x02359344
+
+src/game/ov006/ov006_scatter_reefs.c:
+    complete
+    .text       start:0x02359344 end:0x023593c8
+
+src/game/ov006/ov006_add_shoals.c:
+    complete
+    .text       start:0x023593c8 end:0x02359584
+
+src/game/ov006/ov006_scatter_woods.c:
+    complete
+    .text       start:0x02359584 end:0x02359608
+
+src/game/ov006/ov006_add_roads.c:
+    complete
+    .text       start:0x02359608 end:0x02359744
+
+src/game/ov006/ov006_add_cities.c:
+    complete
+    .text       start:0x02359744 end:0x02359a38
+
+src/game/ov006/ov006_place_hqs.c:
+    complete
+    .text       start:0x02359a38 end:0x02359b7c
+
+src/game/ov006/ov006_scatter_mountains.c:
+    complete
+    .text       start:0x02359b7c end:0x02359c20
+    .bss        start:0x0236d744 end:0x0236d99c
+
+src/game/ov006/ov006_scatter_sea.c:
+    complete
+    .text       start:0x02359c20 end:0x02359db4
+
+src/game/ov006/ov006_place_roads_at_marks.c:
+    complete
+    .text       start:0x02359db4 end:0x02359e94
+
+src/game/ov006/ov006_mark_link_path.c:
+    complete
+    .text       start:0x02359e94 end:0x0235a1ac
+
+src/game/ov006/ov006_pick_link_tiles.c:
+    complete
+    .text       start:0x0235a1ac end:0x0235a7c0
+
+src/game/ov006/ov006_grow_cells.c:
+    complete
+    .text       start:0x0235a7c0 end:0x0235a904
+
+src/game/ov006/ov006_pick_random_cell_between.c:
+    complete
+    .text       start:0x0235a904 end:0x0235aa60
+
+src/game/ov006/ov006_pick_random_cell_near.c:
+    complete
+    .text       start:0x0235aa60 end:0x0235ab7c
+
+src/game/ov006/ov006_find_random_clear_cell.c:
+    complete
+    .text       start:0x0235ab7c end:0x0235ac78
+
+src/game/ov006/ov006_pick_random_cell_block.c:
+    complete
+    .text       start:0x0235ac78 end:0x0235ae48
+
+src/game/ov006/ov006_find_random_cell.c:
+    complete
+    .text       start:0x0235ae48 end:0x0235af38
+
+src/game/ov006/ov006_place_random_hq.c:
+    complete
+    .text       start:0x0235af38 end:0x0235b0e4
+
+src/game/ov006/ov006_place_hq.c:
+    complete
+    .text       start:0x0235b0e4 end:0x0235b300
+
+src/game/ov006/ov006_try_place_bridge.c:
+    complete
+    .text       start:0x0235b300 end:0x0235b404
+
+src/game/ov006/ov006_is_area_clear.c:
+    complete
+    .text       start:0x0235b404 end:0x0235b46c
+
+src/game/ov006/func_ov006_0235b46c.c:
+    complete
+    .text       start:0x0235b46c end:0x0235b784
+
+src/game/ov006/func_ov006_0235b784.c:
+    complete
+    .text       start:0x0235b784 end:0x0235b868
+
+src/game/ov006/func_ov006_0235b868.c:
+    complete
+    .text       start:0x0235b868 end:0x0235b958
+
+src/game/ov006/ov006_set_map_cell.c:
+    complete
+    .text       start:0x0235b958 end:0x0235c0e8
+
+src/game/ov006/ov006_roll_cell_chance.c:
+    complete
+    .text       start:0x0235c0e8 end:0x0235c224
+
+src/game/ov006/ov006_count_cell_neighbors.c:
+    complete
+    .text       start:0x0235c224 end:0x0235c3a0
+
+src/game/ov006/ov006_settle_seed_tiles.c:
+    complete
+    .text       start:0x0235c3a0 end:0x0235c4fc
+
+src/game/ov006/ov006_mark_map_border.c:
+    complete
+    .text       start:0x0235c4fc end:0x0235c5ec
+
+src/game/ov006/ov006_abs.c:
+    complete
+    .text       start:0x0235c5ec end:0x0235c5f8
+
+src/game/ov006/ov006_random_map_coord.c:
+    complete
+    .text       start:0x0235c5f8 end:0x0235c684
+
+src/game/ov006/ov006_load_preset_map.c:
+    complete
+    .text       start:0x0235c684 end:0x0235cc6c
+
+src/game/ov006/func_ov006_0235cc6c.c:
+    complete
+    .text       start:0x0235cc6c end:0x0235cd04
+
+src/game/ov006/ov006_fill_map_for_screen.c:
+    complete
+    .text       start:0x0235cd04 end:0x0235cfc0
+
+src/game/ov006/ov006_new_map.c:
+    complete
+    .text       start:0x0235cfc0 end:0x0235d0e8
+
+src/game/ov006/ov006_paint_terrain_at_cursor.c:
+    complete
+    .text       start:0x0235d0e8 end:0x0235d64c
+
+src/game/ov006/ov006_refit_tile_by_terrain.c:
+    complete
+    .text       start:0x0235d64c end:0x0235d7dc
+
+src/game/ov006/ov006_refit_cells_around.c:
+    complete
+    .text       start:0x0235d7dc end:0x0235da1c
+
+src/game/ov006/func_ov006_0235da1c.c:
+    complete
+    .text       start:0x0235da1c end:0x0235da70
+
+src/game/ov006/func_ov006_0235da70.c:
+    complete
+    .text       start:0x0235da70 end:0x0235db00
+
+src/game/ov006/ov006_get_water_cell.c:
+    complete
+    .text       start:0x0235db00 end:0x0235dd24
+
+src/game/ov006/func_ov006_0235dd24.c:
+    complete
+    .text       start:0x0235dd24 end:0x0235ddac
+
+src/game/ov006/ov006_turn_to_sea.c:
+    complete
+    .text       start:0x0235ddac end:0x0235dedc
+
+src/game/ov006/ov006_fit_water_cells_in_block.c:
+    complete
+    .text       start:0x0235dedc end:0x0235e04c
+
+src/game/ov006/ov006_fit_water_cell.c:
+    complete
+    .text       start:0x0235e04c end:0x0235e0f0
+
+src/game/ov006/ov006_scroll_map_view.c:
+    complete
+    .text       start:0x0235e0f0 end:0x0235e498
+
+src/game/ov006/ov006_move_cursor.c:
+    complete
+    .text       start:0x0235e498 end:0x0235e620
+
+src/game/ov006/ov006_update_cursor_from_touch.c:
+    complete
+    .text       start:0x0235e620 end:0x0235e82c
+
+src/game/ov006/ov006_check_tool_at_cursor.c:
+    complete
+    .text       start:0x0235e82c end:0x0235ea50
+
+src/game/ov006/ov006_pick_tool_at_cursor.c:
+    complete
+    .text       start:0x0235ea50 end:0x0235eb7c
+
+src/game/ov006/ov006_update_map_editor.c:
+    complete
+    .text       start:0x0235eb7c end:0x0235f088
+
+src/game/ov006/ov006_read_edit_input.c:
+    complete
+    .text       start:0x0235f088 end:0x0235f1c0
+
+src/game/ov006/ov006_remove_unit_on_impassable_tile.c:
+    complete
+    .text       start:0x0235f1c0 end:0x0235f288
+
+src/game/ov006/ov006_get_unit_code_at.c:
+    complete
+    .text       start:0x0235f288 end:0x0235f304
+
+src/game/ov006/ov006_remove_unit_at.c:
+    complete
+    .text       start:0x0235f304 end:0x0235f3b4
+
+src/game/ov006/ov006_delete_marked_unit.c:
+    complete
+    .text       start:0x0235f3b4 end:0x0235f45c
+
+src/game/ov006/ov006_place_unit_at_cursor.c:
+    complete
+    .text       start:0x0235f45c end:0x0235f690
+
+src/game/ov006/func_ov006_0235f690.c:
+    complete
+    .text       start:0x0235f690 end:0x0235f6f8
+
+src/game/ov006/ov006_can_place_bridge.c:
+    complete
+    .text       start:0x0235f6f8 end:0x0235fa7c
+
+src/game/ov006/ov006_place_bridge_by_pattern.c:
+    complete
+    .text       start:0x0235fa7c end:0x0235fb54
+
+src/game/ov006/ov006_place_bridge.c:
+    complete
+    .text       start:0x0235fb54 end:0x023600e8
+
+src/game/ov006/ov006_get_adjacent_bridge_cell.c:
+    complete
+    .text       start:0x023600e8 end:0x02360240
+
+src/game/ov006/ov006_get_neighbor_mask.c:
+    complete
+    .text       start:0x02360240 end:0x02360308
+
+src/game/ov006/func_ov006_02360308.c:
+    complete
+    .text       start:0x02360308 end:0x023603d0
+
+src/game/ov006/ov006_is_bridge_cell.c:
+    complete
+    .text       start:0x023603d0 end:0x02360428
+
+src/game/ov006/ov006_is_bridge_tile.c:
+    complete
+    .text       start:0x02360428 end:0x023604a4
+
+src/game/ov006/func_ov006_023604a4.c:
+    complete
+    .text       start:0x023604a4 end:0x02360590
+
+src/game/ov006/ov006_reset_neighbors_to_sea.c:
+    complete
+    .text       start:0x02360590 end:0x02360a78
+
+src/game/ov006/ov006_count_neighbors_on_side.c:
+    complete
+    .text       start:0x02360a78 end:0x02360e10
+
+src/game/ov006/ov006_get_river_piece.c:
+    complete
+    .text       start:0x02360e10 end:0x02360f90
+
+src/game/ov006/ov006_get_land_mask_piece.c:
+    complete
+    .text       start:0x02360f90 end:0x02361114
+
+src/game/ov006/ov006_get_land_piece_if_not_sea.c:
+    complete
+    .text       start:0x02361114 end:0x023612bc
+
+src/game/ov006/ov006_get_neighbor_tile.c:
+    complete
+    .text       start:0x023612bc end:0x0236146c
+
+src/game/ov006/ov006_refresh_neighbor_river_cells.c:
+    complete
+    .text       start:0x0236146c end:0x02361684
+
+src/game/ov006/ov006_refresh_neighbor_rivers.c:
+    complete
+    .text       start:0x02361684 end:0x02361978
+
+src/game/ov006/ov006_add_river_mouths.c:
+    complete
+    .text       start:0x02361978 end:0x02361de0
+
+src/game/ov006/ov006_place_river.c:
+    complete
+    .text       start:0x02361de0 end:0x023620cc
+
+src/game/ov006/ov006_count_river_or_bridge_neighbors.c:
+    complete
+    .text       start:0x023620cc end:0x023622bc
+
+src/game/ov006/ov006_count_river_neighbors.c:
+    complete
+    .text       start:0x023622bc end:0x023624b4
+
+src/game/ov006/func_ov006_023624b4.c:
+    complete
+    .text       start:0x023624b4 end:0x02362548
+
+src/game/ov006/ov006_is_plain_river.c:
+    complete
+    .text       start:0x02362548 end:0x023625c8
+
+src/game/ov006/ov006_counts_as_river.c:
+    complete
+    .text       start:0x023625c8 end:0x023629ac
+
+src/game/ov006/ov006_is_river_or_bridge_on_river.c:
+    complete
+    .text       start:0x023629ac end:0x02362cd0
+
+src/game/ov006/ov006_is_water_tile.c:
+    complete
+    .text       start:0x02362cd0 end:0x02362d78
+
+src/game/ov006/ov006_mouth_has_no_outlet.c:
+    complete
+    .text       start:0x02362d78 end:0x0236311c
+
+src/game/ov006/ov006_is_special_cell.c:
+    complete
+    .text       start:0x0236311c end:0x02363198
+
+src/game/ov006/func_ov006_02363198.c:
+    complete
+    .text       start:0x02363198 end:0x023631a8
+
+src/game/ov006/ov006_place_mountain.c:
+    complete
+    .text       start:0x023631a8 end:0x02363238
+
+src/game/ov006/ov006_refresh_neighbor_shoals.c:
+    complete
+    .text       start:0x02363238 end:0x02363438
+
+src/game/ov006/ov006_place_shoal.c:
+    complete
+    .text       start:0x02363438 end:0x0236352c
+
+src/game/ov006/ov006_get_shoal_graphic.c:
+    complete
+    .text       start:0x0236352c end:0x02363cb8
+
+src/game/ov006/func_ov006_02363cb8.c:
+    complete
+    .text       start:0x02363cb8 end:0x02363d80
+
+src/game/ov006/ov006_count_matching_neighbors.c:
+    complete
+    .text       start:0x02363d80 end:0x02363eb0
+
+src/game/ov006/ov006_is_bare_shoal.c:
+    complete
+    .text       start:0x02363eb0 end:0x02363f04
+
+src/game/ov006/ov006_refit_tile.c:
+    complete
+    .text       start:0x02363f04 end:0x023641a4
+
+src/game/ov006/ov006_refit_around.c:
+    complete
+    .text       start:0x023641a4 end:0x02364328
+
+src/game/ov006/ov006_paint_sea.c:
+    complete
+    .text       start:0x02364328 end:0x023644ec
+
+src/game/ov006/ov006_place_reef.c:
+    complete
+    .text       start:0x023644ec end:0x02364844
+
+src/game/ov006/ov006_check_reefs_around.c:
+    complete
+    .text       start:0x02364844 end:0x023649a8
+
+src/game/ov006/ov006_reef_to_sea_if_not_open_water.c:
+    complete
+    .text       start:0x023649a8 end:0x02364a08
+
+src/game/ov006/ov006_is_surrounded_by_water.c:
+    complete
+    .text       start:0x02364a08 end:0x02364d14
+
+src/game/ov006/ov006_is_bare_sea.c:
+    complete
+    .text       start:0x02364d14 end:0x02364d78
+
+src/game/ov006/ov006_is_bare_reef_or_sea.c:
+    complete
+    .text       start:0x02364d78 end:0x02364ddc
+
+src/game/ov006/ov006_pack_army_slots.c:
+    complete
+    .text       start:0x02364ddc end:0x02365680
+
+src/game/ov006/ov006_find_army_layout.c:
+    complete
+    .text       start:0x02365680 end:0x02365754
+
+src/game/ov006/ov006_is_map_playable.c:
+    complete
+    .text       start:0x02365754 end:0x0236589c
+
+src/game/ov006/ov006_count_army_factories.c:
+    complete
+    .text       start:0x0236589c end:0x023659b4
+
+src/game/ov006/ov006_find_hqs.c:
+    complete
+    .text       start:0x023659b4 end:0x02365adc
+
+src/game/ov006/ov006_count_property_tiles_matching.c:
+    complete
+    .text       start:0x02365adc end:0x02365ba8
+
+src/game/ov006/ov006_count_property_tiles.c:
+    complete
+    .text       start:0x02365ba8 end:0x02365c60
+
+src/game/ov006/ov006_get_tile_property_kind.c:
+    complete
+    .text       start:0x02365c60 end:0x02365cb4
+
+src/game/ov006/ov006_get_property_kind.c:
+    complete
+    .text       start:0x02365cb4 end:0x02365d34
+
+src/game/ov006/ov006_clear_hq_position.c:
+    complete
+    .text       start:0x02365d34 end:0x02365db4
+
+src/game/ov006/ov006_set_hq_position.c:
+    complete
+    .text       start:0x02365db4 end:0x02365e30
+
+src/game/ov006/ov006_get_hq_position.c:
+    complete
+    .text       start:0x02365e30 end:0x02365eec
+
+src/game/ov006/ov006_remove_property.c:
+    complete
+    .text       start:0x02365eec end:0x02366064
+
+src/game/ov006/ov006_add_property.c:
+    complete
+    .text       start:0x02366064 end:0x02366288
+
+src/game/ov006/ov006_place_property.c:
+    complete
+    .text       start:0x02366288 end:0x0236652c
+
+src/game/ov006/ov006_break_cell_block.c:
+    complete
+    .text       start:0x0236652c end:0x02366e4c
+
+src/game/ov006/ov006_set_cell_and_fit.c:
+    complete
+    .text       start:0x02366e4c end:0x02366e88
+
+src/game/ov006/ov006_place_wood.c:
+    complete
+    .text       start:0x02366e88 end:0x02366f9c
+
+src/game/ov006/ov006_refit_cell_to_right.c:
+    complete
+    .text       start:0x02366f9c end:0x0236700c
+
+src/game/ov006/ov006_place_road.c:
+    complete
+    .text       start:0x0236700c end:0x023670ec
+
+src/game/ov006/ov006_get_road_cell.c:
+    complete
+    .text       start:0x023670ec end:0x02367260
+    .data       start:0x0236c0d4 end:0x0236d2dc
+
+src/game/ov006/ov006_is_road_or_vertical_bridge.c:
+    complete
+    .text       start:0x02367260 end:0x023672d8
+
+src/game/ov006/ov006_is_road_or_horizontal_bridge.c:
+    complete
+    .text       start:0x023672d8 end:0x02367350
+
+src/game/ov006/ov006_is_road_or_bridge_tile.c:
+    complete
+    .text       start:0x02367350 end:0x023673b4
+
+src/game/ov006/ov006_cannot_place_pipe_seam.c:
+    complete
+    .text       start:0x023673b4 end:0x02367560
+
+src/game/ov006/ov006_place_pipe_seam.c:
+    complete
+    .text       start:0x02367560 end:0x023675e0
+
+src/game/ov006/ov006_place_pipe.c:
+    complete
+    .text       start:0x023675e0 end:0x0236766c
+
+src/game/ov006/ov006_get_pipe_end_cell.c:
+    complete
+    .text       start:0x0236766c end:0x023679e0
+
+src/game/ov006/ov006_refit_joined_cells_in_cross.c:
+    complete
+    .text       start:0x023679e0 end:0x02367a70
+
+src/game/ov006/ov006_refit_joined_cells_around.c:
+    complete
+    .text       start:0x02367a70 end:0x02368114
+
+src/game/ov006/ov006_get_pipe_seam_cell.c:
+    complete
+    .text       start:0x02368114 end:0x023681b0
+
+src/game/ov006/ov006_fit_pipe_cell.c:
+    complete
+    .text       start:0x023681b0 end:0x023694d0
+
+src/game/ov006/ov006_is_joined_piece_connected.c:
+    complete
+    .text       start:0x023694d0 end:0x02369bc4
+
+src/game/ov006/ov006_get_pipe_neighbor_hold.c:
+    complete
+    .text       start:0x02369bc4 end:0x02369e04
+
+src/game/ov006/ov006_get_pipe_link.c:
+    complete
+    .text       start:0x02369e04 end:0x0236a1d0
+    .data       start:0x0236d5e8 end:0x0236d640
+
+src/game/ov006/func_ov006_0236a1d0.c:
+    complete
+    .text       start:0x0236a1d0 end:0x0236a1d4

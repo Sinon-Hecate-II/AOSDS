@@ -1,0 +1,33 @@
+@ Ov004Task_RunPressStartScreen
++60 press start until MainMenu_Setup
++180 shot main
++10 shot touch-128-72
++4 shot release-touch
++90 shot menu
++10 press a until func_0210322c
+@ MapSelect_Init
++90 shot maps
++10 press l
++90 shot linked-maps
++10 press a until MapSelect_ConfirmMap
+@ Game_State15_RunStep within 3000
++60 shot linked-setup
++20 press a
++30 shot linked-popup
++20 press a
++100 shot linked-co
++30 press start until CoSelectScreen_BeginExit
+@ Game_State15_RunStep within 2000
++30 press a until func_020bc5c0
++20 press up until PopupMenu_HandleKeys
++15 press a
+@ ChoicePrompt_Update
++10 press left until ChoicePrompt_DrawCursor
++10 press a
+expect reach func_020e88ac within 600
+expect reach Game_State15_RunStep within 400
++90 shot linked-day1
+expect mem data_02183b08+0x1b8 u16 == 178
+expect mem data_02189cd8+0x1b8 u16 == 183
+expect mem data_02183b08+0x0 u16 == 1
+end

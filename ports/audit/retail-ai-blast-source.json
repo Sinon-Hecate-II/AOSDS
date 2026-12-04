@@ -1,0 +1,85 @@
+{
+  "parity_verified": false,
+  "callbacks": [
+    {
+      "path": "src/game/main/silo/silo_missile_gfx_load.c",
+      "sha256": "001d03f003caee867f8f9e94b8487b661cf8e3e86006d126a4c781a9eaaa96e5"
+    },
+    {
+      "path": "src/game/main/silo/silo_missile_launch.c",
+      "sha256": "e2fdc79e18ac51ea4f00662424b916fb7d84236861edf7f99f9ca4a6a1edf9b1"
+    },
+    {
+      "path": "src/game/main/silo/silo_missile_launch_task_create.c",
+      "sha256": "b23b129f0b40539298adc7d8b229a72e1eb2f5d6db30939d8d6811e13e23d91f"
+    },
+    {
+      "path": "src/game/main/silo/silo_missile_launch_init.c",
+      "sha256": "4583178f5638086ae65ce9945570fd11fbd955c0e05a722d882cdd59434c9224"
+    },
+    {
+      "path": "src/game/main/silo/silo_missile_launch_update.c",
+      "sha256": "cc2b8486741111bd8139b45344211ef40a9454ce452b81aeca02cc6611596341"
+    },
+    {
+      "path": "src/game/main/silo/silo_missile_fall_start.c",
+      "sha256": "0b8f9851073696fd8dbd44c7182901f4362c06c503a36caf040c294f64b7b54a"
+    },
+    {
+      "path": "src/game/main/silo/silo_missile_fall_task_create.c",
+      "sha256": "18eeecd5855c912f1c04f4a3bbed159e28323600c7496ba2aa94dcd0b59cb987"
+    },
+    {
+      "path": "src/game/main/silo/silo_missile_fall_init.c",
+      "sha256": "18215de45e504a398ad0c043976dddc62174746055056c3a9ffe832de6155b8d"
+    },
+    {
+      "path": "src/game/main/silo/silo_missile_fall_update.c",
+      "sha256": "c54b156de078faaad40f227db1f82d56b9833cd3dec1cafd0a1717f3b2c28b25"
+    },
+    {
+      "path": "src/game/main/silo/silo_missile_explode.c",
+      "sha256": "ef8765a4f336d32731921d16a0da490d5ffdc3f0a755b16e04abb3b87a049b2c"
+    },
+    {
+      "path": "src/game/main/units/black_bomb_explosion_start_blast.c",
+      "sha256": "d28e2c1c66c15b5a3bf4cca1667e246385ede02c391a30391088f46da499d9aa"
+    },
+    {
+      "path": "src/game/main/units/black_bomb_blast_start.c",
+      "sha256": "85af75f8796014b8774699f90b8b8b1b798adaed95e6ad6f1d188bd1f961e01f"
+    },
+    {
+      "path": "src/game/main/units/black_bomb_blast_init_position.c",
+      "sha256": "c4e36ba61767a0cb295304a8430b2e8e5003b27c7eb9fabc29573509d3a28587"
+    },
+    {
+      "path": "src/game/main/units/black_bomb_blast_hit.c",
+      "sha256": "d8786c32a3a9be0a5b71434c2ab0c2b480a5d318d1d9332d8299f0be769e39a6"
+    },
+    {
+      "path": "src/game/main/graphics/sprite_anim_task_start.c",
+      "sha256": "2a5acde97811bbb019eb3128b42b79f22d663342cf62041858afd2aaa8d76e03"
+    },
+    {
+      "path": "src/game/main/graphics/sprite_anim_task_update.c",
+      "sha256": "ecb954fd74bada37febd5438bf72c42963e60d703d8ed1b331e961483c074b10"
+    }
+  ],
+  "scripts": [
+    "data_02168e48",
+    "data_02168e78",
+    "data_02168f10",
+    "data_02168f90",
+    "data_02169344",
+    "data_02158838",
+    "data_0216928c"
+  ],
+  "adaptations": [
+    "Native private-work types and pointers",
+    "Shared 2D OBJ queue instead of GX branch",
+    "Root-owned one-shot sprite tasks",
+    "Native camera wait",
+    "Visual-only Covering Fire missile playback with projected impact coordinates"
+  ]
+}

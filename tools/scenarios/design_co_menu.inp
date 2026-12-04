@@ -1,0 +1,24 @@
+@ Ov004Task_RunPressStartScreen
++60 press start until MainMenu_Setup
++60 press right until MainMenu_BuildPage6
++90 shot other
++10 press up
++10 press a
+@ MainMenu_BuildPage8 within 3000
++90 shot design
++10 press a
+@ Ov005_InitCoScreen within 3000
++180 shot grid
++10 press right
++90 shot next
++10 press a
++120 shot palettes
++10 press right
++90 shot selected
++10 press a
++90 shot changed
++10 press b
++90 shot grid-return
++10 press b
++120 shot return
+end

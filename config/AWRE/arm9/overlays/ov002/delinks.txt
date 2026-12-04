@@ -1,0 +1,763 @@
+    .text       start:0x02350560 end:0x02360030 kind:code align:32
+    .ctor       start:0x02360030 end:0x02360030 kind:rodata align:4
+    .data       start:0x02360040 end:0x0236bbc0 kind:data align:32
+    .bss        start:0x0236bbc0 end:0x0236bca0 kind:bss align:32
+
+src/game/ov002/ov002_bss_0236bbec.c:
+    complete
+    .bss        start:0x0236bbec end:0x0236bca0
+
+src/game/ov002/ov002_bss_0236bbc0.c:
+    complete
+    .bss        start:0x0236bbc0 end:0x0236bbdc
+
+src/game/ov002/ov002_data_02360564.c:
+    complete
+    .data       start:0x02360564 end:0x023612b0
+
+src/game/ov002/ov002_data_023612b0.c:
+    complete
+    .data       start:0x023612b0 end:0x023624bc
+
+src/game/ov002/ov002_data_023624bc.c:
+    complete
+    .data       start:0x023624bc end:0x023624d0
+
+src/game/ov002/ov002_data_023624d0.c:
+    complete
+    .data       start:0x023624d0 end:0x02363748
+
+src/game/ov002/ov002_data_02363748.c:
+    complete
+    .data       start:0x02363748 end:0x02364ae8
+
+src/game/ov002/ov002_data_02364ae8.c:
+    complete
+    .data       start:0x02364ae8 end:0x023666a8
+
+src/game/ov002/ov002_data_023666a8.c:
+    complete
+    .data       start:0x023666a8 end:0x023666c4
+
+src/game/ov002/ov002_data_023666c4.c:
+    complete
+    .data       start:0x023666c4 end:0x0236825c
+
+src/game/ov002/ov002_data_0236825c.c:
+    complete
+    .data       start:0x0236825c end:0x02368298
+
+src/game/ov002/ov002_data_02368298.c:
+    complete
+    .data       start:0x02368298 end:0x023695b8
+
+src/game/ov002/ov002_data_023695b8.c:
+    complete
+    .data       start:0x023695b8 end:0x02369610
+
+src/game/ov002/ov002_data_02369664.c:
+    complete
+    .data       start:0x02369664 end:0x023696f8
+
+src/game/ov002/ov002_data_02369790.c:
+    complete
+    .data       start:0x02369790 end:0x023697a8
+
+src/game/ov002/ov002_data_023697a8.c:
+    complete
+    .data       start:0x023697a8 end:0x023698bc
+
+src/game/ov002/ov002_data_023698bc.c:
+    complete
+    .data       start:0x023698bc end:0x02369960
+
+src/game/ov002/ov002_data_02369960.c:
+    complete
+    .data       start:0x02369960 end:0x02369bc4
+
+src/game/ov002/ov002_data_02369bc4.c:
+    complete
+    .data       start:0x02369bc4 end:0x02369bd4
+
+src/game/ov002/ov002_data_02369bd4.c:
+    complete
+    .data       start:0x02369bd4 end:0x0236a38c
+
+src/game/ov002/ov002_data_0236a38c.c:
+    complete
+    .data       start:0x0236a38c end:0x0236a95c
+
+src/game/ov002/ov002_data_0236a95c.c:
+    complete
+    .data       start:0x0236a95c end:0x0236bbc0
+
+src/game/ov002/battle_start.c:
+    complete
+    .text       start:0x02350560 end:0x02350590
+
+src/game/ov002/func_ov002_02350590.c:
+    complete
+    .text       start:0x02350590 end:0x0235059c
+
+src/game/ov002/func_ov002_0235059c.c:
+    complete
+    .text       start:0x0235059c end:0x023505b8
+
+src/game/ov002/battle_init.c:
+    complete
+    .text       start:0x023505b8 end:0x0235063c
+    .data       start:0x02360040 end:0x02360044
+
+src/game/ov002/battle_scene_fill_from_combat.c:
+    complete
+    .text       start:0x0235063c end:0x02350b24
+
+src/game/ov002/battle_pick_side_variants.c:
+    complete
+    .text       start:0x02350b24 end:0x02350c8c
+
+src/game/ov002/battle_select_unit_records.c:
+    complete
+    .text       start:0x02350c8c end:0x02350cb4
+
+src/game/ov002/battle_draw_frame.c:
+    complete
+    .text       start:0x02350cb4 end:0x02350ce0
+
+src/game/ov002/battle_ensure_task.c:
+    complete
+    .text       start:0x02350ce0 end:0x02350d20
+    .data       start:0x02360044 end:0x02360094
+
+src/game/ov002/func_ov002_02350d20.c:
+    complete
+    .text       start:0x02350d20 end:0x02350d40
+
+src/game/ov002/battle_fade_out_step.c:
+    complete
+    .text       start:0x02350d40 end:0x02350d88
+
+src/game/ov002/battle_start_fade_out.c:
+    complete
+    .text       start:0x02350d88 end:0x02350e1c
+
+src/game/ov002/func_ov002_02350e1c.c:
+    complete
+    .text       start:0x02350e1c end:0x02350e34
+
+src/game/ov002/battle_fade_in_step.c:
+    complete
+    .text       start:0x02350e34 end:0x02350ea8
+
+src/game/ov002/battle_init_screen_windows.c:
+    complete
+    .text       start:0x02350ea8 end:0x023511ac
+    .data       start:0x02360094 end:0x023600e4
+
+src/game/ov002/battle_start_fade_in.c:
+    complete
+    .text       start:0x023511ac end:0x02351254
+
+src/game/ov002/battle_load_screen.c:
+    complete
+    .text       start:0x02351254 end:0x02351288
+    .data       start:0x023600e4 end:0x023600ec
+
+src/game/ov002/battle_load_side_terrain_layers.c:
+    complete
+    .text       start:0x02351288 end:0x023518ac
+    .data       start:0x023600ec end:0x0236016c
+
+src/game/ov002/battle_load_side_background_palettes.c:
+    complete
+    .text       start:0x023518ac end:0x023521e4
+    .data       start:0x0236016c end:0x0236038c
+
+src/game/ov002/battle_load_side_backgrounds.c:
+    complete
+    .text       start:0x023521e4 end:0x02352754
+    .data       start:0x0236038c end:0x023604c4
+
+src/game/ov002/battle_load_side_graphics.c:
+    complete
+    .text       start:0x02352754 end:0x02353158
+
+src/game/ov002/battle_step_side_shake.c:
+    complete
+    .text       start:0x02353158 end:0x02353200
+    .bss        start:0x0236bbdc end:0x0236bbe0
+
+src/game/ov002/battle_start_side_shake.c:
+    complete
+    .text       start:0x02353200 end:0x02353218
+
+src/game/ov002/func_ov002_02353218.c:
+    complete
+    .text       start:0x02353218 end:0x0235323c
+
+src/game/ov002/func_ov002_0235323c.c:
+    complete
+    .text       start:0x0235323c end:0x02353254
+    .data       start:0x023604c4 end:0x023604dc
+
+src/game/ov002/battle_update_sway.c:
+    complete
+    .text       start:0x02353254 end:0x02353388
+    .data       start:0x023604dc end:0x02360564
+
+src/game/ov002/battle_init_sway.c:
+    complete
+    .text       start:0x02353388 end:0x02353450
+
+src/game/ov002/battle_draw_side_ground.c:
+    complete
+    .text       start:0x02353450 end:0x02353824
+
+src/game/ov002/battle_is_side_drawn_in_air.c:
+    complete
+    .text       start:0x02353824 end:0x023538c0
+
+src/game/ov002/battle_draw_sprite_cells.c:
+    complete
+    .text       start:0x023538c0 end:0x02353c08
+
+src/game/ov002/battle_draw_textured_quad.c:
+    complete
+    .text       start:0x02353c08 end:0x02353d90
+
+src/game/ov002/battle_get_tex_height.c:
+    complete
+    .text       start:0x02353d90 end:0x02353dd4
+
+src/game/ov002/battle_get_tex_width.c:
+    complete
+    .text       start:0x02353dd4 end:0x02353e18
+
+src/game/ov002/gx_send_quad_xz.c:
+    complete
+    .text       start:0x02353e18 end:0x02353f58
+
+src/game/ov002/gx_send_quad_xy.c:
+    complete
+    .text       start:0x02353f58 end:0x023540a0
+
+src/game/ov002/func_ov002_023540a0.c:
+    complete
+    .text       start:0x023540a0 end:0x023540cc
+
+src/game/ov002/battle_setup_camera.c:
+    complete
+    .text       start:0x023540cc end:0x02354124
+
+src/game/ov002/func_ov002_02354124.c:
+    complete
+    .text       start:0x02354124 end:0x02354174
+
+src/game/ov002/battle_draw_scene.c:
+    complete
+    .text       start:0x02354174 end:0x02354464
+    .bss        start:0x0236bbe0 end:0x0236bbec
+
+src/game/ov002/battle_set_side_projection.c:
+    complete
+    .text       start:0x02354464 end:0x023545a8
+
+src/game/ov002/battle_setup_projection.c:
+    complete
+    .text       start:0x023545a8 end:0x0235461c
+
+src/game/ov002/battle_get_air_ground_matchup.c:
+    complete
+    .text       start:0x0235461c end:0x02354670
+
+src/game/ov002/func_ov002_02354670.c:
+    complete
+    .text       start:0x02354670 end:0x023546d4
+
+src/game/ov002/battle_is_side_foot_unit.c:
+    complete
+    .text       start:0x023546d4 end:0x02354738
+
+src/game/ov002/battle_is_side_sea.c:
+    complete
+    .text       start:0x02354738 end:0x023547ac
+
+src/game/ov002/battle_is_side_air.c:
+    complete
+    .text       start:0x023547ac end:0x02354814
+
+src/game/ov002/battle_cell_apply_step.c:
+    complete
+    .text       start:0x02354814 end:0x023548ec
+
+src/game/ov002/battle_init_hp_display.c:
+    complete
+    .text       start:0x023548ec end:0x023549c8
+
+src/game/ov002/func_ov002_023549c8.c:
+    complete
+    .text       start:0x023549c8 end:0x023552d0
+
+src/game/ov002/func_ov002_023552d0.c:
+    complete
+    .text       start:0x023552d0 end:0x023556e4
+
+src/game/ov002/battle_build_hit_lists.c:
+    complete
+    .text       start:0x023556e4 end:0x02355860
+
+src/game/ov002/battle_init_hp_cells.c:
+    complete
+    .text       start:0x02355860 end:0x023558cc
+
+src/game/ov002/battle_compare_hp_to_cell_step.c:
+    complete
+    .text       start:0x023558cc end:0x02355920
+
+src/game/ov002/battle_sort_hit_list.c:
+    complete
+    .text       start:0x02355920 end:0x02355a98
+
+src/game/ov002/battle_shuffle_cell_orders.c:
+    complete
+    .text       start:0x02355a98 end:0x02355f08
+
+src/game/ov002/battle_pick_hp_drain_profiles.c:
+    complete
+    .text       start:0x02355f08 end:0x02355ff0
+
+src/game/ov002/battle_get_matchup_value.c:
+    complete
+    .text       start:0x02355ff0 end:0x02356124
+
+src/game/ov002/battle_get_side_matchup_value.c:
+    complete
+    .text       start:0x02356124 end:0x023561e0
+
+src/game/ov002/battle_get_matchup_nibble1.c:
+    complete
+    .text       start:0x023561e0 end:0x02356300
+
+src/game/ov002/battle_get_matchup_nibble0.c:
+    complete
+    .text       start:0x02356300 end:0x02356410
+
+src/game/ov002/func_ov002_02356410.c:
+    complete
+    .text       start:0x02356410 end:0x0235643c
+
+src/game/ov002/func_ov002_0235643c.c:
+    complete
+    .text       start:0x0235643c end:0x023564bc
+
+src/game/ov002/battle_sprite_task_create_if_set.c:
+    complete
+    .text       start:0x023564bc end:0x02356594
+
+src/game/ov002/battle_sprite_task_create_default_wrapper.c:
+    complete
+    .text       start:0x02356594 end:0x02356604
+
+src/game/ov002/func_ov002_02356604.c:
+    complete
+    .text       start:0x02356604 end:0x02356684
+
+src/game/ov002/battle_sprite_task_create_default.c:
+    complete
+    .text       start:0x02356684 end:0x02356700
+
+src/game/ov002/battle_sprite_task_create.c:
+    complete
+    .text       start:0x02356700 end:0x023567d4
+
+src/game/ov002/battle_sprite_task_init.c:
+    complete
+    .text       start:0x023567d4 end:0x02356884
+
+src/game/ov002/battle_sprite_task_update.c:
+    complete
+    .text       start:0x02356884 end:0x0235710c
+
+src/game/ov002/func_ov002_0235710c.c:
+    complete
+    .text       start:0x0235710c end:0x02357124
+
+src/game/ov002/battle_reset_screen.c:
+    complete
+    .text       start:0x02357124 end:0x023571b8
+
+src/game/ov002/func_ov002_023571b8.c:
+    complete
+    .text       start:0x023571b8 end:0x023571d0
+
+src/game/ov002/battle_make_fighters.c:
+    complete
+    .text       start:0x023571d0 end:0x02357334
+
+src/game/ov002/battle_release_side_tasks.c:
+    complete
+    .text       start:0x02357334 end:0x02357434
+
+src/game/ov002/battle_clear_counter_tasks.c:
+    complete
+    .text       start:0x02357434 end:0x02357488
+
+src/game/ov002/battle_cell_sprite_start.c:
+    complete
+    .text       start:0x02357488 end:0x023576c0
+
+src/game/ov002/battle_cell_sprite_start_slot.c:
+    complete
+    .text       start:0x023576c0 end:0x02357924
+
+src/game/ov002/battle_cell_sprites_move.c:
+    complete
+    .text       start:0x02357924 end:0x02357d24
+
+src/game/ov002/battle_cell_sprite_arrived.c:
+    complete
+    .text       start:0x02357d24 end:0x02357e5c
+
+src/game/ov002/battle_fx_start_a.c:
+    complete
+    .text       start:0x02357e5c end:0x02358048
+
+src/game/ov002/battle_start_cell_effect.c:
+    complete
+    .text       start:0x02358048 end:0x023582dc
+
+src/game/ov002/battle_fx_update.c:
+    complete
+    .text       start:0x023582dc end:0x02358418
+
+src/game/ov002/battle_is_motion_out_of_bounds.c:
+    complete
+    .text       start:0x02358418 end:0x02358478
+
+src/game/ov002/battle_clear_motions.c:
+    complete
+    .text       start:0x02358478 end:0x023584e0
+
+src/game/ov002/battle_cell_task_get_cell_offset_y.c:
+    complete
+    .text       start:0x023584e0 end:0x02358570
+
+src/game/ov002/battle_cell_task_get_cell_offset_x.c:
+    complete
+    .text       start:0x02358570 end:0x02358600
+
+src/game/ov002/battle_cell_task_get_offset_y.c:
+    complete
+    .text       start:0x02358600 end:0x0235867c
+
+src/game/ov002/battle_cell_task_get_offset_x.c:
+    complete
+    .text       start:0x0235867c end:0x023586f8
+
+src/game/ov002/battle_task_update.c:
+    complete
+    .text       start:0x023586f8 end:0x023587f8
+
+src/game/ov002/battle_screen_task_init.c:
+    complete
+    .text       start:0x023587f8 end:0x0235882c
+
+src/game/ov002/battle_cells_run_impact_list.c:
+    complete
+    .text       start:0x0235882c end:0x02358c40
+
+src/game/ov002/battle_cells_run_step_list.c:
+    complete
+    .text       start:0x02358c40 end:0x0235919c
+
+src/game/ov002/battle_cells_run_sequence.c:
+    complete
+    .text       start:0x0235919c end:0x02359420
+
+src/game/ov002/battle_cells_push_step2.c:
+    complete
+    .text       start:0x02359420 end:0x0235951c
+
+src/game/ov002/battle_cells_push_step.c:
+    complete
+    .text       start:0x0235951c end:0x02359674
+
+src/game/ov002/battle_cell_task_create_fighter.c:
+    complete
+    .text       start:0x02359674 end:0x0235972c
+
+src/game/ov002/battle_cell_task_create.c:
+    complete
+    .text       start:0x0235972c end:0x0235986c
+
+src/game/ov002/battle_is_attacker_weapon_shown.c:
+    complete
+    .text       start:0x0235986c end:0x023598d8
+
+src/game/ov002/battle_cell_task_destroy_sprites.c:
+    complete
+    .text       start:0x023598d8 end:0x02359a90
+
+src/game/ov002/battle_cell_task_update.c:
+    complete
+    .text       start:0x02359a90 end:0x02359b78
+
+src/game/ov002/battle_cell_task_reset.c:
+    complete
+    .text       start:0x02359b78 end:0x02359c7c
+
+src/game/ov002/battle_cell_task_restart_sprite.c:
+    complete
+    .text       start:0x02359c7c end:0x02359e58
+
+src/game/ov002/battle_cell_task_run_step.c:
+    complete
+    .text       start:0x02359e58 end:0x02359ee4
+
+src/game/ov002/battle_cell_task_bob.c:
+    complete
+    .text       start:0x02359ee4 end:0x0235a158
+
+src/game/ov002/battle_bob_step_long.c:
+    complete
+    .text       start:0x0235a158 end:0x0235a214
+
+src/game/ov002/battle_bob_step.c:
+    complete
+    .text       start:0x0235a214 end:0x0235a26c
+
+src/game/ov002/battle_fighter_step_slide_air_sea_mode1.c:
+    complete
+    .text       start:0x0235a26c end:0x0235a454
+
+src/game/ov002/battle_fighter_step_slide_mode0.c:
+    complete
+    .text       start:0x0235a454 end:0x0235a624
+
+src/game/ov002/battle_fighter_step_foot_hop.c:
+    complete
+    .text       start:0x0235a624 end:0x0235a814
+    .data       start:0x02369610 end:0x02369664
+
+src/game/ov002/battle_cell_task_remake_sprites_with_effect.c:
+    complete
+    .text       start:0x0235a814 end:0x0235af38
+
+src/game/ov002/battle_cell_task_flash.c:
+    complete
+    .text       start:0x0235af38 end:0x0235b3fc
+
+src/game/ov002/battle_cell_task_start_flash.c:
+    complete
+    .text       start:0x0235b3fc end:0x0235b468
+
+src/game/ov002/battle_cell_task_update_shadow.c:
+    complete
+    .text       start:0x0235b468 end:0x0235b4f8
+
+src/game/ov002/battle_cell_task_make_matchup_sprites.c:
+    complete
+    .text       start:0x0235b4f8 end:0x0235ba34
+
+src/game/ov002/battle_cell_task_remake_sprites.c:
+    complete
+    .text       start:0x0235ba34 end:0x0235bf94
+
+src/game/ov002/battle_cell_task_move.c:
+    complete
+    .text       start:0x0235bf94 end:0x0235c2fc
+
+src/game/ov002/battle_cell_task_start_move.c:
+    complete
+    .text       start:0x0235c2fc end:0x0235c8cc
+
+src/game/ov002/battle_cell_task_make_sprites.c:
+    complete
+    .text       start:0x0235c8cc end:0x0235cd3c
+
+src/game/ov002/func_ov002_0235cd3c.c:
+    complete
+    .text       start:0x0235cd3c end:0x0235cd50
+
+src/game/ov002/func_ov002_0235cd50.c:
+    complete
+    .text       start:0x0235cd50 end:0x0235cd64
+
+src/game/ov002/func_ov002_0235cd64.c:
+    complete
+    .text       start:0x0235cd64 end:0x0235cd88
+
+src/game/ov002/battle_zoom_task_update.c:
+    complete
+    .text       start:0x0235cd88 end:0x0235d1c4
+
+src/game/ov002/battle_cue_task_setup.c:
+    complete
+    .text       start:0x0235d1c4 end:0x0235d224
+
+src/game/ov002/battle_update_hud.c:
+    complete
+    .text       start:0x0235d224 end:0x0235d4a8
+
+src/game/ov002/battle_copy_tilemap_rect.c:
+    complete
+    .text       start:0x0235d4a8 end:0x0235d514
+
+src/game/ov002/func_ov002_0235d514.c:
+    complete
+    .text       start:0x0235d514 end:0x0235d530
+
+src/game/ov002/battle_show_quote.c:
+    complete
+    .text       start:0x0235d530 end:0x0235db58
+    .data       start:0x023696f8 end:0x02369724
+
+src/game/ov002/battle_quotes_angry.c:
+    complete
+    .text       start:0x0235db58 end:0x0235ddcc
+
+src/game/ov002/battle_quotes_happy.c:
+    complete
+    .text       start:0x0235ddcc end:0x0235dfe0
+
+src/game/ov002/battle_pick_frame.c:
+    complete
+    .text       start:0x0235dfe0 end:0x0235e138
+
+src/game/ov002/battle_get_side_unit_type.c:
+    complete
+    .text       start:0x0235e138 end:0x0235e1b8
+
+src/game/ov002/battle_is_army_not_human.c:
+    complete
+    .text       start:0x0235e1b8 end:0x0235e26c
+
+src/game/ov002/battle_find_army_slot.c:
+    complete
+    .text       start:0x0235e26c end:0x0235e2ec
+
+src/game/ov002/battle_get_side_mood.c:
+    complete
+    .text       start:0x0235e2ec end:0x0235e3c4
+
+src/game/ov002/battle_get_start_mood.c:
+    complete
+    .text       start:0x0235e3c4 end:0x0235e58c
+
+src/game/ov002/battle_build_side_tilemaps.c:
+    complete
+    .text       start:0x0235e58c end:0x0235e608
+
+src/game/ov002/func_ov002_0235e608.c:
+    complete
+    .text       start:0x0235e608 end:0x0235e694
+
+src/game/ov002/battle_put_side_block750.c:
+    complete
+    .text       start:0x0235e694 end:0x0235e720
+
+src/game/ov002/battle_put_side_cells.c:
+    complete
+    .text       start:0x0235e720 end:0x0235e874
+
+src/game/ov002/battle_put_side_hp_block.c:
+    complete
+    .text       start:0x0235e874 end:0x0235e920
+
+src/game/ov002/battle_put_side_block490.c:
+    complete
+    .text       start:0x0235e920 end:0x0235e9b0
+
+src/game/ov002/battle_put_side_hp_bar.c:
+    complete
+    .text       start:0x0235e9b0 end:0x0235eb44
+
+src/game/ov002/battle_put_meter_row.c:
+    complete
+    .text       start:0x0235eb44 end:0x0235ebb4
+
+src/game/ov002/battle_put_fighter_sprite.c:
+    complete
+    .text       start:0x0235ebb4 end:0x0235ec84
+
+src/game/ov002/func_ov002_0235ec84.c:
+    complete
+    .text       start:0x0235ec84 end:0x0235ecbc
+    .data       start:0x02369724 end:0x02369784
+
+src/game/ov002/battle_start_fighter_task.c:
+    complete
+    .text       start:0x0235ecbc end:0x0235ecf4
+
+src/game/ov002/battle_update_cue_spawner.c:
+    complete
+    .text       start:0x0235ecf4 end:0x0235ee18
+
+src/game/ov002/battle_fighter_task_respawn_sprite.c:
+    complete
+    .text       start:0x0235ee18 end:0x0235f02c
+
+src/game/ov002/func_ov002_0235f02c.c:
+    complete
+    .text       start:0x0235f02c end:0x0235f064
+
+src/game/ov002/battle_fighter_task_spawn_step.c:
+    complete
+    .text       start:0x0235f064 end:0x0235f1a0
+
+src/game/ov002/battle_fighter_task_setup.c:
+    complete
+    .text       start:0x0235f1a0 end:0x0235f3c0
+
+src/game/ov002/func_ov002_0235f3c0.c:
+    complete
+    .text       start:0x0235f3c0 end:0x0235f3f8
+
+src/game/ov002/battle_fighter_task_spawn_step_or_finish.c:
+    complete
+    .text       start:0x0235f3f8 end:0x0235f5fc
+
+src/game/ov002/battle_cell_sprite_task_init.c:
+    complete
+    .text       start:0x0235f5fc end:0x0235f9b0
+
+src/game/ov002/func_ov002_0235f9b0.c:
+    complete
+    .text       start:0x0235f9b0 end:0x0235f9d8
+
+src/game/ov002/func_ov002_0235f9d8.c:
+    complete
+    .text       start:0x0235f9d8 end:0x0235f9ec
+
+src/game/ov002/battle_play_fighter_se.c:
+    complete
+    .text       start:0x0235f9ec end:0x0235fa50
+
+src/game/ov002/battle_play_default_fighter_se.c:
+    complete
+    .text       start:0x0235fa50 end:0x0235fae4
+
+src/game/ov002/battle_play_fighter_react_se.c:
+    complete
+    .text       start:0x0235fae4 end:0x0235fb98
+
+src/game/ov002/battle_play_fighter_start_se.c:
+    complete
+    .text       start:0x0235fb98 end:0x0235fc2c
+
+src/game/ov002/battle_fade_attacker_sub_se.c:
+    complete
+    .text       start:0x0235fc2c end:0x0235fc68
+
+src/game/ov002/battle_start_attacker_move_sound.c:
+    complete
+    .text       start:0x0235fc68 end:0x0235fce0
+
+src/game/ov002/battle_footstep_task_start.c:
+    complete
+    .text       start:0x0235fce0 end:0x0235ffa8
+
+src/game/ov002/battle_cue_task_update.c:
+    complete
+    .text       start:0x0235ffa8 end:0x02360030
+    .data       start:0x02369784 end:0x02369790

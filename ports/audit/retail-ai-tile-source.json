@@ -1,0 +1,72 @@
+{
+  "parity_verified": false,
+  "callbacks": [
+    {
+      "path": "src/game/main/map/map_sprite_task_load_kind_graphics.c",
+      "sha256": "fd5eec864e17dc39c66278beca1593cc3338e24c5a7eade4a200e6743743593b"
+    },
+    {
+      "path": "src/game/main/map/map_sprite_task_play_kind_effects.c",
+      "sha256": "6dc4de0040724e1d99d669c02ea736d585613a7cacc70fdbef76e47e08ba9a2a"
+    },
+    {
+      "path": "src/game/main/map/tile_effect_task_update.c",
+      "sha256": "244945c00905f36e7bad5548a457c666a9e94281576b413480078ab55907c5c5"
+    },
+    {
+      "path": "src/game/main/tile_effect_task_destroy.c",
+      "sha256": "e9a3099d1e155bb6bb2f4c4bc5d05f53ad15eff62c0e0ac736cd20b479de09ea"
+    },
+    {
+      "path": "src/game/main/screen/screen_shake_init.c",
+      "sha256": "1576820b8e4979dddcfb46af3110758afb734330e2a9f6ab613061bc819cf948"
+    },
+    {
+      "path": "src/game/main/screen/screen_shake_update.c",
+      "sha256": "8fc053816975bce0556b98359182bd0c53bfe5b9d28faf0c88b1405149883ee8"
+    },
+    {
+      "path": "src/game/main/screen/screen_shake_end.c",
+      "sha256": "5ddc54e3ca0ab81088d725f274682dac53c94c4bfe25fdf4a94cfd9c1f5831a6"
+    },
+    {
+      "path": "src/game/main/screen/screen_flash_init.c",
+      "sha256": "ec9a9929a39b0ec684a4034cc6f18499e9d87c1c8e53f53a275a00c833eb1826"
+    },
+    {
+      "path": "src/game/main/screen/screen_flash_update_fade_in.c",
+      "sha256": "2b07cf2e7d31e23c65dd297b48e96521dcb3a5c500c2ef3f0e8ce995969be8f0"
+    },
+    {
+      "path": "src/game/main/screen/screen_flash_update_hold.c",
+      "sha256": "e0d7d5e288eaa8bdbfc9d7bd4970a5bae9b81770f11c57668d4c29f4405bbc7a"
+    },
+    {
+      "path": "src/game/main/screen/screen_flash_update_fade_out.c",
+      "sha256": "cc3338cff732279b00b26e3d8dbf4f77ccd3f74361f83a429d5e944db9f70d21"
+    },
+    {
+      "path": "src/game/main/screen/screen_flash_end.c",
+      "sha256": "cf1ee5f23d1f901ca901a1dec2ea16710531767a98ed39417b89c4da10b5a27e"
+    },
+    {
+      "path": "src/game/main/units/unit_crash_scroll_to_unit.c",
+      "sha256": "79adcf30a5b4bd69b2bec6ac1d466e44c367eb48bc90742cbc1be593a6ad2eea"
+    },
+    {
+      "path": "src/game/main/units/unit_destroy_task_play_effect_and_remove.c",
+      "sha256": "1ccc848da1b4830ab3cb1ecd2c8516519cfc48efab3124542fc6aad3670936ad"
+    },
+    {
+      "path": "src/game/main/graphics/sprite_anim_load_affine_params.c",
+      "sha256": "8ad1aa101baba11ca6b6bcda6ace192a9830b0b48e13c72f832fe97b62217590"
+    }
+  ],
+  "scripts": [
+    "gTileEffectTaskScript",
+    "gScreenShakeScript",
+    "data_02157480",
+    "data_02168f48"
+  ],
+  "transport": "Native private-work layouts; original 3D map effect textures, interpreter and task clocks; native camera projection and screen compositor"
+}

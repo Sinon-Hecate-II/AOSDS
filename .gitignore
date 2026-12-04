@@ -1,0 +1,150 @@
+# Inputs and outputs that never enter git (D5).
+/orig
+/extract/*
+!/extract/README.md
+!/extract/.gitkeep
+/extract.tmp/
+/build/
+/.cache
+
+# Binary types refused by hooks/pre-commit as well.
+*.nds
+*.bin
+*.o
+*.exe
+# Sound from the ROM in any form (docs/sound.md)
+*.sdat
+*.sseq
+*.ssar
+*.sbnk
+*.swar
+*.strm
+*.wav
+*.mid
+*.mp3
+*.ogg
+*.flac
+*.sf2
+*.ncsf
+*.minincsf
+*.ncsflib
+
+# Python
+/.venv/
+__pycache__/
+*.pyc
+
+# Editor and OS
+*.swp
+*~
+.DS_Store
+/build.ninja
+/.ninja_log
+/.ninja_deps
+/objdiff.json
+
+# Agent worktrees
+/.claude/worktrees/
+
+# Generated or local-only, never in git
+/extracted/*
+!/extracted/README.md
+!/extracted/.gitkeep
+/work/
+/.claude/
+/assets/maps/*/
+
+# User-provided native testing assets are packaged separately, never committed.
+/test-assets/
+
+# Local Normal Battle suspend files
+/awds-versus.save*
+/awds-menu-check.save*
+
+# Private publication inputs, test output, and user data.
+/developer-docs/
+/publication/
+/ports/audit/*
+!/ports/audit/.gitkeep
+/launcher.ini
+/awds-debug.log*
+/awds-design-intro.seen
+/awds-*.save*
+/awds-*.progress*
+*.sav
+*.sav.*
+*.dsv
+*.srm
+*.sst
+*.srl
+*.rom
+*.img
+*.dll
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.ppm
+*.awbg
+*.awsp
+
+# First-run data and diagnostics generated from a local ROM.
+/.awds-setup-*/
+/awds-setup.log
+
+/awds-data-v*/
+
+# Frozen workers and release diagnostics (any directory).
+**/awds-data-v*/
+**/.awds-setup-*/
+**/awds-*.log*
+**/awds-*.save*
+**/awds-*.progress*
+**/launcher.ini
+*.dst
+*.dmp
+*.pdb
+
+# Source provenance manifests retained from V15 (not test logs).
+!/ports/audit/corner-panel-source.json
+!/ports/audit/retail-ai-blast-source.json
+!/ports/audit/retail-ai-capture-source.json
+!/ports/audit/retail-ai-cargo-source.json
+!/ports/audit/retail-ai-object-source.json
+!/ports/audit/retail-ai-staged-source.json
+!/ports/audit/retail-ai-support-closure.json
+!/ports/audit/retail-ai-tile-source.json
+
+# Private exact-build licensing evidence
+/release-evidence*/
+/release-notices/
+
+# Local self-updater workspace and daily check state
+**/.awds-update/
+**/.awds-update.ini
+**/.awds-launcher.lock
+
+# Local credentials, IDE settings, and untracked build artifacts.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.ppk
+*.kdbx
+**/.git-credentials
+**/.netrc
+**/CMakeCache.txt
+**/CMakeFiles/
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.pyc
+/.idea/
+/.vscode/
+/.vs/

@@ -1,0 +1,21 @@
+#include "types.h"
+#include "game/Unk_02080440.h"
+#include "game/task.h"
+
+/* Pops a task off the free stack. Returns NULL when all TASK_COUNT tasks
+ * are in use (the stack ends with a NULL entry). Needed to match: the
+ * locals give the post-increment load. */
+Task* Task_Alloc(void) {
+  Unk_02080440* state = data_027c027c;
+  Task** top = state->taskFreeTop;
+  Task* task = *top++;
+
+#if defined(AWDS_NATIVE)
+  if (task == NULL) {
+    port_task_fault("task pool exhausted");
+    return NULL;
+  }
+#endif
+  state->taskFreeTop = top;
+  return task;
+}

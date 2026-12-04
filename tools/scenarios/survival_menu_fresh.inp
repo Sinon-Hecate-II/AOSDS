@@ -1,0 +1,17 @@
+@ Ov004Task_RunPressStartScreen
++60 press start until MainMenu_Setup
++180 shot main
++10 shot touch-128-120
++4 shot release-touch
++90 shot submenu
++10 press a
++180 shot types
++10 press a
++180 shot courses
++10 press r
++180 shot records
++10 press right
++90 shot records-next
++10 press b
++90 shot back
+end

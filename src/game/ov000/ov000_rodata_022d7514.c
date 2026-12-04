@@ -1,0 +1,8 @@
+#include "types.h"
+
+const u32 data_ov000_022d7514[] = {
+#include "data/ov000/data_ov000_022d7514.inc.c"
+};
+const u8 data_ov000_022d7534[] = {
+#include "data/ov000/data_ov000_022d7534.inc.c"
+};

@@ -1,0 +1,3 @@
+/* Generated from CMake release settings. */
+#define AWDS_UPDATE_REPO L"@AWDS_UPDATE_REPO@"
+#define AWDS_RELEASE_VERSION L"@AWDS_RELEASE_VERSION@"

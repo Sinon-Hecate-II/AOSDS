@@ -1,0 +1,31 @@
+# Retail AWRE, empty save. Capture the guide and settled editor.
+@ Ov004Task_RunPressStartScreen
++60 press start until MainMenu_Setup
++60 press right until MainMenu_BuildPage6
++60 press up
++10 press a until MainMenu_BuildPage8
++60 shot design-menu
++10 press down
++10 press a until DesignRoom_Init
++120 shot intro
++30 press a
++60 shot intro-next
++160 press a
++160 press a
++160 press a
++160 press a
++160 press a
++160 press a
++90 shot editor
++10 shot touch-16-16
++12 shot release-touch
++65 shot menu
++15 press a
++70 shot file
++15 press down
++70 shot file-save-selected
++15 press a
++70 shot save
++15 press b
++70 shot save-back
+end

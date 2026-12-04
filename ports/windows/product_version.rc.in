@@ -1,0 +1,27 @@
+#include <windows.h>
+1 VERSIONINFO
+FILEVERSION @AOSDS_VERSION_MAJOR@,@AOSDS_VERSION_MINOR@,0,0
+PRODUCTVERSION @AOSDS_VERSION_MAJOR@,@AOSDS_VERSION_MINOR@,0,0
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE 0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", "@AOSDS_FILE_DESCRIPTION@\0"
+            VALUE "FileVersion", "@AOSDS_VERSION_MAJOR@.@AOSDS_VERSION_MINOR@.0.0\0"
+            VALUE "InternalName", "@AOSDS_ORIGINAL_FILENAME@\0"
+            VALUE "OriginalFilename", "@AOSDS_ORIGINAL_FILENAME@\0"
+            VALUE "ProductName", "Advanced Orbital Strike DS\0"
+            VALUE "ProductVersion", "@AOSDS_VERSION_MAJOR@.@AOSDS_VERSION_MINOR@\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

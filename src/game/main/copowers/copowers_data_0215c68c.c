@@ -1,0 +1,37 @@
+#include "types.h"
+#include "game/Unk_02088d04.h"
+#include "game/screen_contexts.h"
+#include "game/song.h"
+#include "game/task.h"
+
+void CoSwapScreen_SetUp(void);
+void CoSwap_SlideInCos(void);
+void CoSwap_SlideOutCos(void);
+void CoSwap_StartBlend(void);
+void MenuDepth_Pop(void);
+void MenuDepth_Push(void);
+void func_0205c02c(void);
+void func_0205c09c(void);
+void func_0205c82c(void);
+void func_0205cd00(void);
+void func_0205cd74(void);
+void func_020b97e8(void);
+void func_020d3310(void);
+
+/* "/ohashi/res_tagchange" */
+char data_0215c68c[] = {
+#include "data/main/data_0215c68c.inc.c"
+};
+/* "/ohashi/res_tagbreak_thunder" */
+char gTagBreakThunderPath[] = {
+#include "data/main/gTagBreakThunderPath.inc.c"
+};
+GfxLayer data_0215c6c4[] = {
+#include "data/main/data_0215c6c4.inc.c"
+};
+GfxLayer data_0215c714[] = {
+#include "data/main/data_0215c714.inc.c"
+};
+TaskScriptCmd data_0215c764[] = {
+#include "data/main/data_0215c764.inc.c"
+};

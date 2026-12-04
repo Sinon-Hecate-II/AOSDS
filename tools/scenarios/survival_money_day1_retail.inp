@@ -1,0 +1,27 @@
+@ Ov004Task_RunPressStartScreen
++60 press start until MainMenu_Setup
++180 shot main
++10 press down
++10 press a
++90 shot submenu
++10 press up
++10 press a
++180 shot types
++10 press a
++180 shot overwrite
++10 press a
++180 shot courses
++10 press a
++180 shot picker
++30 press start until CoSelectScreen_BeginExit
+
++180 shot story
++15 press a
++90 shot dialogue1
++15 press a
++90 shot dialogue2
++15 press a
++90 shot dialogue3
++15 press a
++90 shot dialogue4
+end

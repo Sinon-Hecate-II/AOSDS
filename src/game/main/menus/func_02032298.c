@@ -1,0 +1,44 @@
+#include "types.h"
+#include "game/Unk_02031a14.h"
+#include "game/oam_cells.h"
+#include "game/oam_buffer.h"
+#include "game/math.h"
+
+void Sprite_Queue(int list, int x, int y, void* data, int attr, int tile);
+void Task_ResumeScript(Unk_02031a14* task);
+
+/* Divisor for one matrix entry: the eased scale, or 2 if it is 0. */
+#define DIVISOR(scale) ((scale) ? (scale) : 2)
+
+/* A step of the data_02159cc0 script (tasks made by func_02032264). Over
+ * frames 0 to 8, draws sprite tile 0 with attribute 0x2ca at
+ * (x - 32, y - 32) through affine matrix task->matrix with double size, its
+ * matrix entries going from 256 (1x) to 8 as the eased divisor rises from
+ * 16 to 512. Then resumes the script. gSineTable has 256 steps per
+ * turn (index 64 = cosine of 0). */
+void func_02032298(Unk_02031a14* task) {
+  int scale = Math_Ease(1, 16, 512, task->frame, 8);
+
+  /* Needed to match: the divisor is evaluated once per entry, before the
+     * table reads. */
+  {
+    int d3 = DIVISOR(scale);
+    int d2 = DIVISOR(scale);
+    int d1 = DIVISOR(scale);
+    int d0 = DIVISOR(scale);
+    int sinValue = gSineTable[0];
+    int cosValue = gSineTable[64] * 16;
+
+    Oam_SetAffineParams(task->matrix, HwDiv32(cosValue, d0),
+                        HwDiv32(-sinValue * 16, d1), HwDiv32(sinValue * 16, d2),
+                        HwDiv32(cosValue, d3));
+  }
+  Sprite_Queue(1, ((task->x - 32) & 0x1ff) | (task->matrix << 9),
+               ((task->y - 32) & 0xff) | 0x300, &data_027c0030, 0x2ca, 0);
+  if (task->frame != 8) {
+    task->frame++;
+    return;
+  }
+  task->frame = 0;
+  Task_ResumeScript(task);
+}

@@ -1,0 +1,996 @@
+    .text       start:0x02350560 end:0x02364868 kind:code align:32
+    .ctor       start:0x02364868 end:0x02364868 kind:rodata align:4
+    .data       start:0x02364880 end:0x02365b00 kind:data align:32
+    .bss        start:0x02365b00 end:0x02369c20 kind:bss align:32
+
+src/game/ov003/ov003_bss_02369534.c:
+    complete
+    .bss        start:0x02369534 end:0x02369b98
+
+src/game/ov003/ov003_data_02364984.c:
+    complete
+    .data       start:0x02364984 end:0x023649c0
+
+src/game/ov003/ov003_data_023649c0.c:
+    complete
+    .data       start:0x023649c0 end:0x023649f4
+
+src/game/ov003/ov003_data_02364a2c.c:
+    complete
+    .data       start:0x02364a2c end:0x02364a6c
+
+src/game/ov003/ov003_data_02364a84.c:
+    complete
+    .data       start:0x02364a84 end:0x02364b14
+
+src/game/ov003/ov003_data_02364cdc.c:
+    complete
+    .data       start:0x02364cdc end:0x02364f18
+
+src/game/ov003/ov003_data_02364f18.c:
+    complete
+    .data       start:0x02364f18 end:0x02365270
+
+src/game/ov003/ov003_data_02365270.c:
+    complete
+    .data       start:0x02365270 end:0x023654e0
+
+src/game/ov003/ov003_data_023654e0.c:
+    complete
+    .data       start:0x023654e0 end:0x02365b00
+
+src/game/ov003/ov003_update.c:
+    complete
+    .text       start:0x02350560 end:0x023509b8
+
+src/game/ov003/ov003_draw_time_left.c:
+    complete
+    .text       start:0x023509b8 end:0x02350bdc
+
+src/game/ov003/ov003_reset_slot_states.c:
+    complete
+    .text       start:0x02350bdc end:0x02350cf8
+
+src/game/ov003/ov003_update_link_start.c:
+    complete
+    .text       start:0x02350cf8 end:0x02350de0
+    .data       start:0x02364880 end:0x02364888
+
+src/game/ov003/ov003_advance_phase.c:
+    complete
+    .text       start:0x02350de0 end:0x02350e88
+
+src/game/ov003/func_ov003_02350e88.c:
+    complete
+    .text       start:0x02350e88 end:0x02350eb0
+
+src/game/ov003/ov003_get_scroll_to_centre_unit.c:
+    complete
+    .text       start:0x02350eb0 end:0x02350f44
+
+src/game/ov003/ov003_scroll_to_selected_unit.c:
+    complete
+    .text       start:0x02350f44 end:0x023511ac
+
+src/game/ov003/ov003_init_screens.c:
+    complete
+    .text       start:0x023511ac end:0x023517e0
+    .data       start:0x02364888 end:0x02364928
+
+src/game/ov003/func_ov003_023517e0.c:
+    complete
+    .text       start:0x023517e0 end:0x023517e4
+
+src/game/ov003/random.c:
+    complete
+    .text       start:0x023517e4 end:0x02351814
+    .bss        start:0x02365b00 end:0x02365b0c
+
+src/game/ov003/random_seed.c:
+    complete
+    .text       start:0x02351814 end:0x02351824
+
+src/game/ov003/ov003_read_input.c:
+    complete
+    .text       start:0x02351824 end:0x02351894
+
+src/game/ov003/ov003_draw_frame.c:
+    complete
+    .text       start:0x02351894 end:0x02351944
+
+src/game/ov003/ov003_init.c:
+    complete
+    .text       start:0x02351944 end:0x023519e0
+
+src/game/ov003/ov003_init_state.c:
+    complete
+    .text       start:0x023519e0 end:0x02351a5c
+    .data       start:0x02364928 end:0x0236492c
+
+src/game/ov003/ov003_init_units_and_camera.c:
+    complete
+    .text       start:0x02351a5c end:0x02351cf0
+
+src/game/ov003/ov003_reset_view.c:
+    complete
+    .text       start:0x02351cf0 end:0x02351da0
+
+src/game/ov003/ov003_load_map.c:
+    complete
+    .text       start:0x02351da0 end:0x02352090
+    .data       start:0x0236492c end:0x02364934
+
+src/game/ov003/ov003_load_screen_graphics.c:
+    complete
+    .text       start:0x02352090 end:0x02352240
+    .data       start:0x02364934 end:0x02364984
+
+src/game/ov003/ov003_load_obj_graphics.c:
+    complete
+    .text       start:0x02352240 end:0x023522cc
+    .bss        start:0x02365b0c end:0x02365cf4
+
+src/game/ov003/ov003_load_main_screen_graphics.c:
+    complete
+    .text       start:0x023522cc end:0x023524e8
+
+src/game/ov003/ov003_load_graphics.c:
+    complete
+    .text       start:0x023524e8 end:0x02352e04
+    .data       start:0x023649f4 end:0x02364a0c
+
+src/game/ov003/ov003_load_map_panel_graphics.c:
+    complete
+    .text       start:0x02352e04 end:0x02352e88
+    .data       start:0x02364a0c end:0x02364a2c
+
+src/game/ov003/ov003_init_rows.c:
+    complete
+    .text       start:0x02352e88 end:0x02353744
+
+src/game/ov003/ov003_draw_textured_quad.c:
+    complete
+    .text       start:0x02353744 end:0x023538c4
+
+src/game/ov003/func_ov003_023538c4.c:
+    complete
+    .text       start:0x023538c4 end:0x02353908
+
+src/game/ov003/func_ov003_02353908.c:
+    complete
+    .text       start:0x02353908 end:0x0235394c
+
+src/game/ov003/func_ov003_0235394c.c:
+    complete
+    .text       start:0x0235394c end:0x02353a84
+
+src/game/ov003/ov003_end3d.c:
+    complete
+    .text       start:0x02353a84 end:0x02353a98
+
+src/game/ov003/ov003_begin3d.c:
+    complete
+    .text       start:0x02353a98 end:0x02353b34
+    .data       start:0x02364a6c end:0x02364a84
+    .bss        start:0x02365cf4 end:0x02369534
+
+src/game/ov003/func_ov003_02353b34.c:
+    complete
+    .text       start:0x02353b34 end:0x02353b84
+
+src/game/ov003/func_ov003_02353b84.c:
+    complete
+    .text       start:0x02353b84 end:0x02353ba0
+
+src/game/ov003/func_ov003_02353ba0.c:
+    complete
+    .text       start:0x02353ba0 end:0x02353bac
+
+src/game/ov003/func_ov003_02353bac.c:
+    complete
+    .text       start:0x02353bac end:0x02353bd8
+
+src/game/ov003/func_ov003_02353bd8.c:
+    complete
+    .text       start:0x02353bd8 end:0x02353c04
+
+src/game/ov003/ov003_write_fx_colors.c:
+    complete
+    .text       start:0x02353c04 end:0x02353d14
+
+src/game/ov003/ov003_upload_fx_tiles.c:
+    complete
+    .text       start:0x02353d14 end:0x02353ef4
+
+src/game/ov003/ov003_upload_fx_colors_and_tiles.c:
+    complete
+    .text       start:0x02353ef4 end:0x02354094
+
+src/game/ov003/ov003_step_anims.c:
+    complete
+    .text       start:0x02354094 end:0x023543b4
+
+src/game/ov003/ov003_draw_all_tiles.c:
+    complete
+    .text       start:0x023543b4 end:0x02354444
+
+src/game/ov003/ov003_draw_tile.c:
+    complete
+    .text       start:0x02354444 end:0x02356230
+
+src/game/ov003/ov003_mark_row_tiles.c:
+    complete
+    .text       start:0x02356230 end:0x02356614
+
+src/game/ov003/ov003_draw_marks_and_units.c:
+    complete
+    .text       start:0x02356614 end:0x02356afc
+
+src/game/ov003/ov003_put_owned_window_piece.c:
+    complete
+    .text       start:0x02356afc end:0x02357178
+
+src/game/ov003/func_ov003_02357178.c:
+    complete
+    .text       start:0x02357178 end:0x0235718c
+
+src/game/ov003/func_ov003_0235718c.c:
+    complete
+    .text       start:0x0235718c end:0x023571b4
+
+src/game/ov003/func_ov003_023571b4.c:
+    complete
+    .text       start:0x023571b4 end:0x0235721c
+
+src/game/ov003/ov003_draw_corner_icons.c:
+    complete
+    .text       start:0x0235721c end:0x023572b0
+
+src/game/ov003/func_ov003_023572b0.c:
+    complete
+    .text       start:0x023572b0 end:0x02357308
+
+src/game/ov003/func_ov003_02357308.c:
+    complete
+    .text       start:0x02357308 end:0x023573d0
+
+src/game/ov003/ov003_heal_units_on_own_tiles.c:
+    complete
+    .text       start:0x023573d0 end:0x023574e8
+
+src/game/ov003/ov003_draw_unit_anims.c:
+    complete
+    .text       start:0x023574e8 end:0x0235758c
+
+src/game/ov003/ov003_point_task_create.c:
+    complete
+    .text       start:0x0235758c end:0x023575c0
+
+src/game/ov003/ov003_point_task_update.c:
+    complete
+    .text       start:0x023575c0 end:0x023575fc
+
+src/game/ov003/func_ov003_023575fc.c:
+    complete
+    .text       start:0x023575fc end:0x02357608
+
+src/game/ov003/ov003_draw_icon_at.c:
+    complete
+    .text       start:0x02357608 end:0x023576d0
+
+src/game/ov003/ov003_draw_frame_at.c:
+    complete
+    .text       start:0x023576d0 end:0x0235779c
+
+src/game/ov003/ov003_update_tile_claims.c:
+    complete
+    .text       start:0x0235779c end:0x02357a90
+
+src/game/ov003/ov003_capture_property.c:
+    complete
+    .text       start:0x02357a90 end:0x023580ac
+
+src/game/ov003/ov003_unit_compare_on_tile.c:
+    complete
+    .text       start:0x023580ac end:0x02358168
+
+src/game/ov003/ov003_update_units.c:
+    complete
+    .text       start:0x02358168 end:0x02358280
+
+src/game/ov003/ov003_unit_draw.c:
+    complete
+    .text       start:0x02358280 end:0x02358568
+
+src/game/ov003/ov003_unit_draw_marker.c:
+    complete
+    .text       start:0x02358568 end:0x02358658
+
+src/game/ov003/ov003_tick_units.c:
+    complete
+    .text       start:0x02358658 end:0x023586d4
+
+src/game/ov003/ov003_run_slot_input.c:
+    complete
+    .text       start:0x023586d4 end:0x02358848
+
+src/game/ov003/ov003_scroll_with_dpad.c:
+    complete
+    .text       start:0x02358848 end:0x02358904
+
+src/game/ov003/ov003_update_unit_terrain.c:
+    complete
+    .text       start:0x02358904 end:0x023589dc
+
+src/game/ov003/ov003_unit_handle_input.c:
+    complete
+    .text       start:0x023589dc end:0x02359064
+
+src/game/ov003/ov003_unit_move.c:
+    complete
+    .text       start:0x02359064 end:0x02359b04
+
+src/game/ov003/ov003_is_terrain_special.c:
+    complete
+    .text       start:0x02359b04 end:0x02359b70
+
+src/game/ov003/ov003_snapshot_units.c:
+    complete
+    .text       start:0x02359b70 end:0x02359bbc
+
+src/game/ov003/ov003_marker_spawn_effect.c:
+    complete
+    .text       start:0x02359bbc end:0x02359d24
+
+src/game/ov003/ov003_unit_spawn_effect_toward.c:
+    complete
+    .text       start:0x02359d24 end:0x02359f58
+
+src/game/ov003/ov003_unit_spawn_facing_effect.c:
+    complete
+    .text       start:0x02359f58 end:0x0235a140
+
+src/game/ov003/ov003_unit_spawn_effect.c:
+    complete
+    .text       start:0x0235a140 end:0x0235a364
+
+src/game/ov003/ov003_unit_spawn_effect_toward_point.c:
+    complete
+    .text       start:0x0235a364 end:0x0235a62c
+
+src/game/ov003/ov003_draw_objects.c:
+    complete
+    .text       start:0x0235a62c end:0x0235a670
+
+src/game/ov003/ov003_object_draw.c:
+    complete
+    .text       start:0x0235a670 end:0x0235a79c
+
+src/game/ov003/ov003_update_objects.c:
+    complete
+    .text       start:0x0235a79c end:0x0235a810
+
+src/game/ov003/ov003_object_travel.c:
+    complete
+    .text       start:0x0235a810 end:0x0235a8d8
+
+src/game/ov003/ov003_object_ease.c:
+    complete
+    .text       start:0x0235a8d8 end:0x0235a9e8
+
+src/game/ov003/ov003_object_move_and_hit.c:
+    complete
+    .text       start:0x0235a9e8 end:0x0235ad3c
+
+src/game/ov003/ov003_object_impact.c:
+    complete
+    .text       start:0x0235ad3c end:0x0235af7c
+
+src/game/ov003/ov003_object_hit_at.c:
+    complete
+    .text       start:0x0235af7c end:0x0235aff4
+
+src/game/ov003/ov003_object_hit_tile.c:
+    complete
+    .text       start:0x0235aff4 end:0x0235b64c
+
+src/game/ov003/ov003_object_hit_unit.c:
+    complete
+    .text       start:0x0235b64c end:0x0235b8ac
+
+src/game/ov003/ov003_object_hits_tile.c:
+    complete
+    .text       start:0x0235b8ac end:0x0235ba10
+
+src/game/ov003/ov003_find_unit_near.c:
+    complete
+    .text       start:0x0235ba10 end:0x0235baa8
+
+src/game/ov003/ov003_is_row_done.c:
+    complete
+    .text       start:0x0235baa8 end:0x0235bb64
+
+src/game/ov003/ov003_update_spawns.c:
+    complete
+    .text       start:0x0235bb64 end:0x0235bc50
+
+src/game/ov003/ov003_unit_count_in_current_row.c:
+    complete
+    .text       start:0x0235bc50 end:0x0235bcc8
+
+src/game/ov003/ov003_load_spawns.c:
+    complete
+    .text       start:0x0235bcc8 end:0x0235bdd8
+
+src/game/ov003/ov003_unit_spawn_next_with_sprite.c:
+    complete
+    .text       start:0x0235bdd8 end:0x0235be30
+
+src/game/ov003/func_ov003_0235be30.c:
+    complete
+    .text       start:0x0235be30 end:0x0235be54
+
+src/game/ov003/ov003_unit_spawn_next.c:
+    complete
+    .text       start:0x0235be54 end:0x0235c194
+
+src/game/ov003/ov003_unit_create_with_sprite.c:
+    complete
+    .text       start:0x0235c194 end:0x0235c1ec
+
+src/game/ov003/ov003_unit_try_create.c:
+    complete
+    .text       start:0x0235c1ec end:0x0235c210
+
+src/game/ov003/ov003_unit_create.c:
+    complete
+    .text       start:0x0235c210 end:0x0235c42c
+
+src/game/ov003/ov003_find_open_tile_near.c:
+    complete
+    .text       start:0x0235c42c end:0x0235c628
+
+src/game/ov003/ov003_can_place_unit.c:
+    complete
+    .text       start:0x0235c628 end:0x0235c734
+
+src/game/ov003/ov003_unit_remove.c:
+    complete
+    .text       start:0x0235c734 end:0x0235c92c
+
+src/game/ov003/ov003_row_append_cell.c:
+    complete
+    .text       start:0x0235c92c end:0x0235c9ac
+
+src/game/ov003/ov003_rows_clear_cells.c:
+    complete
+    .text       start:0x0235c9ac end:0x0235ca24
+
+src/game/ov003/func_ov003_0235ca24.c:
+    complete
+    .text       start:0x0235ca24 end:0x0235ca50
+
+src/game/ov003/func_ov003_0235ca50.c:
+    complete
+    .text       start:0x0235ca50 end:0x0235cb08
+
+src/game/ov003/func_ov003_0235cb08.c:
+    complete
+    .text       start:0x0235cb08 end:0x0235cb6c
+
+src/game/ov003/ov003_fade_evy_step.c:
+    complete
+    .text       start:0x0235cb6c end:0x0235cbf0
+
+src/game/ov003/ov003_step_letters_grow.c:
+    complete
+    .text       start:0x0235cbf0 end:0x0235ce7c
+
+src/game/ov003/func_ov003_0235ce7c.c:
+    complete
+    .text       start:0x0235ce7c end:0x0235cf68
+
+src/game/ov003/ov003_step_letters_shrink.c:
+    complete
+    .text       start:0x0235cf68 end:0x0235d1f4
+
+src/game/ov003/ov003_step_co_power_banner.c:
+    complete
+    .text       start:0x0235d1f4 end:0x0235d384
+
+src/game/ov003/ov003_init_layer_fade.c:
+    complete
+    .text       start:0x0235d384 end:0x0235d468
+
+src/game/ov003/func_ov003_0235d468.c:
+    complete
+    .text       start:0x0235d468 end:0x0235d4c0
+
+src/game/ov003/func_ov003_0235d4c0.c:
+    complete
+    .text       start:0x0235d4c0 end:0x0235d518
+
+src/game/ov003/ov003_get_move_speed.c:
+    complete
+    .text       start:0x0235d518 end:0x0235d5d4
+
+src/game/ov003/ov003_roll_value.c:
+    complete
+    .text       start:0x0235d5d4 end:0x0235d6e8
+
+src/game/ov003/ov003_row_add_charge.c:
+    complete
+    .text       start:0x0235d6e8 end:0x0235d7a4
+
+src/game/ov003/ov003_rows_tick_powers.c:
+    complete
+    .text       start:0x0235d7a4 end:0x0235d81c
+
+src/game/ov003/ov003_row_stop_power.c:
+    complete
+    .text       start:0x0235d81c end:0x0235d850
+
+src/game/ov003/ov003_start_row_power.c:
+    complete
+    .text       start:0x0235d850 end:0x0235d8fc
+
+src/game/ov003/ov003_heal_row_units.c:
+    complete
+    .text       start:0x0235d8fc end:0x0235d940
+
+src/game/ov003/ov003_is_power_ready.c:
+    complete
+    .text       start:0x0235d940 end:0x0235da18
+
+src/game/ov003/ov003_is_row_power_active.c:
+    complete
+    .text       start:0x0235da18 end:0x0235da44
+
+src/game/ov003/ov003_damage_units_near.c:
+    complete
+    .text       start:0x0235da44 end:0x0235db04
+
+src/game/ov003/func_ov003_0235db04.c:
+    complete
+    .text       start:0x0235db04 end:0x0235db28
+
+src/game/ov003/ov003_step_scatter_sprites.c:
+    complete
+    .text       start:0x0235db28 end:0x0235dd38
+
+src/game/ov003/func_ov003_0235dd38.c:
+    complete
+    .text       start:0x0235dd38 end:0x0235dd48
+
+src/game/ov003/ov003_draw_items.c:
+    complete
+    .text       start:0x0235dd48 end:0x0235ddb0
+    .bss        start:0x02369b98 end:0x02369be8
+
+src/game/ov003/ov003_draw_item.c:
+    complete
+    .text       start:0x0235ddb0 end:0x0235de88
+
+src/game/ov003/ov003_update_pickups.c:
+    complete
+    .text       start:0x0235de88 end:0x0235dfe8
+
+src/game/ov003/ov003_spawn_item.c:
+    complete
+    .text       start:0x0235dfe8 end:0x0235e068
+
+src/game/ov003/ov003_apply_pickup.c:
+    complete
+    .text       start:0x0235e068 end:0x0235e16c
+
+src/game/ov003/ov003_damage_units_around.c:
+    complete
+    .text       start:0x0235e16c end:0x0235e22c
+
+src/game/ov003/ov003_clear_items.c:
+    complete
+    .text       start:0x0235e22c end:0x0235e258
+
+src/game/ov003/ov003_step_markers.c:
+    complete
+    .text       start:0x0235e258 end:0x0235e2c4
+
+src/game/ov003/ov003_marker_step.c:
+    complete
+    .text       start:0x0235e2c4 end:0x0235e358
+
+src/game/ov003/ov003_marker_fire_at_nearest_unit.c:
+    complete
+    .text       start:0x0235e358 end:0x0235e524
+
+src/game/ov003/ov003_marker_fire_burst.c:
+    complete
+    .text       start:0x0235e524 end:0x0235e71c
+
+src/game/ov003/ov003_marker_find_nearest_unit.c:
+    complete
+    .text       start:0x0235e71c end:0x0235e87c
+
+src/game/ov003/ov003_is_near_marker.c:
+    complete
+    .text       start:0x0235e87c end:0x0235e8fc
+
+src/game/ov003/ov003_find_marker_at_tile.c:
+    complete
+    .text       start:0x0235e8fc end:0x0235e9b8
+
+src/game/ov003/ov003_clear_marker_hits.c:
+    complete
+    .text       start:0x0235e9b8 end:0x0235e9f0
+
+src/game/ov003/ov003_update_row_units.c:
+    complete
+    .text       start:0x0235e9f0 end:0x0235ead0
+
+src/game/ov003/ov003_unit_update_ai.c:
+    complete
+    .text       start:0x0235ead0 end:0x0235f1a0
+
+src/game/ov003/ov003_unit_get_step_direction.c:
+    complete
+    .text       start:0x0235f1a0 end:0x0235f350
+
+src/game/ov003/ov003_is_path_clear_column_first.c:
+    complete
+    .text       start:0x0235f350 end:0x0235f54c
+
+src/game/ov003/ov003_is_path_clear_row_first.c:
+    complete
+    .text       start:0x0235f54c end:0x0235f748
+
+src/game/ov003/ov003_unit_can_enter_terrain.c:
+    complete
+    .text       start:0x0235f748 end:0x0235f81c
+
+src/game/ov003/func_ov003_0235f81c.c:
+    complete
+    .text       start:0x0235f81c end:0x0235f8e8
+
+src/game/ov003/func_ov003_0235f8e8.c:
+    complete
+    .text       start:0x0235f8e8 end:0x0235f9b4
+
+src/game/ov003/ov003_unit_fire_if_locked.c:
+    complete
+    .text       start:0x0235f9b4 end:0x0235fa38
+
+src/game/ov003/ov003_get_target_range.c:
+    complete
+    .text       start:0x0235fa38 end:0x0235fa80
+
+src/game/ov003/ov003_unit_find_nearest.c:
+    complete
+    .text       start:0x0235fa80 end:0x0235fb38
+
+src/game/ov003/ov003_unit_fire_scattered_burst.c:
+    complete
+    .text       start:0x0235fb38 end:0x0235fbd4
+
+src/game/ov003/ov003_unit_fire_at_locked_target.c:
+    complete
+    .text       start:0x0235fbd4 end:0x0235fc1c
+
+src/game/ov003/ov003_unit_fire_forward_once.c:
+    complete
+    .text       start:0x0235fc1c end:0x0235fc58
+
+src/game/ov003/ov003_unit_fire_forward_burst.c:
+    complete
+    .text       start:0x0235fc58 end:0x0235fce8
+
+src/game/ov003/ov003_unit_fire_by_mode.c:
+    complete
+    .text       start:0x0235fce8 end:0x0235fdd8
+
+src/game/ov003/ov003_unit_fire_forward.c:
+    complete
+    .text       start:0x0235fdd8 end:0x0235fde4
+
+src/game/ov003/ov003_unit_fire_at_unit_scattered.c:
+    complete
+    .text       start:0x0235fde4 end:0x0235fe9c
+
+src/game/ov003/ov003_unit_fire_at_unit.c:
+    complete
+    .text       start:0x0235fe9c end:0x0235fee4
+
+src/game/ov003/ov003_draw_hud_sprites.c:
+    complete
+    .text       start:0x0235fee4 end:0x02360018
+
+src/game/ov003/ov003_step_frame_cycles.c:
+    complete
+    .text       start:0x02360018 end:0x02360110
+
+src/game/ov003/ov003_slot_update_placing.c:
+    complete
+    .text       start:0x02360110 end:0x02360528
+
+src/game/ov003/ov003_draw_slot_markers.c:
+    complete
+    .text       start:0x02360528 end:0x02360604
+
+src/game/ov003/ov003_draw_slot_marker.c:
+    complete
+    .text       start:0x02360604 end:0x023606ec
+
+src/game/ov003/ov003_move_cursor_right.c:
+    complete
+    .text       start:0x023606ec end:0x0236082c
+
+src/game/ov003/ov003_move_cursor_left.c:
+    complete
+    .text       start:0x0236082c end:0x0236095c
+
+src/game/ov003/ov003_move_cursor_down.c:
+    complete
+    .text       start:0x0236095c end:0x02360a88
+
+src/game/ov003/ov003_move_cursor_up.c:
+    complete
+    .text       start:0x02360a88 end:0x02360bb8
+
+src/game/ov003/ov003_start_slot_placing.c:
+    complete
+    .text       start:0x02360bb8 end:0x02360cc4
+
+src/game/ov003/ov003_update_rows_and_palette.c:
+    complete
+    .text       start:0x02360cc4 end:0x02360d54
+    .bss        start:0x02369be8 end:0x02369c08
+
+src/game/ov003/ov003_row_draw_charge.c:
+    complete
+    .text       start:0x02360d54 end:0x02360fdc
+    .data       start:0x02364b14 end:0x02364b44
+
+src/game/ov003/ov003_draw_rows.c:
+    complete
+    .text       start:0x02360fdc end:0x02361040
+
+src/game/ov003/ov003_row_draw_cells.c:
+    complete
+    .text       start:0x02361040 end:0x02361418
+
+src/game/ov003/ov003_upload_co_pictures.c:
+    complete
+    .text       start:0x02361418 end:0x02361584
+
+src/game/ov003/ov003_load_sub_screen_graphics.c:
+    complete
+    .text       start:0x02361584 end:0x0236179c
+
+src/game/ov003/ov003_defeat_team.c:
+    complete
+    .text       start:0x0236179c end:0x02361abc
+
+src/game/ov003/ov003_replace_row_special_tiles.c:
+    complete
+    .text       start:0x02361abc end:0x02361c18
+
+src/game/ov003/ov003_exit.c:
+    complete
+    .text       start:0x02361c18 end:0x02361c7c
+
+src/game/ov003/ov003_record_winner.c:
+    complete
+    .text       start:0x02361c7c end:0x02361f38
+
+src/game/ov003/ov003_is_current_slot_row_open.c:
+    complete
+    .text       start:0x02361f38 end:0x02361fc0
+
+src/game/ov003/ov003_step_toward.c:
+    complete
+    .text       start:0x02361fc0 end:0x0236207c
+
+src/game/ov003/ov003_row_kind_group.c:
+    complete
+    .text       start:0x0236207c end:0x02362098
+
+src/game/ov003/func_ov003_02362098.c:
+    complete
+    .text       start:0x02362098 end:0x023620bc
+
+src/game/ov003/ov003_input_touched_rect.c:
+    complete
+    .text       start:0x023620bc end:0x0236211c
+
+src/game/ov003/ov003_input_touched_circle.c:
+    complete
+    .text       start:0x0236211c end:0x02362174
+
+src/game/ov003/ov003_is_play_phase.c:
+    complete
+    .text       start:0x02362174 end:0x023621b0
+
+src/game/ov003/ov003_is_phase0_or1.c:
+    complete
+    .text       start:0x023621b0 end:0x023621f4
+
+src/game/ov003/ov003_is_phase0_or_above7.c:
+    complete
+    .text       start:0x023621f4 end:0x02362258
+
+src/game/ov003/ov003_is_phase0_or_above6.c:
+    complete
+    .text       start:0x02362258 end:0x023622b8
+
+src/game/ov003/func_ov003_023622b8.c:
+    complete
+    .text       start:0x023622b8 end:0x023622d8
+
+src/game/ov003/ov003_destroy_tasks.c:
+    complete
+    .text       start:0x023622d8 end:0x02362334
+
+src/game/ov003/func_ov003_02362334.c:
+    complete
+    .text       start:0x02362334 end:0x023623b8
+
+src/game/ov003/ov003_fade_out_step.c:
+    complete
+    .text       start:0x023623b8 end:0x02362490
+
+src/game/ov003/func_ov003_02362490.c:
+    complete
+    .text       start:0x02362490 end:0x0236249c
+
+src/game/ov003/func_ov003_0236249c.c:
+    complete
+    .text       start:0x0236249c end:0x02362520
+
+src/game/ov003/ov003_fill_screens_white_or_black.c:
+    complete
+    .text       start:0x02362520 end:0x02362850
+
+src/game/ov003/ov003_fade_with_text_step.c:
+    complete
+    .text       start:0x02362850 end:0x023629f8
+
+src/game/ov003/ov003_shake_text_step.c:
+    complete
+    .text       start:0x023629f8 end:0x02362be4
+
+src/game/ov003/ov003_object_reset_chime.c:
+    complete
+    .text       start:0x02362be4 end:0x02362c44
+
+src/game/ov003/func_ov003_02362c44.c:
+    complete
+    .text       start:0x02362c44 end:0x02362cac
+
+src/game/ov003/ov003_set_slots_scrolling.c:
+    complete
+    .text       start:0x02362cac end:0x02362db0
+
+src/game/ov003/ov003_show_warped_message.c:
+    complete
+    .text       start:0x02362db0 end:0x02362f78
+
+src/game/ov003/ov003_show_bouncing_message.c:
+    complete
+    .text       start:0x02362f78 end:0x02363220
+
+src/game/ov003/func_ov003_02363220.c:
+    complete
+    .text       start:0x02363220 end:0x0236322c
+
+src/game/ov003/func_ov003_0236322c.c:
+    complete
+    .text       start:0x0236322c end:0x023632b0
+
+src/game/ov003/ov003_reset_sprite_matrix.c:
+    complete
+    .text       start:0x023632b0 end:0x0236335c
+
+src/game/ov003/ov003_show_warped_two_line_message.c:
+    complete
+    .text       start:0x0236335c end:0x02363598
+
+src/game/ov003/ov003_show_two_line_message.c:
+    complete
+    .text       start:0x02363598 end:0x023636e8
+
+src/game/ov003/ov003_update_banner_text.c:
+    complete
+    .text       start:0x023636e8 end:0x02363ba4
+
+src/game/ov003/func_ov003_02363ba4.c:
+    complete
+    .text       start:0x02363ba4 end:0x02363bbc
+
+src/game/ov003/ov003_draw_letter.c:
+    complete
+    .text       start:0x02363bbc end:0x02363c88
+
+src/game/ov003/ov003_draw_letter_alt.c:
+    complete
+    .text       start:0x02363c88 end:0x02363d5c
+
+src/game/ov003/ov003_get_text_width.c:
+    complete
+    .text       start:0x02363d5c end:0x02363d9c
+
+src/game/ov003/ov003_get_glyph_width.c:
+    complete
+    .text       start:0x02363d9c end:0x02363dbc
+
+src/game/ov003/func_ov003_02363dbc.c:
+    complete
+    .text       start:0x02363dbc end:0x02363e40
+
+src/game/ov003/func_ov003_02363e40.c:
+    complete
+    .text       start:0x02363e40 end:0x02363e60
+
+src/game/ov003/func_ov003_02363e60.c:
+    complete
+    .text       start:0x02363e60 end:0x02363e98
+
+src/game/ov003/ov003_wait_link_fade.c:
+    complete
+    .text       start:0x02363e98 end:0x02363f7c
+    .data       start:0x02364b44 end:0x02364cdc
+
+src/game/ov003/func_ov003_02363f7c.c:
+    complete
+    .text       start:0x02363f7c end:0x02363f88
+
+src/game/ov003/ov003_clear_fade.c:
+    complete
+    .text       start:0x02363f88 end:0x02364008
+
+src/game/ov003/ov003_create_row_sprite.c:
+    complete
+    .text       start:0x02364008 end:0x02364104
+
+src/game/ov003/ov003_create_anchored_sprite.c:
+    complete
+    .text       start:0x02364104 end:0x02364204
+    .bss        start:0x02369c08 end:0x02369c20
+
+src/game/ov003/ov003_create_unit_sprite.c:
+    complete
+    .text       start:0x02364204 end:0x02364300
+
+src/game/ov003/func_ov003_02364300.c:
+    complete
+    .text       start:0x02364300 end:0x02364314
+
+src/game/ov003/ov003_create_sprite.c:
+    complete
+    .text       start:0x02364314 end:0x02364408
+
+src/game/ov003/ov003_create_sprite_with_callback.c:
+    complete
+    .text       start:0x02364408 end:0x02364514
+
+src/game/ov003/ov003_sprite_callback.c:
+    complete
+    .text       start:0x02364514 end:0x02364524
+
+src/game/ov003/func_ov003_02364524.c:
+    complete
+    .text       start:0x02364524 end:0x02364618
+
+src/game/ov003/ov003_create_sprite_variant0.c:
+    complete
+    .text       start:0x02364618 end:0x0236470c
+
+src/game/ov003/ov003_create_sprite_variant2.c:
+    complete
+    .text       start:0x0236470c end:0x02364800
+
+src/game/ov003/ov003_play_pending_sound.c:
+    complete
+    .text       start:0x02364800 end:0x02364854
+
+src/game/ov003/func_ov003_02364854.c:
+    complete
+    .text       start:0x02364854 end:0x02364868

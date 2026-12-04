@@ -1,0 +1,14 @@
+#include "types.h"
+#include "game/ov003_unit.h"
+
+/* Refills the hp of every unit of the row (Ov003Unit.row holds the row number). */
+void Ov003_HealRowUnits(int row) {
+  Ov003Unit* unit = data_ov003_02369538;
+  int i;
+
+  for (i = 0; i < OV003_UNIT_COUNT; i++, unit++) {
+    if (unit->hp != 0 && unit->row == row) {
+      unit->hp = 100;
+    }
+  }
+}

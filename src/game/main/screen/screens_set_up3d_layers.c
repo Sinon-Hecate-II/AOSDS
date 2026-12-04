@@ -1,0 +1,19 @@
+#include "types.h"
+#include "game/Unk_02080440.h"
+#include "game/Unk_02088d04.h"
+#include "game/screen.h"
+
+extern GfxLayer data_021575c8[];
+extern GfxLayer data_02157618[];
+
+/* Like Screens_SetUp2dLayers, but BG0 of the main screen shows the 3D engine. */
+void Screens_SetUp3dLayers(const void* unused) {
+  if (data_027c027c == data_027c0288.unk_00) {
+    Screen_SetBg0Mode(1);
+    Screen_SetBgMode(0);
+    Screen_InitLayers(data_021575c8);
+  } else {
+    Screen_SetBgMode(0);
+    Screen_InitLayers(data_02157618);
+  }
+}

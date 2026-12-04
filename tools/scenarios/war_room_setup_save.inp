@@ -1,0 +1,30 @@
+# War Room from an empty save: first map, the CO under the cursor, Deploy.
+# tools/emu.py run tools/scenarios/war_room_deploy.inp [ROM[=ELF]]
+#
+# Retail's empty save offers only Jake, and Rachel's tutorial plays on the CO
+# screen; the A presses that retry until a screen answers also clear it.
+
+@ Ov004Task_RunPressStartScreen                # title screen
++60 press start until MainMenu_Setup
++60 press down until MainMenu_HandleKeys       # runs only while a key is down
++10 press a until MainMenu_BuildPage2          # War Room page
++30 press a until func_0210322c                # new War Room
+@ MapSelect_Init
++60 press a until MapSelect_ConfirmMap         # first map; loads the battle in its setup phase
+
+# Setup phase: A opens the menu (CO, Intel, Options, Save, Deploy).
+# data_02183b08 is the map state of a one-map battle (Unk_02080440_48,
+# include/game/Unk_02080440.h).
+@ Game_State15_RunStep
+expect mem data_02183b08+0xba u8 == 1          # coSelectPhase: the Setup phase
++30 press a until func_020bc5c0
++30 shot setup-popup
++15 press up
++15 press up
++20 shot save-selected
++15 press a
++60 shot save-prompt
++10 press left
++10 press a
++40 shot saving
++160 shot after-save

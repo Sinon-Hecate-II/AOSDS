@@ -1,0 +1,70 @@
+#ifdef AWDS_NATIVE
+#define PORT_BATTLE_EFFECT_SOURCE
+#include "battle_effects.h"
+#include "game/unit_stats.h"
+#define BATTLE_FIGHTER_ENTRY(task) (*(task))
+#define BATTLE_SIDE_DATA(side) (port_battle_effects.battle.unk_27c[side])
+#else
+#include "types.h"
+#include "game/battle_fighter_sprites.h"
+#include "game/battle_fighter.h"
+#include "game/battle_scene.h"
+#include "game/unit_stats.h"
+#include "game/BattleSpriteTask.h"
+#include "game/BattleCellTask.h"
+#include "game/task.h"
+#endif
+
+#ifndef AWDS_NATIVE
+void BattleCellTask_Update(void);
+void BattleScreenTask_Init(void);
+void Battle_TaskUpdate(void);
+
+#endif
+#ifdef AWDS_NATIVE
+extern s8 port_direct_data_ov002_02369610[12];
+#define data_ov002_02369610 port_direct_data_ov002_02369610
+#else
+static s8 data_ov002_02369610[] = {
+#include "data/ov002/data_ov002_02369610.inc.c"
+};
+#endif
+#ifndef AWDS_NATIVE
+TaskScriptCmd data_ov002_0236961c[] = {
+#include "data/ov002/data_ov002_0236961c.inc.c"
+};
+TaskScriptCmd data_ov002_0236963c[] = {
+#include "data/ov002/data_ov002_0236963c.inc.c"
+};
+
+#endif
+
+/* One frame of the hop of an infantry or mech side: moves the fighter by the next pair of
+ * offsets in data_ov002_02369610 (6 frames) and puts its place into its first sprite task. */
+void BattleFighter_StepFootHop(BattleCellTask* fighter) {
+  if (!fighter->flag3) {
+    return;
+  }
+  switch (BATTLE_SIDE_UNIT_TYPE(fighter->side)) {
+    case UNIT_INFANTRY:
+    case UNIT_MECH:
+    case 27:
+    case 28:
+      break;
+    default:
+      return;
+  }
+  if (fighter->unk_57 == 6) {
+    fighter->flag3 = 0;
+    return;
+  }
+  fighter->posX += data_ov002_02369610[fighter->unk_57 * 2];
+  fighter->posY += data_ov002_02369610[fighter->unk_57 * 2 + 1];
+  fighter->pos2X += data_ov002_02369610[fighter->unk_57 * 2];
+  fighter->pos2Y += data_ov002_02369610[fighter->unk_57 * 2 + 1];
+  BATTLE_FIGHTER_ENTRY(fighter).sprites[0]->unk_3c = fighter->posX;
+  BATTLE_FIGHTER_ENTRY(fighter).sprites[0]->unk_3e = fighter->posY;
+  BATTLE_FIGHTER_ENTRY(fighter).sprites[0]->unk_42 = fighter->pos2X;
+  BATTLE_FIGHTER_ENTRY(fighter).sprites[0]->unk_44 = fighter->pos2Y;
+  fighter->unk_57++;
+}

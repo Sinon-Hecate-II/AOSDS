@@ -1,0 +1,16 @@
+@ Ov004Task_RunPressStartScreen
++60 press start until MainMenu_Setup
++60 press right until MainMenu_BuildPage6
++60 shot other
++10 press down
++10 press a until HistoryScreen_Init
++120 shot all
++10 press r
++60 shot units
++10 press r
++60 shot foes
++10 press r
++60 shot items
++10 press b
++60 shot back
+end

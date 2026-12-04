@@ -1,0 +1,102 @@
+#include "types.h"
+#include "game/Unk_02080440.h"
+#include "game/range_map.h"
+
+/* Writes value into a cone of range map tiles: length lines from (x, y) in
+ * direction dir (a ConeDirection), 1 tile wide at the tip and 2 wider on
+ * each line after, cut at the map edges. The cannon map objects use it for
+ * their fire range, with their variant as dir. */
+void RangeMap_FillCone(int x, int y, int dir, int length, s8 value) {
+  int col; /* needed to match: col and row are separate variables */
+  int colEnd;
+  int row;
+  int rowEnd;
+  int step;
+  int t; /* line being filled */
+  int count;
+
+  step = 1;
+
+  switch (dir) {
+    case CONE_UP:
+      for (t = y; t > y - length; t--, step++) {
+        if (t < 0) {
+          return;
+        }
+        col = x - (step - 1);
+        count = step * 2 - 1;
+        if (col < 0) {
+          count += col;
+          col = 0;
+        }
+        colEnd = col + count;
+        if (colEnd > MAP_STATE->unk_1c4->mapWidth) {
+          colEnd = MAP_STATE->unk_1c4->mapWidth;
+        }
+        for (; col < colEnd; col++) {
+          MAP_STATE->rangeMap[t][col] = value;
+        }
+      }
+      break;
+    case CONE_DOWN:
+      for (t = y; t < y + length; t++, step++) {
+        if (t >= MAP_STATE->unk_1c4->mapHeight) {
+          return;
+        }
+        col = x - (step - 1);
+        count = step * 2 - 1;
+        if (col < 0) {
+          count += col;
+          col = 0;
+        }
+        colEnd = col + count;
+        if (colEnd > MAP_STATE->unk_1c4->mapWidth) {
+          colEnd = MAP_STATE->unk_1c4->mapWidth;
+        }
+        for (; col < colEnd; col++) {
+          MAP_STATE->rangeMap[t][col] = value;
+        }
+      }
+      break;
+    case CONE_LEFT:
+      for (t = x; t > x - length; t--, step++) {
+        if (t < 0) {
+          return;
+        }
+        row = y - (step - 1);
+        count = step * 2 - 1;
+        if (row < 0) {
+          count += row;
+          row = 0;
+        }
+        rowEnd = row + count;
+        if (rowEnd > MAP_STATE->unk_1c4->mapHeight) {
+          rowEnd = MAP_STATE->unk_1c4->mapHeight;
+        }
+        for (; row < rowEnd; row++) {
+          MAP_STATE->rangeMap[row][t] = value;
+        }
+      }
+      break;
+    case CONE_RIGHT:
+      for (t = x; t < x + length; t++, step++) {
+        if (t >= MAP_STATE->unk_1c4->mapWidth) {
+          return;
+        }
+        row = y - (step - 1);
+        count = step * 2 - 1;
+        if (row < 0) {
+          count += row;
+          row = 0;
+        }
+        rowEnd = row + count;
+        if (rowEnd > MAP_STATE->unk_1c4->mapHeight) {
+          rowEnd = MAP_STATE->unk_1c4->mapHeight;
+        }
+        for (; row < rowEnd; row++) {
+          MAP_STATE->rangeMap[row][t] = value;
+        }
+      }
+      break;
+  }
+}

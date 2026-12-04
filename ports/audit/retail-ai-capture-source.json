@@ -1,0 +1,93 @@
+{
+  "parity_verified": false,
+  "generated": "build/gen/native-retail-ai/capture_callbacks.c",
+  "generated_sha256": "2ab570d3d856078e2f696ec2801fbfd985d436492a0d00d9f5815e3d99a1c3e6",
+  "source_callbacks": [
+    {
+      "path": "src/game/main/units/capture_start_display.c",
+      "sha256": "35821bb3a876618f905010081752cf191a6eac6f9c38901dabbbe3ce08c08902"
+    },
+    {
+      "path": "src/game/main/units/capture_picture_init.c",
+      "sha256": "a820b5f63a5a967fc7896a4e720606ecb42f794fa82b8751cc98512b5e0649c4"
+    },
+    {
+      "path": "src/game/main/units/capture_picture_draw.c",
+      "sha256": "d2841f385bcff4b3f0947d1bea7e08c5fa99ee6a9a7563b3ea4e144320205d12"
+    },
+    {
+      "path": "src/game/main/units/capture_picture_init_offset.c",
+      "sha256": "d06afcd5b012213ff8877a7c9fb8b0d31bd1ec9436fd05ddc9ffc13ee1a31281"
+    },
+    {
+      "path": "src/game/main/units/capture_picture_free_sprites.c",
+      "sha256": "2a95bc9f8136cec9fa335aa73e962e96a200ceba7b20e801ea5616aa29388ed1"
+    },
+    {
+      "path": "src/game/main/units/capture_count_up_start.c",
+      "sha256": "b121c10c2f05ef092f1391f01ade0a404f1eca43ebb965d49419379994d70377"
+    },
+    {
+      "path": "src/game/main/units/capture_count_up_update.c",
+      "sha256": "28cfc3f4bd2f35c570a04f0ed838596afe960cfda8d8aadd096b6591dce5bc36"
+    },
+    {
+      "path": "src/game/main/units/capture_shake_start.c",
+      "sha256": "b3c38e37990e394ad4e6c6bf33823a87852587524631d7c93995cd4229b77e1e"
+    },
+    {
+      "path": "src/game/main/units/capture_shake_update.c",
+      "sha256": "c1de2ae9780a1dd8faf20c4c61d444ac9ea3dddd04a3abc27ecac32e0e370319"
+    },
+    {
+      "path": "src/game/main/units/capture_task_show_completion.c",
+      "sha256": "340302331afe1694c6ea5efac8e9928864938138fa21fc6ec0a9fbc08d60e42e"
+    },
+    {
+      "path": "src/game/main/units/capture_done_init.c",
+      "sha256": "9e90b36b97a705a731f14ae2175127e21e6266d851c04523ee4ae49c2cdd4184"
+    },
+    {
+      "path": "src/game/main/units/capture_done_draw.c",
+      "sha256": "7fbb696181467846a3ee3e9cfdfe5c621ceaee6e0f4c90f2d7a224e53c57611d"
+    },
+    {
+      "path": "src/game/main/units/capture_count_down_update.c",
+      "sha256": "70fdd3f72bd4e47707ef43a3fb6f49333df6568c3514f467bf8cb21e0270c574"
+    },
+    {
+      "path": "src/game/main/units/property_picture_load.c",
+      "sha256": "39bbe0f09dacd72863ff23d0db7f63aa993b355587726dd9bae0be4962847851"
+    },
+    {
+      "path": "src/game/main/units/capture_army_gfx_load.c",
+      "sha256": "d2f87562c2b3ba412e5c404a43d7148a99e7c2fb8dc4363e4b2b424fe56d5c0f"
+    },
+    {
+      "path": "src/game/main/func_020ec04c.c",
+      "sha256": "73169169529d7041d8661e98da0c0f702ddba7d837fc6c8909e06202eebdc7e5"
+    },
+    {
+      "path": "src/game/main/func_020ebf98.c",
+      "sha256": "7f37ce514dad18178f3f91dc0d0318ffd94ee38a6931310b11638a350c37d9e3"
+    },
+    {
+      "path": "src/game/main/func_020ebfec.c",
+      "sha256": "1127a8ce285bb99c5a666a6f5fc8b73f7afbda89a22be432cd75a3d1c79a49cf"
+    },
+    {
+      "path": "src/game/main/func_020ecb04.c",
+      "sha256": "797ffe11f9f332adbaef91531db479a1c6393b90adc9d083696316109b19e835"
+    },
+    {
+      "path": "src/game/main/graphics/oam_put_small_number.c",
+      "sha256": "cb760f900b1c10b4028954ee956040099907523deb2ddcab68a6352b6b60dd9a"
+    }
+  ],
+  "native_adaptations": [
+    "host task private-area offset and fit assertions",
+    "host-width callback script pointers",
+    "bounded native OBJ/palette and affine queue",
+    "isolated original task subtree, original scheduling and waits"
+  ]
+}

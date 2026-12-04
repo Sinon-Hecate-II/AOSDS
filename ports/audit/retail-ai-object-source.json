@@ -1,0 +1,63 @@
+{
+  "parity_verified": false,
+  "callbacks": [
+    {
+      "path": "src/game/main/map/map_object_hit_task_start.c",
+      "sha256": "bf0c6ecd377d571798ac23dfd08810b1f6aebdcfcb5b78282671c93b4c46a114"
+    },
+    {
+      "path": "src/game/main/map/pipe_seam_hit_task_start.c",
+      "sha256": "3032565e2d18fcd3cdbee5fb15684bfa26054aed50e8dab173113eb6df1eac9e"
+    },
+    {
+      "path": "src/game/main/map/map_hit_task_show_result.c",
+      "sha256": "a2ba9ef6c08530fd2d9a6add4f0cf6d700597a4d38152e02774737fdd6f9e68b"
+    },
+    {
+      "path": "src/game/main/map/map_object_destroy_minicannon.c",
+      "sha256": "a563a69ca5053113346ca29bc91b11011e3bc4dd5a09135e365458ea5e7b2155"
+    },
+    {
+      "path": "src/game/main/map/map_object_destroy_black_crystal.c",
+      "sha256": "2186631d1e84218eeff2a34933e841b14c8f30d2afd5b1a849b497a749935797"
+    },
+    {
+      "path": "src/game/main/map/map_object_destroy_weak_point.c",
+      "sha256": "a6e39488cb9e75c7baf82d27e0c0db6a5de26d8c1aebcd208edf9fda5b15202d"
+    },
+    {
+      "path": "src/game/main/map/pipe_seam_break.c",
+      "sha256": "8c75e0ceefb51e76414947bfd3dbc44791592ece70253359e8a2a38dbd09d9a0"
+    },
+    {
+      "path": "src/game/main/map/func_020ed744.c",
+      "sha256": "5e2b9e3d6f0a552d0a29ca2f6e0082de1fb80a5cf1daf9ddb11c4e6bc6674091"
+    },
+    {
+      "path": "src/game/main/map/func_020eed64.c",
+      "sha256": "3999a32e7d6c8f3e261b1a947b4d8a75c223850d21f22d259014b711cef49e99"
+    },
+    {
+      "path": "src/game/main/map/func_020eeda0.c",
+      "sha256": "70370d36ce0ba5794894472bd9092c3b2d00894d5e9ef08d366487d72dd1fc0e"
+    },
+    {
+      "path": "src/game/main/func_020ed774.c",
+      "sha256": "64be4032fe28c0f3025f7bd189d3491b0f8974c2aaad262c995c061e13f2685f"
+    },
+    {
+      "path": "src/game/main/func_020eed28.c",
+      "sha256": "32e5a8712f10c1476862652b9a48b1012ff250b3f84c8c7de04b574bd1561f16"
+    }
+  ],
+  "scripts": [
+    "data_02168380",
+    "data_02168d68",
+    "data_02168e18"
+  ],
+  "adaptations": [
+    "Native task work/pointer-width parents",
+    "Shared original 2D tile effects",
+    "Native finish-action and map refresh boundary"
+  ]
+}

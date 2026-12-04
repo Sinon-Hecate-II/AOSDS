@@ -1,0 +1,666 @@
+{
+  "compiled": false,
+  "default_live_selection": true,
+  "parity_complete": false,
+  "gate": "Compilation is authorized. Effect/service readiness gates are implemented; optional live native activation is tested separately. Retail trace/GX parity is unverified.",
+  "source_units": [
+    {
+      "source": "src/game/main/ai/ai_action_debug_hook.c",
+      "generated": "build/gen/native-retail-ai/ai_action_debug_hook.c",
+      "source_sha256": "c3bb8b6c0bd8a4a1604ca7016fd76360884c619f460dc212cc0bc363f8d6c5a7",
+      "generated_sha256": "1de258ecee2d863016b91c1d7fe078c46e706886d94a20be4171e05118d861a3",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_action_queue.c",
+      "generated": "build/gen/native-retail-ai/ai_action_queue.c",
+      "source_sha256": "55ec839395c0458bfa32b41692de2edc46d3e7180f1e9d20288fa30a695b0c7f",
+      "generated_sha256": "ff78ff6f6306733e17a6a3336f680927e6ba5f1def47560c0dd029f34737ceb1",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_best_damage.c",
+      "generated": "build/gen/native-retail-ai/ai_best_damage.c",
+      "source_sha256": "0750168c2f6358e4c9e56430776ad3117507b87222f005061ee6ef8c73d6552f",
+      "generated_sha256": "de9400798a9375a62a34a02846e4ebb6724494443041caa7ec7f05f4d8fe74f6",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_build_buy.c",
+      "generated": "build/gen/native-retail-ai/ai_build_buy.c",
+      "source_sha256": "266843464db06cf8219c1303c44bb9f3da3477e2c5ac6832fcd8052860073715",
+      "generated_sha256": "276d7894be888c3b8109d251e292ffbf7bdff83bf1b947017a0881ec097ca55e",
+      "adaptations": [
+        "native scroll lifecycle; original purchase/order/role updates retained"
+      ]
+    },
+    {
+      "source": "src/game/main/ai/ai_build_checks.c",
+      "generated": "build/gen/native-retail-ai/ai_build_checks.c",
+      "source_sha256": "e484af27a3663f734caa48495589ae48c65471f34578533bdbe89be85235aad2",
+      "generated_sha256": "559660e2f61b23a01409c1fa39fa492b025a669b79fca23dc6c094a27be9b469",
+      "adaptations": [
+        "byte-pointer player offset without truncation"
+      ]
+    },
+    {
+      "source": "src/game/main/ai/ai_build_limits.c",
+      "generated": "build/gen/native-retail-ai/ai_build_limits.c",
+      "source_sha256": "5e45217116e49449b859644cc75cbcbd638d7578eb1bc6217a7c167d88c9a454",
+      "generated_sha256": "c2ead1b8f76eeeb566e880963034715baa509747f0311173c582f886a7b85f26",
+      "adaptations": [
+        "byte-pointer player offset without truncation"
+      ]
+    },
+    {
+      "source": "src/game/main/ai/ai_build_pick.c",
+      "generated": "build/gen/native-retail-ai/ai_build_pick.c",
+      "source_sha256": "6c9e8bffa74d66c3ce6af26f1013d66652abb0f4f063d59b85c8ad5b6ce732eb",
+      "generated_sha256": "9c28640376922527949dd419410e40e31b8492fe353198e23a8b811f6df61184",
+      "adaptations": [
+        "native storage alias data_0229e5bd"
+      ]
+    },
+    {
+      "source": "src/game/main/ai/ai_build_should_save_funds.c",
+      "generated": "build/gen/native-retail-ai/ai_build_should_save_funds.c",
+      "source_sha256": "d051633bcc32f87eab703fc3037a6442f92ea1b9e7368885c47d292d64f78adb",
+      "generated_sha256": "435e2ce7901006c6295750969baf99de4244378e6dc79f5aab078667c2d8952e",
+      "adaptations": [
+        "byte-pointer player offset without truncation"
+      ]
+    },
+    {
+      "source": "src/game/main/ai/ai_build_transport.c",
+      "generated": "build/gen/native-retail-ai/ai_build_transport.c",
+      "source_sha256": "2dacf5a59f7febef826c8982d0e4cd1e74c1f4963a18c2728cb6260d9cfd193d",
+      "generated_sha256": "737202abda9a4ebf72270ca7cc7f310cac4da4d4e421169cacd79f7ef5b53604",
+      "adaptations": [
+        "64-bit-safe state member access"
+      ]
+    },
+    {
+      "source": "src/game/main/ai/ai_build_units.c",
+      "generated": "build/gen/native-retail-ai/ai_build_units.c",
+      "source_sha256": "b38d1d34638dff69354d896fc62f34393c70025c88e099742e47e6be17251b92",
+      "generated_sha256": "88f803c648e120a58c3eb18c290f0276a6b27a85b26885a1f4d8dcba3431ed0f",
+      "adaptations": [
+        "native storage alias data_0229e5c0",
+        "64-bit-safe state member access"
+      ]
+    },
+    {
+      "source": "src/game/main/ai/ai_capture_site.c",
+      "generated": "build/gen/native-retail-ai/ai_capture_site.c",
+      "source_sha256": "3ac1d5c41ed3c6bbd8fe2c3176ecdd3527a50b13d4160b11d354c14ad319dd0b",
+      "generated_sha256": "4abdca060c9159341d69dbed0442efc82a8c1df9d4fd72aabe5b673669420549",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_count_units.c",
+      "generated": "build/gen/native-retail-ai/ai_count_units.c",
+      "source_sha256": "60163d8ea3eadac62f4a786d9c479f4da69d25b052b88bcae757d4225475e772",
+      "generated_sha256": "f29b6cffff55342b5f39fd121e7552c2e9687cb1cd078197b6f3f8fef5fac3d8",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_data.c",
+      "generated": "build/gen/native-retail-ai/ai_data.c",
+      "source_sha256": "f7ca588ec5724dffb83dc2224be2c51c4fac91c6f277565ab1baaf21da547d31",
+      "generated_sha256": "541d893ab0df49b60dae87aff6e9a3202e9cd6eec6af04a0d5c6b747fd2c3359",
+      "adaptations": [
+        "ROM-generated native CPU tables"
+      ]
+    },
+    {
+      "source": "src/game/main/ai/ai_data_02161a64.c",
+      "generated": "build/gen/native-retail-ai/ai_data_02161a64.c",
+      "source_sha256": "d0c1c81ec9e9874ba3b947788ac7d88f028366b631e87965cb266490243526f9",
+      "generated_sha256": "2309c950f31b176c997ebe753126c5d31ea13ab2e7481c0626420cc42dd19f79",
+      "adaptations": [
+        "ROM-generated native CPU tables"
+      ]
+    },
+    {
+      "source": "src/game/main/ai/ai_data_02161b80.c",
+      "generated": "build/gen/native-retail-ai/ai_data_02161b80.c",
+      "source_sha256": "82d8d54b6a6f0bc93ebbf46a1b9432184b9c8ef86f901a3429ac2b59bfb42a00",
+      "generated_sha256": "02e24df95a94d2ddf06db4eac20cdd38ba01477a31dfa35f63b1a49249f8d851",
+      "adaptations": [
+        "ROM-generated native CPU tables"
+      ]
+    },
+    {
+      "source": "src/game/main/ai/ai_empty_transport_go_to_foot_unit.c",
+      "generated": "build/gen/native-retail-ai/ai_empty_transport_go_to_foot_unit.c",
+      "source_sha256": "e1d1a3d15e060969d75dea00fcf62f37ad3f39db6a7968d0e43c5b0ded6d55f0",
+      "generated_sha256": "95dc46947b3e742c0657fd6fa1832f51eb1db1a91c80593a4206aae5b60989ca",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_end_actions.c",
+      "generated": "build/gen/native-retail-ai/ai_end_actions.c",
+      "source_sha256": "2e6857f665a03d1ed15d9f8eb14d7ab67bb42656e135f24e6324d65eb10ae59f",
+      "generated_sha256": "bed6eea5745b8ba73e20cd9875f47c84b8aebc39ee040536ac6e0a9e2ad4b498",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_enemy_within.c",
+      "generated": "build/gen/native-retail-ai/ai_enemy_within.c",
+      "source_sha256": "2982063705208fe9e56e9ed281e1412ae126c542f25c9c76b5a12f18fb1c7e17",
+      "generated_sha256": "2d6bb80beda23f6b478909abb89e1be5447f9590af82a8807b9cc57443f65317",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_find_target.c",
+      "generated": "build/gen/native-retail-ai/ai_find_target.c",
+      "source_sha256": "2f0bf44a5af7f6167122ee9145b7f004255a98d5d0b98dcf72ab08505a0c2557",
+      "generated_sha256": "00ee237de4ef8765af48ea427dd06e71e544f452976cff221ee028a65a8309bc",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_flag_current_player_enter_state18.c",
+      "generated": "build/gen/native-retail-ai/ai_flag_current_player_enter_state18.c",
+      "source_sha256": "2751046a20c26bf934fbb9f9bfc0b4ca1de04513f74f9f610cfe23bdde0e90c3",
+      "generated_sha256": "d41c3ee97eb7a294a69090b7f5ff364c60037b8e6ffdcfaf6ae4d81657fd1ba3",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_foot.c",
+      "generated": "build/gen/native-retail-ai/ai_foot.c",
+      "source_sha256": "54edb6e9f972bb0cc7ec912a2a6ccdbb10c0fe5372d14ce5de9b76994d9808db",
+      "generated_sha256": "f65e168f5347eda04fe0ddc45a18f1a6e83efa370a75510a64c83492f51efb95",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_foot_list_reachable_silos.c",
+      "generated": "build/gen/native-retail-ai/ai_foot_list_reachable_silos.c",
+      "source_sha256": "5874f0a7d3baa97d9f894233228b9119f8329f9fefd878de6a9272769ba4e6d0",
+      "generated_sha256": "670e670db07321bb25564b5cc88f0281d32a10e11928bf1900af841971645068",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_is_transport_stop_tile.c",
+      "generated": "build/gen/native-retail-ai/ai_is_transport_stop_tile.c",
+      "source_sha256": "0d34b7d6a6b28bbbf8411a8f2366d649796a8ce89ef90e675bb6549b4fac5b93",
+      "generated_sha256": "f6ecbb509665342003d91d7b7d1abff5200699d6e1d3aadb425c6d9db397007b",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_move_search.c",
+      "generated": "build/gen/native-retail-ai/ai_move_search.c",
+      "source_sha256": "ee63377f96c603191041e905def2f3b89d925628ee833ba9655d1c9cc6bd5277",
+      "generated_sha256": "26e4fb01d0b4af37e00cfd5c47ca8f50aab4cdb98a60684fd81ba831be668c28",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_perform_action.c",
+      "generated": "build/gen/native-retail-ai/ai_perform_action.c",
+      "source_sha256": "e1419bd8c5624a970605310ca7c11a72949be7939ea77ee795751bd9b1220e23",
+      "generated_sha256": "11e91da60c5b8119cfbffdb488b218abb2c82e4e903c858da3838e79e26edf93",
+      "adaptations": [
+        "native libc setjmp/longjmp declarations"
+      ]
+    },
+    {
+      "source": "src/game/main/ai/ai_power.c",
+      "generated": "build/gen/native-retail-ai/ai_power.c",
+      "source_sha256": "6bcce6fd32db07938a338a7c3e65a492abbe2bd6e5e37c8fcd790a50cd61f853",
+      "generated_sha256": "1fcd87882a245218f8432c1c11b96403d04ce63a8f6b538062d8b68d8c9e90df",
+      "adaptations": [
+        "checked ARM power-hook descriptor dispatch"
+      ]
+    },
+    {
+      "source": "src/game/main/ai/ai_power_check.c",
+      "generated": "build/gen/native-retail-ai/ai_power_check.c",
+      "source_sha256": "54adafe904bb6b9b056c84df7082af0bd222d880f689a80df494118c4dbeb573",
+      "generated_sha256": "f48132de7a9530e6a9feb5acbdc52b51ce20ceeb3c87757409a234bdedfb44c9",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_sea_transport_cargo_reaches_enemy_hq.c",
+      "generated": "build/gen/native-retail-ai/ai_sea_transport_cargo_reaches_enemy_hq.c",
+      "source_sha256": "6207767507f9e757b5dd3273f828c2b2a7a0385d033f894b72877ee6a8ca883d",
+      "generated_sha256": "95422ce306c0625b56f53cb09b5898ca30f6f9120e76a03630d02e0e075b687d",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_sea_transport_cargo_reaches_hq.c",
+      "generated": "build/gen/native-retail-ai/ai_sea_transport_cargo_reaches_hq.c",
+      "source_sha256": "d6c68d335bf4f8d6f3847eb653c4f9aef8780027248c43ed917579890524fb7e",
+      "generated_sha256": "4a0dac0aa5d262802f16abde1f603f73f0faaa3412de7467fc0840c69c8dbbc9",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_sea_transport_cargo_reaches_target.c",
+      "generated": "build/gen/native-retail-ai/ai_sea_transport_cargo_reaches_target.c",
+      "source_sha256": "4b8aa8cee85d725c8e49a4f59df9ed805d6589f6ca1d86fad7403c89fe691b90",
+      "generated_sha256": "71eb96ad4cce6b1f53d9ccf7c1e441e2cd3d77c4b5bef9191dc5a149c81e0cd8",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_sea_transport_few_armed_units_in_range.c",
+      "generated": "build/gen/native-retail-ai/ai_sea_transport_few_armed_units_in_range.c",
+      "source_sha256": "5e36dfd1d059dbac0597ae82e678562fef6a395675a42a2f084cba154374df36",
+      "generated_sha256": "d2bdd4359881d5e07c0d3db0d1ad1a68ffaccc8d1a4d3d77befb02bd7d816d0a",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_sea_transport_few_armed_units_no_target.c",
+      "generated": "build/gen/native-retail-ai/ai_sea_transport_few_armed_units_no_target.c",
+      "source_sha256": "fa1725a9425c3086fdedabb0cd55242abad010e28d67082db93691addf285ceb",
+      "generated_sha256": "37dacabc8ae3a0644132d5f92aae7085ba8289358ef6bfc6a06a575fdd7f1ef8",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_sea_transport_few_foot_units_for_properties.c",
+      "generated": "build/gen/native-retail-ai/ai_sea_transport_few_foot_units_for_properties.c",
+      "source_sha256": "ccec217e1b697a7b3ddea50496ee9b0d1ceb13d1c6cfc31e2452d4656b0ccb62",
+      "generated_sha256": "45b45eeb20eb6724b392234c17fa0a532a91e2ceb9b90d9d8140cdd8848a42bb",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_sea_transport_foot_units_outnumber_armed.c",
+      "generated": "build/gen/native-retail-ai/ai_sea_transport_foot_units_outnumber_armed.c",
+      "source_sha256": "4df2723cfd49b857e9aa3fcaacb500eab6e76c545087594078bb328d2ad1fbd4",
+      "generated_sha256": "edcf6bf928be82702d53a4913c983de39b08530291dbe9be202ed38394e96ea9",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_sea_transport_properties_outweigh_armed.c",
+      "generated": "build/gen/native-retail-ai/ai_sea_transport_properties_outweigh_armed.c",
+      "source_sha256": "f2acceda84e296788458549bfea8a4ca4ae7b128f8fa986a268fdf7f5784b810",
+      "generated_sha256": "8ec2748a5a130cc05169e32c586f1256545ca7989add63c009522492bd96afd2",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_sea_transport_score_armed_count.c",
+      "generated": "build/gen/native-retail-ai/ai_sea_transport_score_armed_count.c",
+      "source_sha256": "76fdcb8b1dfa68e3af26280d90e1a4c7e0faa5a471646129e7d82accc9b84fdd",
+      "generated_sha256": "d7b3bf6d5f3b9233c0bf63595edc4e6401b0e8ee0fbcd2cab78ff0ca6996543e",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_sea_units.c",
+      "generated": "build/gen/native-retail-ai/ai_sea_units.c",
+      "source_sha256": "7992611cd68cf1ed35c955c8ba779b3d5f332613f67747eed196d0348fbd49bc",
+      "generated_sha256": "7694b80e895e08b64695027fe339913e6bdd7ae2b0be8b47fb5d6ccdc7ecf1a7",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_service.c",
+      "generated": "build/gen/native-retail-ai/ai_service.c",
+      "source_sha256": "1c5072c7fc09fd8a8ec9a663ba9b1d871dae99a612bfdd77fffa08281b0cfd15",
+      "generated_sha256": "dd39d4ad48e5b643342be9117496390e16f2de73c459f461cacfb712a853ba95",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_site_pick.c",
+      "generated": "build/gen/native-retail-ai/ai_site_pick.c",
+      "source_sha256": "c4f065fba30131eace15d97a84307dc3f179646dd506d7b2f66450d40d9353c7",
+      "generated_sha256": "3d435bd53d447f73add631e34c9626053240574e76ef3bf49768756da5d458f4",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_sites.c",
+      "generated": "build/gen/native-retail-ai/ai_sites.c",
+      "source_sha256": "f3464296b75320217920e58dd26ed69d6d56a767daebfb6620a100301021eb08",
+      "generated_sha256": "fb12e76e1a7d129fd9329bfc77251c502aa2ba45e91fe166ca3ce410bde00ce6",
+      "adaptations": [
+        "native storage alias data_0229e5bf",
+        "native storage alias data_0229e5c0"
+      ]
+    },
+    {
+      "source": "src/game/main/ai/ai_special_units.c",
+      "generated": "build/gen/native-retail-ai/ai_special_units.c",
+      "source_sha256": "312779fc9e1666af6c718ad22ffc2275958be4762e0a5d598fc674930903ad91",
+      "generated_sha256": "7120713672fa54a2669be6b74a1b6800f1a2d17cfd3c8a2566d66cac6d8b86ba",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_step_debug_hook.c",
+      "generated": "build/gen/native-retail-ai/ai_step_debug_hook.c",
+      "source_sha256": "070002a4d4c64ee92c44da69cd8ed922f29bef0b46792f4505948bf5444e4bd3",
+      "generated_sha256": "5f6b25bfc90f10dcab59a92fc88074b7804e70435706687ffc56fe7e121ba9f0",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_target_list_add.c",
+      "generated": "build/gen/native-retail-ai/ai_target_list_add.c",
+      "source_sha256": "e2cce0664b78918eea42d183578ade89615ed54c694478bd4c9f171fa083c17f",
+      "generated_sha256": "2c0e5ce3ffac77c674160e50a53be3ece26cb6f54857b0894aafdb8b0afd1235",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_target_list_add_units_on_tiles.c",
+      "generated": "build/gen/native-retail-ai/ai_target_list_add_units_on_tiles.c",
+      "source_sha256": "f828371a7269dd030cc648a9fdfe6f8d0fde57db8f601ff81514753d368338b7",
+      "generated_sha256": "c7f1cdc394e2f31cdd98285ed5ea69c3f5cc4b0b3ed24be463f4550007494ec1",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_target_list_clear.c",
+      "generated": "build/gen/native-retail-ai/ai_target_list_clear.c",
+      "source_sha256": "5c18e0210422f80f9fef424d83fbcd350531b45beb37c38bd6e3442bd58a19f4",
+      "generated_sha256": "31d583666039994c497ffeb8c94d25d2c2c36a916b4673ddfc5595ceec58d765",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_threat.c",
+      "generated": "build/gen/native-retail-ai/ai_threat.c",
+      "source_sha256": "782c4936dd8fdfd7d3558b656f18112f0734b037fb7f77723ffb8fca4b5a9870",
+      "generated_sha256": "68f7ed11ad861c0b25e756cbddf62f9fec3395ab01acea8a8733479bd4548e36",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_threat_maps.c",
+      "generated": "build/gen/native-retail-ai/ai_threat_maps.c",
+      "source_sha256": "863913035c7563c1b8ecf58fb21d05fd32f93026d902fe29e2a9d3992d2d619a",
+      "generated_sha256": "a698a581e0d48fe6f35de202abafc6f051eacee5c997c275561386a6655f0844",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_tile_is_free_for_unit_type.c",
+      "generated": "build/gen/native-retail-ai/ai_tile_is_free_for_unit_type.c",
+      "source_sha256": "3d2db3af51375b3d4033273c7e3b6795a240864389dd7466e0045ef0bf355dfa",
+      "generated_sha256": "461959c9d1370a40a15cca159831a09ce3272e4d1ec76e96ebad30eda01252ee",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_tile_search.c",
+      "generated": "build/gen/native-retail-ai/ai_tile_search.c",
+      "source_sha256": "1b6e734a5c77410abd216dbcd0d17eee3115b6a33762fc793dd96adce608c8d5",
+      "generated_sha256": "546a16bdf2e17b578b7294334dab3d478eab9f5bad33177b626cd25dfd0cd8f6",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_transport_act.c",
+      "generated": "build/gen/native-retail-ai/ai_transport_act.c",
+      "source_sha256": "c8d57a64dcc65b7dd002350079331435c2931d2731170e275c10d339bf8927fc",
+      "generated_sha256": "aa995fe0d6373b487b33b506fafd18aa25e693ed63d726483cfed4e901aa9811",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_turn_marks.c",
+      "generated": "build/gen/native-retail-ai/ai_turn_marks.c",
+      "source_sha256": "db05b0b7052029cd4b382ae9f5199cca36b228461208cf3260fb195013d9da73",
+      "generated_sha256": "30cfbb299dbc5980867e4b5250fd1582531c863e7bbf435f844fbec37e865a55",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_turn_run.c",
+      "generated": "build/gen/native-retail-ai/ai_turn_run.c",
+      "source_sha256": "5816a7ce36df157dc96296510c2f71cdef5c0abb12f6701e3185c7ddcf825919",
+      "generated_sha256": "be6e9c7f0587dc9d8b51a44b6ed8c2c16411e9837e9098e2f6249f5dc949364f",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_turn_setup.c",
+      "generated": "build/gen/native-retail-ai/ai_turn_setup.c",
+      "source_sha256": "9ccd4e212c4b90ae0dbd35ce1a33025e28cf7a9c434a04e742fa5d40d5d31f60",
+      "generated_sha256": "af5f4eb1da4df24a15f9dc2b047d593d674145813b3434ce9cdafec4e8bd2d6c",
+      "adaptations": [
+        "native storage alias data_ov000_022dbd69",
+        "typed map-header field lookup"
+      ]
+    },
+    {
+      "source": "src/game/main/ai/ai_turn_state.c",
+      "generated": "build/gen/native-retail-ai/ai_turn_state.c",
+      "source_sha256": "bb98c384bd720fcbabadd39eea1139ea7ac6995504b25cc7d3f784f213bb3b5e",
+      "generated_sha256": "f3accdd79f54909e87b6e3966b7fe175d1feaa1c7e196f0a837ccaa5725e64e7",
+      "adaptations": [
+        "end-turn lifecycle owned by driver"
+      ]
+    },
+    {
+      "source": "src/game/main/ai/ai_unit_act.c",
+      "generated": "build/gen/native-retail-ai/ai_unit_act.c",
+      "source_sha256": "99917bcfcb71fa863c27b88b4415a0876cc916dbf38af418ede7e92ef815e0bd",
+      "generated_sha256": "93d8c11a948cec40b91d8b93e41d83a67eee639cf5a94d5bfa78a6a8e42dfe25",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_unit_can_use_other_map_from.c",
+      "generated": "build/gen/native-retail-ai/ai_unit_can_use_other_map_from.c",
+      "source_sha256": "0e852fdd2632336780ceb9de9359be3fbbf7b4790c7c8188ac9cf865f6c60017",
+      "generated_sha256": "59cab92e165b792be63a754bf5aa8930b0d551bcc76fb08dee526fd7abfc1e01",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_unit_claims.c",
+      "generated": "build/gen/native-retail-ai/ai_unit_claims.c",
+      "source_sha256": "7adb80411e8950f2fc5d4e3896217af5e2c8ec8561bbc871a5cc137590874627",
+      "generated_sha256": "403080372010fb87289751d737ff2e773728f8ead968ab37329d551cde8c432e",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_unit_move.c",
+      "generated": "build/gen/native-retail-ai/ai_unit_move.c",
+      "source_sha256": "ea35485b5c1dc227810f1632386ed6abbb2222ee77e906e831626746db8109bc",
+      "generated_sha256": "bf31ed798286136104c69138f55c8d4f28a6ab21d08dd53631c5207cc5ac7cd2",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_unit_target.c",
+      "generated": "build/gen/native-retail-ai/ai_unit_target.c",
+      "source_sha256": "03f0d0e1a3e933b33ce2f706161149e56ecac6e745362b194189bf24b6b4035c",
+      "generated_sha256": "1a95434322edac03d15b09cb2b7a38ccf34b3d48791a33d900c5c9078ee6ceb0",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_units_in_range.c",
+      "generated": "build/gen/native-retail-ai/ai_units_in_range.c",
+      "source_sha256": "e0cfd12c86d4eeb67941d29345f7c574e87d27071ed2cc63ae2fd91b4a2aeefe",
+      "generated_sha256": "4d7f6b059990c527764bd07b5fde17b5780e64bed33137ef9784b7c3a87efd19",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/ai_unload.c",
+      "generated": "build/gen/native-retail-ai/ai_unload.c",
+      "source_sha256": "40d90d2d9536c01ed8073c2bfe83df19eb2ed89742555d0ddd3ce86ddb4783b3",
+      "generated_sha256": "02e97d6324092db556d7f8c9e1cdf702b189ca56a06821eb49592d1ed687288e",
+      "adaptations": [
+        "64-bit-safe state member access"
+      ]
+    },
+    {
+      "source": "src/game/main/ai/cannon_add_best_target.c",
+      "generated": "build/gen/native-retail-ai/cannon_add_best_target.c",
+      "source_sha256": "ca078724c5222eb7c0599c94b2a1454b648e712ef992829999be6f0c642d20c9",
+      "generated_sha256": "8420e06c5d20176fadc98c2944f17d2dc974c95c76e452e867e603256c29d931",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/func_02098e7c.c",
+      "generated": "build/gen/native-retail-ai/func_02098e7c.c",
+      "source_sha256": "cc6b7d20a76ce02ed6b8f120679e4b812e8d6a93350065685ac493733f31faf0",
+      "generated_sha256": "53b98475019b8154447990238dc04af251e419c6371f4ad924580052e2dad91b",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/func_020b4e24.c",
+      "generated": "build/gen/native-retail-ai/func_020b4e24.c",
+      "source_sha256": "3ec0bfb92ddc4885b8063bd257f28d19b4e39eb72bce01270c344220bbd7db91",
+      "generated_sha256": "5c2d6f34d2df0329e5a4e5c8bc105c572f35fdf3660726842bb3e44ea378052d",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/func_020b501c.c",
+      "generated": "build/gen/native-retail-ai/func_020b501c.c",
+      "source_sha256": "95bde9d0c34bce59459192b3a978b3b3c3db480391c878a45a910980302655f0",
+      "generated_sha256": "a07d181834f5b02d1dd556e4d1d4e931389ce6b34ac1d2eb98b75ffd57e89a87",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/func_020b50bc.c",
+      "generated": "build/gen/native-retail-ai/func_020b50bc.c",
+      "source_sha256": "e3297a7452e8a4229fb119fd90d5addc4cc669982d986bec31c449cdf9332518",
+      "generated_sha256": "f69120347432faa5f3d587ab819194df91a2d697ca3cc15dcf4cb30c38a7f21e",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/func_020b5138.c",
+      "generated": "build/gen/native-retail-ai/func_020b5138.c",
+      "source_sha256": "4bc7a94a6274532edd9e0047fb1446918287f2e7f9018264c59ab842bf330ddd",
+      "generated_sha256": "ee2165f5df81db6f3bc3ad0e696ebb826067f4f4f8c93c1fd198b45b348ccb88",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/func_020b51ec.c",
+      "generated": "build/gen/native-retail-ai/func_020b51ec.c",
+      "source_sha256": "f3d01897a1860667e43223ce75c69663c2d42c9419c726dfd29b3f98cd9e98b9",
+      "generated_sha256": "786030ff7fbae1f1da9371567f43394e75ff7c78fab1e5853aee398a15bd02c3",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/func_020b5268.c",
+      "generated": "build/gen/native-retail-ai/func_020b5268.c",
+      "source_sha256": "507a28843e556ff550b151a83a67bbc08cc43bc9e765ea74ed002f81cdf1505d",
+      "generated_sha256": "b1d8f6ae4cad871fd44b5ddbf773bd036cab4ceca33a391244518547af6ddaea",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/func_020b5464.c",
+      "generated": "build/gen/native-retail-ai/func_020b5464.c",
+      "source_sha256": "0f32672f64839ff758fc3c87b233625ab09b35e979150d701b4f8ab827218189",
+      "generated_sha256": "d98528101e29eb5b4e7699d3d5ca9abeef6fc070d74511cf11e5db79eb5862d5",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/func_020bf6f4.c",
+      "generated": "build/gen/native-retail-ai/func_020bf6f4.c",
+      "source_sha256": "3e2e16ba186a595a703e359efd8e70e56abdd524c7ad7b69a46caf2e58fe6fb3",
+      "generated_sha256": "185f9ea55b587819eb1d394d53a2047667248395352f8be7a5126899dbf07915",
+      "adaptations": []
+    },
+    {
+      "source": "src/game/main/ai/unit_capture_points.c",
+      "generated": "build/gen/native-retail-ai/unit_capture_points.c",
+      "source_sha256": "e73af3494f60d14e8f8b59d2a09457c538a18174dd0d501fe1af3cc83818c920",
+      "generated_sha256": "b82eb9d8bb2d37e0d5b0e4aab75a5a7d970dc58cc41340c98b670123387780ec",
+      "adaptations": []
+    }
+  ],
+  "native_boundary_units": [
+    {
+      "generated": "build/gen/native-retail-ai/sprite_transport.c",
+      "generated_sha256": "9fae8104743b70ce36e86613d5c22bd3be116492055065e7315569f9a5c1ff4f",
+      "origins": [
+        {
+          "source": "src/game/main/graphics/sprite_anim_set_file.c",
+          "source_sha256": "fab847a541f858bd977d3f73e9635de0686cf5639f4987fa41b5dc52f0172b57"
+        },
+        {
+          "source": "src/game/main/graphics/sprite_anim_advance.c",
+          "source_sha256": "e210550283e1fddd9bc5abc389b93812b81ec2d4a54fdbbdf99a740d6daceec9"
+        },
+        {
+          "source": "src/game/main/graphics/sprite_anim_restart.c",
+          "source_sha256": "1121ebbcc844cb9857f990fadbc7d0cbe0db91ba3cffcdeda488f4efba2f1c55"
+        },
+        {
+          "source": "src/game/main/graphics/sprite_anim_set_animation.c",
+          "source_sha256": "d3c70e40f27f7ccde00d9cd1461f574aaa93f648fafcf561b8b85b576b60f39c"
+        },
+        {
+          "source": "src/game/main/graphics/sprite_anim_init.c",
+          "source_sha256": "9700d2d20909f27f0f787c0a18a1ff6f7be87c55c3065e02c55fa0ff768c4e61"
+        }
+      ]
+    },
+    {
+      "generated": "build/gen/native-retail-ai/capture_commit.c",
+      "generated_sha256": "9f08b1a2866bb4b31e8ef44b85d6fc0ae5b4c8febae0abac042eb4ac22c487f7",
+      "origins": [
+        {
+          "source": "src/game/main/units/unit_action_capture.c",
+          "source_sha256": "349c1737df56c77f094bc929a67def39f409139088d448085c502672ddf7a8c8"
+        }
+      ]
+    },
+    {
+      "generated": "build/gen/native-retail-ai/silo_damage.c",
+      "generated_sha256": "103e83144184f67cf53f6b145c39918ded07975261dba1d7b1c18580ef289706",
+      "origins": [
+        {
+          "source": "src/game/main/silo/silo_missile_explode.c",
+          "source_sha256": "ef8765a4f336d32731921d16a0da490d5ffdc3f0a755b16e04abb3b87a049b2c"
+        }
+      ]
+    },
+    {
+      "generated": "build/gen/native-retail-ai/object_transactions.c",
+      "generated_sha256": "e80acf9977ed63bb9d30b3081eb16ccdaf44b6560ea9605232576b665d785d3a",
+      "origins": [
+        {
+          "source": "src/game/main/units/acting_unit_attack_object.c",
+          "source_sha256": "39ade5b4e33dd0d37e3d86de9e9d4581350bd13338a99f643c9f276c5c585cf4"
+        },
+        {
+          "source": "src/game/main/units/acting_unit_attack_tile.c",
+          "source_sha256": "a347582d0f196e9ec7bfabd6158e62704aa71c96f882d2d9224e96c1196ba22d"
+        },
+        {
+          "source": "src/game/main/units/object_attack_show_hit.c",
+          "source_sha256": "2a508acce9d7896cff0d5b89d285d684a177184dace57f7d274153693bda7687"
+        },
+        {
+          "source": "src/game/main/map/map_object_destroy_minicannon.c",
+          "source_sha256": "a563a69ca5053113346ca29bc91b11011e3bc4dd5a09135e365458ea5e7b2155"
+        },
+        {
+          "source": "src/game/main/map/map_object_destroy_black_crystal.c",
+          "source_sha256": "2186631d1e84218eeff2a34933e841b14c8f30d2afd5b1a849b497a749935797"
+        },
+        {
+          "source": "src/game/main/map/map_object_destroy_weak_point.c",
+          "source_sha256": "a6e39488cb9e75c7baf82d27e0c0db6a5de26d8c1aebcd208edf9fda5b15202d"
+        },
+        {
+          "source": "src/game/main/map/pipe_seam_break.c",
+          "source_sha256": "8c75e0ceefb51e76414947bfd3dbc44791592ece70253359e8a2a38dbd09d9a0"
+        }
+      ]
+    },
+    {
+      "generated": "build/gen/native-retail-ai/service_callbacks.c",
+      "generated_sha256": "be1285412d3ec0b4719494a4454acb6395c8682cf70815de15342b53980a087f",
+      "origins": [
+        {
+          "source": "src/game/main/units/supply_flag_adjacent_targets.c",
+          "source_sha256": "3856900bd6e7f23651c1e90d8054118365518da3b2c524acdfc7af95371d646e"
+        },
+        {
+          "source": "src/game/main/units/supply_refill_adjacent_step.c",
+          "source_sha256": "42b9dbb456569c7fc1d1777c7bc10a4e23540a56ac69a985bc24e6b74e2037ee"
+        },
+        {
+          "source": "src/game/main/units/repair_task_service_unit.c",
+          "source_sha256": "defdc71e63360b326e1390a2b6a25ab001c9ba61280789d0aede3a17b934b40f"
+        },
+        {
+          "source": "src/game/main/units/service_cost_popup_begin.c",
+          "source_sha256": "1d2b3c3a08bf6051e02cff548adb45bfdda02f506ec8babdad4c90a8b6a87854"
+        },
+        {
+          "source": "src/game/main/units/service_cost_popup_count_down.c",
+          "source_sha256": "a9cf4ee24738f888d39c0f96a5805dbf3ea79b4f4402ff4769b38ee5039acf9e"
+        }
+      ]
+    }
+  ],
+  "quote_include_roots_before_project": [
+    "ports/runtime/retail_ai/include",
+    "ports/runtime/retail_ai"
+  ],
+  "replaces": [
+    "ports/runtime/cpu_policy.c",
+    "ports/runtime/cpu_jump.c",
+    "build/gen/native-battle/cpu_*.c",
+    "src/game/main/ai/*.c"
+  ],
+  "phase_tables_source": "src/game/main/ai/ai_data_02161a64.c"
+}

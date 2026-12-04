@@ -1,0 +1,74 @@
+#include "types.h"
+#include "game/Unk_02088d04.h"
+#include "game/screen_contexts.h"
+#include "game/song.h"
+#include "game/task.h"
+#include "game/screen.h"
+
+void Battle_SetScreensWhite(void);
+void MenuDepth_Pop(void);
+void MenuDepth_Push(void);
+void PowerScreen_EaseOutBlend(void);
+void PowerScreen_SwapMapWithSparks(void);
+void SparkBurst_Init(void);
+void SparkBurst_Update(void);
+void SparkBurst_Wait(void);
+void TagBreak_EndBlend(void);
+void TagBreak_EndBlendWithSidePieces(void);
+void TagBreak_FadeOutBlend(void);
+void TagBreak_FadeToWhite(void);
+void TagBreak_HoldName(void);
+void TagBreak_LettersPopIn(void);
+void TagBreak_LoadThunder(void);
+void TagBreak_SetUpScreens(void);
+void TagBreak_StartSparks(void);
+void TagGauge_CountUp(void);
+void TagGauge_Hold(void);
+void TagGauge_Init(void);
+void TagGauge_IsAnimating(void);
+void TagGauge_PopIn(void);
+void TagGauge_SlideIn(void);
+void TagPowerScreen_FadeInFromBlack(void);
+void TagPowerScreen_FadeToWhite(void);
+void TagPowerScreen_HoldName(void);
+void TagPowerScreen_StretchInName(void);
+void func_02055e40(void);
+void func_02055f84(void);
+void func_02057eec(void);
+void func_02057ef8(void);
+void func_02059280(void);
+void func_020593c8(void);
+void func_020d340c(void);
+void TagBreak_SlideInSidePieces(void);
+void TagPowerScreen_ScrollBackground(void);
+void TagBreak_FadeInBlend(void);
+void TagBreak_ScrollFrame(void);
+
+TaskScriptCmd data_0215c2bc[] = {
+#include "data/main/data_0215c2bc.inc.c"
+};
+TaskScriptCmd data_0215c2d4[] = {
+#include "data/main/data_0215c2d4.inc.c"
+};
+TaskScriptCmd data_0215c2fc[] = {
+#include "data/main/data_0215c2fc.inc.c"
+};
+/* script of the tag firepower gauge */
+TaskScriptCmd gTagGaugeScript[] = {
+#include "data/main/gTagGaugeScript.inc.c"
+};
+s8 gSparkBurstOffsets[] = {
+#include "data/main/gSparkBurstOffsets.inc.c"
+};
+GfxLayer data_0215c3f4[] = {
+#include "data/main/data_0215c3f4.inc.c"
+};
+GfxLayer data_0215c3a4[] = {
+#include "data/main/data_0215c3a4.inc.c"
+};
+TaskScriptCmd data_0215c444[] = {
+#include "data/main/data_0215c444.inc.c"
+};
+TaskScriptCmd data_0215c4f4[] = {
+#include "data/main/data_0215c4f4.inc.c"
+};

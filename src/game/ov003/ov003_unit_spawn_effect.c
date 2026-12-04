@@ -1,0 +1,73 @@
+#include "types.h"
+#include "game/ov003_effect.h"
+#include "game/ov003_unit.h"
+#include "game/math.h"
+
+void Ov003_StepToward(int a0, int a1, int x, int y, int limit, int* outX,
+                      int* outY);
+
+/* Starts an effect for the unit in the first free entry of its group, with the
+ * given velocity. Kind 5 limits the speed to its table value (Ov003TileInfo.reach).
+ * A zero velocity on the other kinds becomes one unit step the way the unit
+ * faces (facing: 1 up, 2 down, 3 left, 4 right). */
+void Ov003Unit_SpawnEffect(Ov003Unit* unit, int velX, int velY) {
+  Ov003Effect* effect;
+  int newX;
+  int limit;
+  int newY;
+  int i;
+  int unitIndex;
+  int count;
+
+  unitIndex = unit - data_ov003_02369538;
+  effect = OV003_EFFECT_GROUP(unitIndex);
+  count = data_ov003_02364d88[unit->kind].burstLength;
+  for (i = 0; i < count; i++, effect++) {
+    if (effect->lifetime == 0) {
+      break;
+    }
+  }
+  if (i == count) {
+    return;
+  }
+  effect->x = unit->x;
+  effect->y = unit->y;
+  effect->kind = unit->kind;
+  effect->velX = velX;
+  effect->velY = velY;
+  if (effect->kind == 5) {
+    limit = (data_ov003_02364d88[effect->kind].reach << 7) >> 3;
+    if (Math_Sqrt32(effect->velX * effect->velX + effect->velY * effect->velY) >
+        limit) {
+      Ov003_StepToward(0, 0, effect->velX, effect->velY, limit, &newX, &newY);
+      effect->velX = newX;
+      effect->velY = newY;
+    }
+  } else if (effect->velX == 0 && effect->velY == 0) {
+    switch (unit->facing) {
+      case 1:
+        effect->velX = 0;
+        effect->velY = -1;
+        break;
+      case 2:
+        effect->velX = 0;
+        effect->velY = 1;
+        break;
+      case 3:
+        effect->velX = -1;
+        effect->velY = 0;
+        break;
+      case 4:
+        effect->velX = 1;
+        effect->velY = 0;
+        break;
+    }
+  }
+  effect->lifetime = data_ov003_02364d88[unit->kind].effectLifetime;
+  effect->row = unit->row;
+  effect->unk_08 = 0;
+  effect->owner = unitIndex;
+  unit->unk_15 = data_ov003_02364d88[unit->kind].unk_02;
+  unit->unk_17_0 = 0;
+  unit->unk_11 = 30;
+}

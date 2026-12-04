@@ -1,0 +1,4179 @@
+    .text       start:0x02380000 end:0x02380158 kind:code align:32
+    .rodata     start:0x02380158 end:0x02380160 kind:rodata align:4
+    .data       start:0x02380160 end:0x02380170 kind:data align:32
+    .bss        start:0x02380180 end:0x02380180 kind:bss align:32
+    .text       start:0x027c0000 end:0x027d6570 kind:code align:32
+    .rodata     start:0x027d6570 end:0x027d661c kind:rodata align:4
+    .data       start:0x027d661c end:0x027d6c44 kind:data align:4
+    .bss        start:0x027d6c60 end:0x027d8518 kind:bss align:32
+    .text       start:0x037f8000 end:0x0380773c kind:code align:32
+    .rodata     start:0x0380773c end:0x03807740 kind:rodata align:4
+    .data       start:0x03807740 end:0x03807888 kind:data align:32
+    .sbss       start:0x03807888 end:0x038078a0 kind:bss align:4
+    .bss        start:0x038078a0 end:0x0380b004 kind:bss align:32
+
+src/arm7/sdk/wm/wmsp_request_handlers.c:
+    complete
+    .rodata     start:0x027d6570 end:0x027d661c
+
+src/arm7/sdk/os/os_bss.c:
+    complete
+    .bss        start:0x027d84fc end:0x027d8518
+
+src/arm7/sdk/os/os_bss_03807888.c:
+    complete
+    .sbss       start:0x03807888 end:0x038078a0
+
+src/arm7/sdk/arm7_bss_03807aac.c:
+    complete
+    .bss        start:0x03807aac end:0x03807b38
+
+src/arm7/sdk/ctrdg/ctrdg_bss.c:
+    complete
+    .bss        start:0x0380afc0 end:0x0380afe8
+
+src/arm7/sdk/os/os_bss_0380afe8.c:
+    complete
+    .bss        start:0x0380afe8 end:0x0380b004
+
+src/arm7/sdk/wl/wl_data_027d68c4.c:
+    complete
+    .data       start:0x027d68c4 end:0x027d69a4
+
+src/arm7/sdk/wl/wl_data_027d69a4.c:
+    complete
+    .data       start:0x027d69a4 end:0x027d6c34
+
+src/arm7/sdk/wl/wl_data_027d6c34.c:
+    complete
+    .data       start:0x027d6c34 end:0x027d6c44
+
+src/arm7/sdk/os/os_data.c:
+    complete
+    .data       start:0x03807740 end:0x038077b4
+
+src/arm7/sdk/snd/snd_data.c:
+    complete
+    .data       start:0x038077b4 end:0x038077b8
+
+src/arm7/sdk/arm7_data_02380160.c:
+    complete
+    .data       start:0x02380160 end:0x02380170
+
+src/arm7/sdk/wl/wl_data.c:
+    complete
+    .data       start:0x027d661c end:0x027d667c
+
+src/arm7/sdk/crt0/entry_arm7.c:
+    complete
+    .text       start:0x02380000 end:0x023800c0
+    .rodata     start:0x02380158 end:0x02380160
+
+src/arm7/sdk/crt0/do_autoload_arm7.c:
+    complete
+    .text       start:0x023800c0 end:0x0238011c
+
+src/arm7/sdk/crt0/detect_main_memory_size.c:
+    complete
+    .text       start:0x0238011c end:0x02380158
+
+src/arm7/sdk/wm/wmsp_take_flagged_slot.c:
+    complete
+    .text       start:0x027c0000 end:0x027c0070
+
+src/arm7/sdk/wm/wmsp_reply_failed.c:
+    complete
+    .text       start:0x027c0070 end:0x027c00a4
+
+src/arm7/sdk/wm/wmsp_set_alt_thread_priorities.c:
+    complete
+    .text       start:0x027c00a4 end:0x027c0104
+
+src/arm7/sdk/wm/wmsp_set_normal_thread_priorities.c:
+    complete
+    .text       start:0x027c0104 end:0x027c0164
+
+src/arm7/sdk/wm/wmsp_rssi_to_link_level.c:
+    complete
+    .text       start:0x027c0164 end:0x027c018c
+
+src/arm7/sdk/wm/wmsp_get_link_level.c:
+    complete
+    .text       start:0x027c018c end:0x027c01c8
+
+src/arm7/sdk/wm/wmsp_reset_rssi_history.c:
+    complete
+    .text       start:0x027c01c8 end:0x027c0200
+
+src/arm7/sdk/wm/wmsp_push_rssi_sample.c:
+    complete
+    .text       start:0x027c0200 end:0x027c022c
+
+src/arm7/sdk/wm/wmsp_decode_rssi.c:
+    complete
+    .text       start:0x027c022c end:0x027c0248
+
+src/arm7/sdk/wm/wmsp_set_all_params.c:
+    complete
+    .text       start:0x027c0248 end:0x027c03cc
+
+src/arm7/sdk/wm/wmsp_build_game_info.c:
+    complete
+    .text       start:0x027c03cc end:0x027c047c
+
+src/arm7/sdk/wm/wmsp_is_own_mac_address.c:
+    complete
+    .text       start:0x027c047c end:0x027c04f8
+
+src/arm7/sdk/wm/wmsp_receive_request.c:
+    complete
+    .text       start:0x027c04f8 end:0x027c0560
+
+src/arm7/sdk/wm/wmsp_send_wl_command.c:
+    complete
+    .text       start:0x027c0560 end:0x027c05e0
+
+src/arm7/sdk/wm/func_arm7_027c05e0.c:
+    complete
+    .text       start:0x027c05e0 end:0x027c05ec
+
+src/arm7/sdk/wm/wmsp_init.c:
+    complete
+    .text       start:0x027c05ec end:0x027c07a4
+    .bss        start:0x027d6c60 end:0x027d818c
+
+src/arm7/sdk/wm/wmsp_indicate_authenticate.c:
+    complete
+    .text       start:0x027c07a4 end:0x027c07d8
+
+src/arm7/sdk/wm/wmsp_indicate_deauthenticate.c:
+    complete
+    .text       start:0x027c07d8 end:0x027c0a24
+
+src/arm7/sdk/wm/wmsp_indicate_associate.c:
+    complete
+    .text       start:0x027c0a24 end:0x027c0ba8
+
+src/arm7/sdk/wm/wmsp_indicate_reassociate.c:
+    complete
+    .text       start:0x027c0ba8 end:0x027c0bdc
+
+src/arm7/sdk/wm/wmsp_indicate_disassociate.c:
+    complete
+    .text       start:0x027c0bdc end:0x027c0c10
+
+src/arm7/sdk/wm/wmsp_auto_disconnect_all.c:
+    complete
+    .text       start:0x027c0c10 end:0x027c0ce8
+
+src/arm7/sdk/wm/wmsp_indicate_dcf_data.c:
+    complete
+    .text       start:0x027c0ce8 end:0x027c0dc0
+
+src/arm7/sdk/wm/wmsp_indicate_mp_ack.c:
+    complete
+    .text       start:0x027c0dc0 end:0x027c10a0
+
+src/arm7/sdk/wm/wmsp_post_mp_ack_timeout.c:
+    complete
+    .text       start:0x027c10a0 end:0x027c1138
+
+src/arm7/sdk/wm/wmsp_indicate_mp.c:
+    complete
+    .text       start:0x027c1138 end:0x027c1418
+
+src/arm7/sdk/wm/wmsp_update_min_rssi.c:
+    complete
+    .text       start:0x027c1418 end:0x027c14a8
+
+src/arm7/sdk/wm/wmsp_indicate_mp_end.c:
+    complete
+    .text       start:0x027c14a8 end:0x027c18b0
+
+src/arm7/sdk/wm/wmsp_indicate_beacon_lost.c:
+    complete
+    .text       start:0x027c18b0 end:0x027c1900
+
+src/arm7/sdk/wm/wmsp_indicate_beacon_recv.c:
+    complete
+    .text       start:0x027c1900 end:0x027c1a44
+
+src/arm7/sdk/wm/wmsp_indicate_beacon_sent.c:
+    complete
+    .text       start:0x027c1a44 end:0x027c1a94
+
+src/arm7/sdk/wm/func_arm7_027c1a94.c:
+    complete
+    .text       start:0x027c1a94 end:0x027c1a98
+
+src/arm7/sdk/wm/wmsp_free_indication.c:
+    complete
+    .text       start:0x027c1a98 end:0x027c1ad4
+
+src/arm7/sdk/wm/wmsp_dispatch_indication.c:
+    complete
+    .text       start:0x027c1ad4 end:0x027c1c5c
+
+src/arm7/sdk/wm/wmsp_wl_receive_thread.c:
+    complete
+    .text       start:0x027c1c5c end:0x027c1cf4
+
+src/arm7/sdk/wm/func_arm7_027c1cf4.c:
+    complete
+    .text       start:0x027c1cf4 end:0x027c1cf8
+
+src/arm7/sdk/wm/wmsp_request_thread.c:
+    complete
+    .text       start:0x027c1cf8 end:0x027c1db0
+
+src/arm7/sdk/wm/func_arm7_027c1db0.c:
+    complete
+    .text       start:0x027c1db0 end:0x027c1e00
+
+src/arm7/sdk/wm/func_arm7_027c1e00.c:
+    complete
+    .text       start:0x027c1e00 end:0x027c1e74
+
+src/arm7/sdk/wm/func_arm7_027c1e74.c:
+    complete
+    .text       start:0x027c1e74 end:0x027c1e88
+
+src/arm7/sdk/wm/func_arm7_027c1e88.c:
+    complete
+    .text       start:0x027c1e88 end:0x027c1ea0
+
+src/arm7/sdk/wm/func_arm7_027c1ea0.c:
+    complete
+    .text       start:0x027c1ea0 end:0x027c1eb8
+
+src/arm7/sdk/wm/func_arm7_027c1eb8.c:
+    complete
+    .text       start:0x027c1eb8 end:0x027c1ed0
+
+src/arm7/sdk/wm/func_arm7_027c1ed0.c:
+    complete
+    .text       start:0x027c1ed0 end:0x027c1ee4
+
+src/arm7/sdk/wm/func_arm7_027c1ee4.c:
+    complete
+    .text       start:0x027c1ee4 end:0x027c1efc
+
+src/arm7/sdk/wm/func_arm7_027c1efc.c:
+    complete
+    .text       start:0x027c1efc end:0x027c1f14
+
+src/arm7/sdk/wm/func_arm7_027c1f14.c:
+    complete
+    .text       start:0x027c1f14 end:0x027c1f2c
+
+src/arm7/sdk/wm/func_arm7_027c1f2c.c:
+    complete
+    .text       start:0x027c1f2c end:0x027c1f40
+
+src/arm7/sdk/wm/func_arm7_027c1f40.c:
+    complete
+    .text       start:0x027c1f40 end:0x027c1f58
+
+src/arm7/sdk/wm/func_arm7_027c1f58.c:
+    complete
+    .text       start:0x027c1f58 end:0x027c1f70
+
+src/arm7/sdk/wm/func_arm7_027c1f70.c:
+    complete
+    .text       start:0x027c1f70 end:0x027c2004
+
+src/arm7/sdk/wm/func_arm7_027c2004.c:
+    complete
+    .text       start:0x027c2004 end:0x027c2064
+
+src/arm7/sdk/wm/func_arm7_027c2064.c:
+    complete
+    .text       start:0x027c2064 end:0x027c20c4
+
+src/arm7/sdk/wm/func_arm7_027c20c4.c:
+    complete
+    .text       start:0x027c20c4 end:0x027c2124
+
+src/arm7/sdk/wm/func_arm7_027c2124.c:
+    complete
+    .text       start:0x027c2124 end:0x027c2190
+
+src/arm7/sdk/wm/func_arm7_027c2190.c:
+    complete
+    .text       start:0x027c2190 end:0x027c21f0
+
+src/arm7/sdk/wm/func_arm7_027c21f0.c:
+    complete
+    .text       start:0x027c21f0 end:0x027c224c
+
+src/arm7/sdk/wm/func_arm7_027c224c.c:
+    complete
+    .text       start:0x027c224c end:0x027c22a8
+
+src/arm7/sdk/wm/func_arm7_027c22a8.c:
+    complete
+    .text       start:0x027c22a8 end:0x027c2344
+
+src/arm7/sdk/wm/func_arm7_027c2344.c:
+    complete
+    .text       start:0x027c2344 end:0x027c23b0
+
+src/arm7/sdk/wm/func_arm7_027c23b0.c:
+    complete
+    .text       start:0x027c23b0 end:0x027c2468
+
+src/arm7/sdk/wm/func_arm7_027c2468.c:
+    complete
+    .text       start:0x027c2468 end:0x027c24f4
+
+src/arm7/sdk/wm/func_arm7_027c24f4.c:
+    complete
+    .text       start:0x027c24f4 end:0x027c25c8
+
+src/arm7/sdk/wm/func_arm7_027c25c8.c:
+    complete
+    .text       start:0x027c25c8 end:0x027c2648
+
+src/arm7/sdk/wm/func_arm7_027c2648.c:
+    complete
+    .text       start:0x027c2648 end:0x027c26cc
+
+src/arm7/sdk/wm/func_arm7_027c26cc.c:
+    complete
+    .text       start:0x027c26cc end:0x027c2750
+
+src/arm7/sdk/wm/func_arm7_027c2750.c:
+    complete
+    .text       start:0x027c2750 end:0x027c27d4
+
+src/arm7/sdk/wm/func_arm7_027c27d4.c:
+    complete
+    .text       start:0x027c27d4 end:0x027c2890
+
+src/arm7/sdk/wm/func_arm7_027c2890.c:
+    complete
+    .text       start:0x027c2890 end:0x027c28f4
+
+src/arm7/sdk/wm/func_arm7_027c28f4.c:
+    complete
+    .text       start:0x027c28f4 end:0x027c294c
+
+src/arm7/sdk/wm/wmsp_initialize.c:
+    complete
+    .text       start:0x027c294c end:0x027c2a00
+
+src/arm7/sdk/wm/wmsp_reply_reset_failed.c:
+    complete
+    .text       start:0x027c2a00 end:0x027c2a38
+
+src/arm7/sdk/wm/wmsp_reset.c:
+    complete
+    .text       start:0x027c2a38 end:0x027c2d48
+
+src/arm7/sdk/wm/wmsp_reply_end_failed.c:
+    complete
+    .text       start:0x027c2d48 end:0x027c2d84
+
+src/arm7/sdk/wm/wmsp_end.c:
+    complete
+    .text       start:0x027c2d84 end:0x027c2e28
+
+src/arm7/sdk/wm/wmsp_reply_set_parent_param_failed.c:
+    complete
+    .text       start:0x027c2e28 end:0x027c2e64
+
+src/arm7/sdk/wm/wmsp_set_parent_param.c:
+    complete
+    .text       start:0x027c2e64 end:0x027c2f18
+
+src/arm7/sdk/wm/wmsp_reply_start_parent_failed.c:
+    complete
+    .text       start:0x027c2f18 end:0x027c2f5c
+
+src/arm7/sdk/wm/wmsp_start_parent.c:
+    complete
+    .text       start:0x027c2f5c end:0x027c31ec
+
+src/arm7/sdk/wm/wmsp_reply_end_parent_failed.c:
+    complete
+    .text       start:0x027c31ec end:0x027c3228
+
+src/arm7/sdk/wm/wmsp_end_parent.c:
+    complete
+    .text       start:0x027c3228 end:0x027c33bc
+
+src/arm7/sdk/wm/wmsp_reply_start_scan_failed.c:
+    complete
+    .text       start:0x027c33bc end:0x027c3408
+
+src/arm7/sdk/wm/func_arm7_027c3408.c:
+    complete
+    .text       start:0x027c3408 end:0x027c342c
+
+src/arm7/sdk/wm/wmsp_start_scan_ex.c:
+    complete
+    .text       start:0x027c342c end:0x027c37ec
+
+src/arm7/sdk/wm/wmsp_start_scan.c:
+    complete
+    .text       start:0x027c37ec end:0x027c3b90
+
+src/arm7/sdk/wm/wmsp_reply_end_scan_failed.c:
+    complete
+    .text       start:0x027c3b90 end:0x027c3bcc
+
+src/arm7/sdk/wm/wmsp_end_scan.c:
+    complete
+    .text       start:0x027c3bcc end:0x027c3c64
+
+src/arm7/sdk/wm/wmsp_reply_start_connect_failed.c:
+    complete
+    .text       start:0x027c3c64 end:0x027c3ca0
+
+src/arm7/sdk/wm/wmsp_start_connect.c:
+    complete
+    .text       start:0x027c3ca0 end:0x027c4228
+
+src/arm7/sdk/wm/wmsp_reply_auto_disconnect_failed.c:
+    complete
+    .text       start:0x027c4228 end:0x027c4274
+
+src/arm7/sdk/wm/wmsp_reply_disconnect_failed.c:
+    complete
+    .text       start:0x027c4274 end:0x027c42c0
+
+src/arm7/sdk/wm/wmsp_disconnect_core.c:
+    complete
+    .text       start:0x027c42c0 end:0x027c4748
+
+src/arm7/sdk/wm/wmsp_disconnect.c:
+    complete
+    .text       start:0x027c4748 end:0x027c47a0
+
+src/arm7/sdk/wm/wmsp_start_mp.c:
+    complete
+    .text       start:0x027c47a0 end:0x027c4a10
+
+src/arm7/sdk/wm/wmsp_set_mp_data.c:
+    complete
+    .text       start:0x027c4a10 end:0x027c4b24
+
+src/arm7/sdk/wm/wmsp_reply_end_mp_failed.c:
+    complete
+    .text       start:0x027c4b24 end:0x027c4b60
+
+src/arm7/sdk/wm/wmsp_end_mp.c:
+    complete
+    .text       start:0x027c4b60 end:0x027c4c64
+
+src/arm7/sdk/wm/wmsp_start_dcf.c:
+    complete
+    .text       start:0x027c4c64 end:0x027c4cf8
+
+src/arm7/sdk/wm/wmsp_set_dcf_data.c:
+    complete
+    .text       start:0x027c4cf8 end:0x027c4dfc
+
+src/arm7/sdk/wm/wmsp_reply_end_dcf_failed.c:
+    complete
+    .text       start:0x027c4dfc end:0x027c4e38
+
+src/arm7/sdk/wm/wmsp_end_dcf.c:
+    complete
+    .text       start:0x027c4e38 end:0x027c4edc
+
+src/arm7/sdk/wm/wmsp_reply_set_wep_key_failed.c:
+    complete
+    .text       start:0x027c4edc end:0x027c4f18
+
+src/arm7/sdk/wm/wmsp_set_wep_key_ex.c:
+    complete
+    .text       start:0x027c4f18 end:0x027c4fe0
+
+src/arm7/sdk/wm/wmsp_set_wep_key.c:
+    complete
+    .text       start:0x027c4fe0 end:0x027c5074
+
+src/arm7/sdk/wm/wmsp_set_game_info.c:
+    complete
+    .text       start:0x027c5074 end:0x027c5170
+
+src/arm7/sdk/wm/wmsp_reply_set_beacon_ind_failed.c:
+    complete
+    .text       start:0x027c5170 end:0x027c51ac
+
+src/arm7/sdk/wm/wmsp_set_beacon_ind.c:
+    complete
+    .text       start:0x027c51ac end:0x027c5210
+
+src/arm7/sdk/wm/wmsp_start_test_mode.c:
+    complete
+    .text       start:0x027c5210 end:0x027c523c
+
+src/arm7/sdk/wm/wmsp_stop_test_mode.c:
+    complete
+    .text       start:0x027c523c end:0x027c5268
+
+src/arm7/sdk/wm/wmsp_reply_set_life_time_failed.c:
+    complete
+    .text       start:0x027c5268 end:0x027c52a4
+
+src/arm7/sdk/wm/wmsp_set_life_time.c:
+    complete
+    .text       start:0x027c52a4 end:0x027c53b0
+
+src/arm7/sdk/wm/wmsp_reply_measure_channel_failed.c:
+    complete
+    .text       start:0x027c53b0 end:0x027c53ec
+
+src/arm7/sdk/wm/wmsp_measure_channel.c:
+    complete
+    .text       start:0x027c53ec end:0x027c55b4
+
+src/arm7/sdk/wm/wmsp_reply_init_w_counter_failed.c:
+    complete
+    .text       start:0x027c55b4 end:0x027c55f0
+
+src/arm7/sdk/wm/wmsp_init_w_counter.c:
+    complete
+    .text       start:0x027c55f0 end:0x027c5644
+
+src/arm7/sdk/wm/wmsp_reply_get_w_counter_failed.c:
+    complete
+    .text       start:0x027c5644 end:0x027c5680
+
+src/arm7/sdk/wm/wmsp_get_w_counter.c:
+    complete
+    .text       start:0x027c5680 end:0x027c56f0
+
+src/arm7/sdk/wm/wmsp_queue_v_alarm_mp.c:
+    complete
+    .text       start:0x027c56f0 end:0x027c57a8
+
+src/arm7/sdk/wm/wmsp_v_alarm_line260.c:
+    complete
+    .text       start:0x027c57a8 end:0x027c57fc
+
+src/arm7/sdk/wm/wmsp_v_alarm_line209.c:
+    complete
+    .text       start:0x027c57fc end:0x027c5884
+
+src/arm7/sdk/wm/wmsp_v_alarm_line240.c:
+    complete
+    .text       start:0x027c5884 end:0x027c59b4
+
+src/arm7/sdk/wm/wmsp_v_alarm_line208.c:
+    complete
+    .text       start:0x027c59b4 end:0x027c5a0c
+
+src/arm7/sdk/wm/wmsp_v_alarm_line200.c:
+    complete
+    .text       start:0x027c5a0c end:0x027c5ab0
+
+src/arm7/sdk/wm/wmsp_adjust_v_count.c:
+    complete
+    .text       start:0x027c5ab0 end:0x027c5b4c
+
+src/arm7/sdk/wm/wmsp_calc_frame_offset.c:
+    complete
+    .text       start:0x027c5b4c end:0x027c5c58
+
+src/arm7/sdk/wm/wmsp_store_frame_start_time.c:
+    complete
+    .text       start:0x027c5c58 end:0x027c5cb0
+
+src/arm7/sdk/wm/wmsp_v_alarm_handler.c:
+    complete
+    .text       start:0x027c5cb0 end:0x027c5d38
+
+src/arm7/sdk/wm/wmsp_start_mp_v_alarm.c:
+    complete
+    .text       start:0x027c5d38 end:0x027c5de8
+
+src/arm7/sdk/wm/func_arm7_027c5de8.c:
+    complete
+    .text       start:0x027c5de8 end:0x027c5e10
+
+src/arm7/sdk/wm/func_arm7_027c5e10.c:
+    complete
+    .text       start:0x027c5e10 end:0x027c5e4c
+
+src/arm7/sdk/wm/func_arm7_027c5e4c.c:
+    complete
+    .text       start:0x027c5e4c end:0x027c5e80
+
+src/arm7/sdk/wm/func_arm7_027c5e80.c:
+    complete
+    .text       start:0x027c5e80 end:0x027c5ebc
+
+src/arm7/sdk/wm/wmsp_v_alarm_mp.c:
+    complete
+    .text       start:0x027c5ebc end:0x027c6020
+
+src/arm7/sdk/wm/wmsp_get_mp_time_left.c:
+    complete
+    .text       start:0x027c6020 end:0x027c60b8
+
+src/arm7/sdk/wm/wmsp_parse_port_packet.c:
+    complete
+    .text       start:0x027c60b8 end:0x027c632c
+
+src/arm7/sdk/wm/send_queue_drop_children.c:
+    complete
+    .text       start:0x027c632c end:0x027c6510
+
+src/arm7/sdk/wm/wmsp_update_send_queue.c:
+    complete
+    .text       start:0x027c6510 end:0x027c6824
+
+src/arm7/sdk/wm/wmsp_queue_port_send.c:
+    complete
+    .text       start:0x027c6824 end:0x027c698c
+
+src/arm7/sdk/wm/wmsp_build_mp_send_data.c:
+    complete
+    .text       start:0x027c698c end:0x027c6eb4
+
+src/arm7/sdk/wm/wmsp_resend_mp.c:
+    complete
+    .text       start:0x027c6eb4 end:0x027c6f68
+
+src/arm7/sdk/wm/wmsp_send_mp.c:
+    complete
+    .text       start:0x027c6f68 end:0x027c70f8
+
+src/arm7/sdk/wm/func_arm7_027c70f8.c:
+    complete
+    .text       start:0x027c70f8 end:0x027c71c0
+
+src/arm7/sdk/wm/wmsp_init_send_queue.c:
+    complete
+    .text       start:0x027c71c0 end:0x027c7294
+
+src/arm7/sdk/wm/wmsp_set_entry.c:
+    complete
+    .text       start:0x027c7294 end:0x027c7330
+
+src/arm7/sdk/wm/wmsp_auto_de_auth.c:
+    complete
+    .text       start:0x027c7330 end:0x027c73a4
+
+src/arm7/sdk/wm/wmsp_reset_status.c:
+    complete
+    .text       start:0x027c73a4 end:0x027c74e8
+
+src/arm7/sdk/wm/wmsp_enable.c:
+    complete
+    .text       start:0x027c74e8 end:0x027c7554
+
+src/arm7/sdk/wm/wmsp_disable.c:
+    complete
+    .text       start:0x027c7554 end:0x027c75c4
+
+src/arm7/sdk/wm/wmsp_init_config_registers.c:
+    complete
+    .text       start:0x027c75c4 end:0x027c75fc
+
+src/arm7/sdk/wm/wmsp_init_wl.c:
+    complete
+    .text       start:0x027c75fc end:0x027c781c
+
+src/arm7/sdk/wm/wmsp_power_on.c:
+    complete
+    .text       start:0x027c781c end:0x027c78cc
+
+src/arm7/sdk/wm/wmsp_power_off.c:
+    complete
+    .text       start:0x027c78cc end:0x027c7984
+
+src/arm7/sdk/wm/func_arm7_027c7984.c:
+    complete
+    .text       start:0x027c7984 end:0x027c79ec
+
+src/arm7/sdk/wm/wmsp_reply_set_beacon_period_failed.c:
+    complete
+    .text       start:0x027c79ec end:0x027c7a28
+
+src/arm7/sdk/wm/wmsp_set_beacon_period.c:
+    complete
+    .text       start:0x027c7a28 end:0x027c7a8c
+
+src/arm7/sdk/wm/func_arm7_027c7a8c.c:
+    complete
+    .text       start:0x027c7a8c end:0x027c7aa0
+
+src/arm7/sdk/wm/func_arm7_027c7aa0.c:
+    complete
+    .text       start:0x027c7aa0 end:0x027c7ab4
+
+src/arm7/sdk/wl/wifi_start_driver.c:
+    complete
+    .text       start:0x027c7ab4 end:0x027c7ca0
+
+src/arm7/sdk/wl/wifi_restart_driver.c:
+    complete
+    .text       start:0x027c7ca0 end:0x027c7cf4
+
+src/arm7/sdk/wl/wifi_task_clear_queues.c:
+    complete
+    .text       start:0x027c7cf4 end:0x027c7d80
+
+src/arm7/sdk/wl/wifi_buf_list_release_all.c:
+    complete
+    .text       start:0x027c7d80 end:0x027c7dd4
+
+src/arm7/sdk/wl/wifi_buffer_release_work_lists.c:
+    complete
+    .text       start:0x027c7dd4 end:0x027c7e30
+
+src/arm7/sdk/wl/wifi_buffer_set_up_lists.c:
+    complete
+    .text       start:0x027c7e30 end:0x027c7f14
+
+src/arm7/sdk/wl/func_arm7_027c7f14.c:
+    complete
+    .text       start:0x027c7f14 end:0x027c7f30
+
+src/arm7/sdk/wl/wifi_task_shutdown.c:
+    complete
+    .text       start:0x027c7f30 end:0x027c7f84
+
+src/arm7/sdk/wl/wifi_task_begin_shutdown.c:
+    complete
+    .text       start:0x027c7f84 end:0x027c8028
+
+src/arm7/sdk/wl/wifi_task_report_events.c:
+    complete
+    .text       start:0x027c8028 end:0x027c80b0
+
+src/arm7/sdk/wl/wifi_host_raise_event_bits.c:
+    complete
+    .text       start:0x027c80b0 end:0x027c80f4
+
+src/arm7/sdk/wl/wifi_tx_repair_damaged_queues.c:
+    complete
+    .text       start:0x027c80f4 end:0x027c81f4
+
+src/arm7/sdk/wl/wifi_tx_resend_queue_head.c:
+    complete
+    .text       start:0x027c81f4 end:0x027c8240
+
+src/arm7/sdk/wl/wifi_tx_halt_and_settle.c:
+    complete
+    .text       start:0x027c8240 end:0x027c8284
+
+src/arm7/sdk/wl/wifi_tx_restore_guard_words.c:
+    complete
+    .text       start:0x027c8284 end:0x027c8318
+
+src/arm7/sdk/wl/wifi_crc16_feed_byte.c:
+    complete
+    .text       start:0x027c8318 end:0x027c8390
+
+src/arm7/sdk/wl/wifi_step_lcg.c:
+    complete
+    .text       start:0x027c8390 end:0x027c83c8
+
+src/arm7/sdk/wl/func_arm7_027c83c8.c:
+    complete
+    .text       start:0x027c83c8 end:0x027c83e0
+
+src/arm7/sdk/wl/wifi_seed_lcg.c:
+    complete
+    .text       start:0x027c83e0 end:0x027c841c
+
+src/arm7/sdk/wl/wl_read_byte.c:
+    complete
+    .text       start:0x027c841c end:0x027c843c
+
+src/arm7/sdk/wl/wl_write_byte.c:
+    complete
+    .text       start:0x027c843c end:0x027c8468
+
+src/arm7/sdk/wl/wifi_tx_copy_with_wep_gap.c:
+    complete
+    .text       start:0x027c8468 end:0x027c84a4
+
+src/arm7/sdk/wl/wifi_tx_copy_header_and_body.c:
+    complete
+    .text       start:0x027c84a4 end:0x027c84e0
+
+src/arm7/sdk/wl/func_arm7_027c84e0.c:
+    complete
+    .text       start:0x027c84e0 end:0x027c84f4
+
+src/arm7/sdk/wl/func_arm7_027c84f4.c:
+    complete
+    .text       start:0x027c84f4 end:0x027c8510
+
+src/arm7/sdk/wl/wifi_rx_copy_from_ring_wrapped.c:
+    complete
+    .text       start:0x027c8510 end:0x027c8594
+
+src/arm7/sdk/wl/func_arm7_027c8594.c:
+    complete
+    .text       start:0x027c8594 end:0x027c85b8
+
+src/arm7/sdk/wl/wifi_arm_one_shot_us.c:
+    complete
+    .text       start:0x027c85b8 end:0x027c862c
+
+src/arm7/sdk/wl/wifi_arm_one_shot_ms.c:
+    complete
+    .text       start:0x027c862c end:0x027c8694
+
+src/arm7/sdk/wl/wifi_every_hundred_ms.c:
+    complete
+    .text       start:0x027c8694 end:0x027c8714
+
+src/arm7/sdk/wl/func_arm7_027c8714.c:
+    complete
+    .text       start:0x027c8714 end:0x027c8738
+
+src/arm7/sdk/wl/wifi_arm_periodic_ms.c:
+    complete
+    .text       start:0x027c8738 end:0x027c87b8
+
+src/arm7/sdk/wl/func_arm7_027c87b8.c:
+    complete
+    .text       start:0x027c87b8 end:0x027c87cc
+
+src/arm7/sdk/wl/func_arm7_027c87cc.c:
+    complete
+    .text       start:0x027c87cc end:0x027c87e4
+
+src/arm7/sdk/wl/func_arm7_027c87e4.c:
+    complete
+    .text       start:0x027c87e4 end:0x027c87f0
+
+src/arm7/sdk/wl/wifi_create_alarms.c:
+    complete
+    .text       start:0x027c87f0 end:0x027c8844
+
+src/arm7/sdk/wl/wifi_rf_load_start_values.c:
+    complete
+    .text       start:0x027c8844 end:0x027c89d4
+
+src/arm7/sdk/wl/wifi_baseband_load_start_values.c:
+    complete
+    .text       start:0x027c89d4 end:0x027c8a38
+
+src/arm7/sdk/wl/wifi_mac_load_register_table.c:
+    complete
+    .text       start:0x027c8a38 end:0x027c8a70
+
+src/arm7/sdk/wl/wifi_rf_read_chip_format.c:
+    complete
+    .text       start:0x027c8a70 end:0x027c8af4
+
+src/arm7/sdk/wl/wifi_baseband_checksum_start_values.c:
+    complete
+    .text       start:0x027c8af4 end:0x027c8b64
+
+src/arm7/sdk/wl/wifi_rf_send_word.c:
+    complete
+    .text       start:0x027c8b64 end:0x027c8b8c
+
+src/arm7/sdk/wl/wifi_baseband_put.c:
+    complete
+    .text       start:0x027c8b8c end:0x027c8bcc
+
+src/arm7/sdk/wl/wifi_baseband_get.c:
+    complete
+    .text       start:0x027c8bcc end:0x027c8c00
+
+src/arm7/sdk/wl/func_arm7_027c8c00.c:
+    complete
+    .text       start:0x027c8c00 end:0x027c8c4c
+
+src/arm7/sdk/wl/wifi_rates_decode_element.c:
+    complete
+    .text       start:0x027c8c4c end:0x027c8d08
+
+src/arm7/sdk/wl/wifi_param_channel_allowed.c:
+    complete
+    .text       start:0x027c8d08 end:0x027c8d28
+
+src/arm7/sdk/wl/wifi_mac_equal.c:
+    complete
+    .text       start:0x027c8d28 end:0x027c8d64
+
+src/arm7/sdk/wl/wifi_scan_ssid_passes_filter.c:
+    complete
+    .text       start:0x027c8d64 end:0x027c8e34
+
+src/arm7/sdk/wl/wifi_stats_accumulate.c:
+    complete
+    .text       start:0x027c8e34 end:0x027c9030
+
+src/arm7/sdk/wl/wifi_stats_zero.c:
+    complete
+    .text       start:0x027c9030 end:0x027c906c
+
+src/arm7/sdk/wl/wifi_mac_copy_address_triple.c:
+    complete
+    .text       start:0x027c906c end:0x027c90b8
+
+src/arm7/sdk/wl/wifi_mac_copy_address_pair.c:
+    complete
+    .text       start:0x027c90b8 end:0x027c90ec
+
+src/arm7/sdk/wl/func_arm7_027c90ec.c:
+    complete
+    .text       start:0x027c90ec end:0x027c9108
+
+src/arm7/sdk/wl/wifi_link_drop_assoc_id.c:
+    complete
+    .text       start:0x027c9108 end:0x027c917c
+
+src/arm7/sdk/wl/wifi_link_take_assoc_id.c:
+    complete
+    .text       start:0x027c917c end:0x027c91c0
+
+src/arm7/sdk/wl/func_arm7_027c91c0.c:
+    complete
+    .text       start:0x027c91c0 end:0x027c926c
+
+src/arm7/sdk/wl/func_arm7_027c926c.c:
+    complete
+    .text       start:0x027c926c end:0x027c92b8
+
+src/arm7/sdk/wl/func_arm7_027c92b8.c:
+    complete
+    .text       start:0x027c92b8 end:0x027c92e8
+
+src/arm7/sdk/wl/func_arm7_027c92e8.c:
+    complete
+    .text       start:0x027c92e8 end:0x027c933c
+
+src/arm7/sdk/wl/func_arm7_027c933c.c:
+    complete
+    .text       start:0x027c933c end:0x027c93a4
+
+src/arm7/sdk/wl/func_arm7_027c93a4.c:
+    complete
+    .text       start:0x027c93a4 end:0x027c9438
+
+src/arm7/sdk/wl/func_arm7_027c9438.c:
+    complete
+    .text       start:0x027c9438 end:0x027c94ac
+
+src/arm7/sdk/wl/func_arm7_027c94ac.c:
+    complete
+    .text       start:0x027c94ac end:0x027c94c0
+
+src/arm7/sdk/wl/func_arm7_027c94c0.c:
+    complete
+    .text       start:0x027c94c0 end:0x027c94ec
+
+src/arm7/sdk/wl/func_arm7_027c94ec.c:
+    complete
+    .text       start:0x027c94ec end:0x027c9560
+
+src/arm7/sdk/wl/func_arm7_027c9560.c:
+    complete
+    .text       start:0x027c9560 end:0x027c95f4
+
+src/arm7/sdk/wl/wifi_param_store_rates.c:
+    complete
+    .text       start:0x027c95f4 end:0x027c963c
+
+src/arm7/sdk/wl/wifi_rf_tune_channel.c:
+    complete
+    .text       start:0x027c963c end:0x027c98d8
+
+src/arm7/sdk/wl/wifi_param_load_defaults.c:
+    complete
+    .text       start:0x027c98d8 end:0x027c9a20
+    .data       start:0x027d667c end:0x027d6680
+
+src/arm7/sdk/wl/func_arm7_027c9a20.c:
+    complete
+    .text       start:0x027c9a20 end:0x027c9a54
+
+src/arm7/sdk/wl/wifi_param_change_listen_period.c:
+    complete
+    .text       start:0x027c9a54 end:0x027c9aa0
+
+src/arm7/sdk/wl/wifi_param_change_beacon_period.c:
+    complete
+    .text       start:0x027c9aa0 end:0x027c9b00
+
+src/arm7/sdk/wl/wifi_param_store_ssid.c:
+    complete
+    .text       start:0x027c9b00 end:0x027c9c1c
+
+src/arm7/sdk/wl/wifi_param_load_bssid.c:
+    complete
+    .text       start:0x027c9c1c end:0x027c9c84
+
+src/arm7/sdk/wl/wifi_param_set_beacon_forwarding.c:
+    complete
+    .text       start:0x027c9c84 end:0x027c9cc4
+
+src/arm7/sdk/wl/wifi_param_set_antenna_switching.c:
+    complete
+    .text       start:0x027c9cc4 end:0x027c9da0
+
+src/arm7/sdk/wl/wifi_param_set_antenna_choice.c:
+    complete
+    .text       start:0x027c9da0 end:0x027c9e08
+
+src/arm7/sdk/wl/wifi_baseband_set_cca_params.c:
+    complete
+    .text       start:0x027c9e08 end:0x027c9e50
+
+src/arm7/sdk/wl/func_arm7_027c9e50.c:
+    complete
+    .text       start:0x027c9e50 end:0x027c9e74
+
+src/arm7/sdk/wl/wifi_param_set_short_preamble.c:
+    complete
+    .text       start:0x027c9e74 end:0x027c9f34
+
+src/arm7/sdk/wl/wifi_param_store_ssid_mask.c:
+    complete
+    .text       start:0x027c9f34 end:0x027c9f64
+
+src/arm7/sdk/wl/wifi_param_store_post_beacon_time.c:
+    complete
+    .text       start:0x027c9f64 end:0x027ca024
+
+src/arm7/sdk/wl/wifi_param_store_beacons_per_run.c:
+    complete
+    .text       start:0x027ca024 end:0x027ca05c
+
+src/arm7/sdk/wl/wifi_param_set_probe_needs_ssid.c:
+    complete
+    .text       start:0x027ca05c end:0x027ca094
+
+src/arm7/sdk/wl/wifi_param_set_ssid_hidden.c:
+    complete
+    .text       start:0x027ca094 end:0x027ca0cc
+
+src/arm7/sdk/wl/wifi_ram_store_four_key_blocks.c:
+    complete
+    .text       start:0x027ca0cc end:0x027ca130
+
+src/arm7/sdk/wl/func_arm7_027ca130.c:
+    complete
+    .text       start:0x027ca130 end:0x027ca154
+
+src/arm7/sdk/wl/wifi_param_store_wep_mode.c:
+    complete
+    .text       start:0x027ca154 end:0x027ca208
+
+src/arm7/sdk/wl/wifi_param_store_rate_mode.c:
+    complete
+    .text       start:0x027ca208 end:0x027ca244
+
+src/arm7/sdk/wl/wifi_param_store_role.c:
+    complete
+    .text       start:0x027ca244 end:0x027ca2cc
+
+src/arm7/sdk/wl/wifi_param_store_allowed_channels.c:
+    complete
+    .text       start:0x027ca2cc end:0x027ca30c
+
+src/arm7/sdk/wl/wifi_param_store_retry_limit.c:
+    complete
+    .text       start:0x027ca30c end:0x027ca340
+
+src/arm7/sdk/wl/wifi_param_store_own_mac.c:
+    complete
+    .text       start:0x027ca340 end:0x027ca3a0
+
+src/arm7/sdk/wl/wifi_clear_session_area.c:
+    complete
+    .text       start:0x027ca3a0 end:0x027ca438
+
+src/arm7/sdk/wl/wifi_self_test_baseband.c:
+    complete
+    .text       start:0x027ca438 end:0x027ca730
+
+src/arm7/sdk/wl/wifi_self_test_ram.c:
+    complete
+    .text       start:0x027ca730 end:0x027ca8b4
+
+src/arm7/sdk/wl/wifi_self_test_mac_registers.c:
+    complete
+    .text       start:0x027ca8b4 end:0x027caa60
+
+src/arm7/sdk/wl/wifi_irq_uninstall.c:
+    complete
+    .text       start:0x027caa60 end:0x027caa88
+
+src/arm7/sdk/wl/wifi_irq_install.c:
+    complete
+    .text       start:0x027caa88 end:0x027caab4
+
+src/arm7/sdk/wl/wifi_tx_free_slot_if_sent.c:
+    complete
+    .text       start:0x027caab4 end:0x027cab1c
+
+src/arm7/sdk/wl/wifi_mp_put_back_reply.c:
+    complete
+    .text       start:0x027cab1c end:0x027cab80
+
+src/arm7/sdk/wl/func_arm7_027cab80.c:
+    complete
+    .text       start:0x027cab80 end:0x027cab94
+
+src/arm7/sdk/wl/wifi_station_set_up_entry.c:
+    complete
+    .text       start:0x027cab94 end:0x027cac58
+
+src/arm7/sdk/wl/wifi_station_forget_peers.c:
+    complete
+    .text       start:0x027cac58 end:0x027cacec
+
+src/arm7/sdk/wl/wifi_station_clear_table.c:
+    complete
+    .text       start:0x027cacec end:0x027cada4
+    .data       start:0x027d6680 end:0x027d6688
+
+src/arm7/sdk/wl/wifi_task_age_stations.c:
+    complete
+    .text       start:0x027cada4 end:0x027caedc
+
+src/arm7/sdk/wl/wifi_beacon_unmark_traffic_for.c:
+    complete
+    .text       start:0x027caedc end:0x027caf88
+
+src/arm7/sdk/wl/wifi_beacon_mark_traffic_for.c:
+    complete
+    .text       start:0x027caf88 end:0x027cb030
+
+src/arm7/sdk/wl/wifi_station_entry.c:
+    complete
+    .text       start:0x027cb030 end:0x027cb04c
+
+src/arm7/sdk/wl/wifi_station_pending_tx_of.c:
+    complete
+    .text       start:0x027cb04c end:0x027cb068
+
+src/arm7/sdk/wl/wifi_station_assoc_id_of.c:
+    complete
+    .text       start:0x027cb068 end:0x027cb084
+
+src/arm7/sdk/wl/wifi_station_send_rate_of.c:
+    complete
+    .text       start:0x027cb084 end:0x027cb0ac
+
+src/arm7/sdk/wl/wifi_station_last_seq_of.c:
+    complete
+    .text       start:0x027cb0ac end:0x027cb0c8
+
+src/arm7/sdk/wl/wifi_station_challenge_seed_of.c:
+    complete
+    .text       start:0x027cb0c8 end:0x027cb0e4
+
+src/arm7/sdk/wl/wifi_station_mac_of.c:
+    complete
+    .text       start:0x027cb0e4 end:0x027cb100
+
+src/arm7/sdk/wl/func_arm7_027cb100.c:
+    complete
+    .text       start:0x027cb100 end:0x027cb120
+
+src/arm7/sdk/wl/func_arm7_027cb120.c:
+    complete
+    .text       start:0x027cb120 end:0x027cb140
+
+src/arm7/sdk/wl/wifi_station_state_of.c:
+    complete
+    .text       start:0x027cb140 end:0x027cb15c
+
+src/arm7/sdk/wl/wifi_station_return_assoc_id.c:
+    complete
+    .text       start:0x027cb15c end:0x027cb1cc
+
+src/arm7/sdk/wl/wifi_station_give_assoc_id.c:
+    complete
+    .text       start:0x027cb1cc end:0x027cb27c
+
+src/arm7/sdk/wl/wifi_station_refresh_timeout.c:
+    complete
+    .text       start:0x027cb27c end:0x027cb2a0
+
+src/arm7/sdk/wl/wifi_station_store_challenge_seed.c:
+    complete
+    .text       start:0x027cb2a0 end:0x027cb2b8
+
+src/arm7/sdk/wl/wifi_station_store_last_seq.c:
+    complete
+    .text       start:0x027cb2b8 end:0x027cb2d0
+
+src/arm7/sdk/wl/wifi_station_store_rates.c:
+    complete
+    .text       start:0x027cb2d0 end:0x027cb2e8
+
+src/arm7/sdk/wl/wifi_station_store_capability.c:
+    complete
+    .text       start:0x027cb2e8 end:0x027cb300
+
+src/arm7/sdk/wl/func_arm7_027cb300.c:
+    complete
+    .text       start:0x027cb300 end:0x027cb324
+
+src/arm7/sdk/wl/func_arm7_027cb324.c:
+    complete
+    .text       start:0x027cb324 end:0x027cb364
+
+src/arm7/sdk/wl/func_arm7_027cb364.c:
+    complete
+    .text       start:0x027cb364 end:0x027cb3c8
+
+src/arm7/sdk/wl/wifi_station_store_signal.c:
+    complete
+    .text       start:0x027cb3c8 end:0x027cb3e0
+
+src/arm7/sdk/wl/wifi_station_change_state.c:
+    complete
+    .text       start:0x027cb3e0 end:0x027cb4ac
+
+src/arm7/sdk/wl/wifi_station_uncount_queued_frame.c:
+    complete
+    .text       start:0x027cb4ac end:0x027cb518
+
+src/arm7/sdk/wl/wifi_station_count_queued_frame.c:
+    complete
+    .text       start:0x027cb518 end:0x027cb58c
+
+src/arm7/sdk/wl/wifi_tx_enqueue_groupcast.c:
+    complete
+    .text       start:0x027cb58c end:0x027cb5f0
+
+src/arm7/sdk/wl/wifi_station_look_up_or_create.c:
+    complete
+    .text       start:0x027cb5f0 end:0x027cb738
+
+src/arm7/sdk/wl/wifi_station_index_of_mac.c:
+    complete
+    .text       start:0x027cb738 end:0x027cb7e0
+
+src/arm7/sdk/wl/wifi_rf_await_serial_idle.c:
+    complete
+    .text       start:0x027cb7e0 end:0x027cb814
+
+src/arm7/sdk/wl/wifi_baseband_await_ready.c:
+    complete
+    .text       start:0x027cb814 end:0x027cb848
+
+src/arm7/sdk/wl/wifi_rf_await_quiet_air.c:
+    complete
+    .text       start:0x027cb848 end:0x027cb880
+
+src/arm7/sdk/wl/wifi_spin_for_us.c:
+    complete
+    .text       start:0x027cb880 end:0x027cb8f4
+
+src/arm7/sdk/wl/wifi_rf_await_receiver_on.c:
+    complete
+    .text       start:0x027cb8f4 end:0x027cb920
+
+src/arm7/sdk/wl/func_arm7_027cb920.c:
+    complete
+    .text       start:0x027cb920 end:0x027cb93c
+
+src/arm7/sdk/wl/wifi_task_drain_outbox.c:
+    complete
+    .text       start:0x027cb93c end:0x027cb9a4
+
+src/arm7/sdk/wl/func_arm7_027cb9a4.c:
+    complete
+    .text       start:0x027cb9a4 end:0x027cb9ac
+
+src/arm7/sdk/wl/func_arm7_027cb9ac.c:
+    complete
+    .text       start:0x027cb9ac end:0x027cb9e4
+
+src/arm7/sdk/wl/wl_send_indication_8d.c:
+    complete
+    .text       start:0x027cb9e4 end:0x027cbb10
+
+src/arm7/sdk/wl/wl_send_indication_8c.c:
+    complete
+    .text       start:0x027cbb10 end:0x027cbb78
+
+src/arm7/sdk/wl/wl_send_indication_8b.c:
+    complete
+    .text       start:0x027cbb78 end:0x027cbbf4
+
+src/arm7/sdk/wl/wl_send_indication_88.c:
+    complete
+    .text       start:0x027cbbf4 end:0x027cbc70
+
+src/arm7/sdk/wl/wl_send_indication_87.c:
+    complete
+    .text       start:0x027cbc70 end:0x027cbd60
+
+src/arm7/sdk/wl/wl_send_indication_86.c:
+    complete
+    .text       start:0x027cbd60 end:0x027cbe5c
+
+src/arm7/sdk/wl/wl_send_indication_85.c:
+    complete
+    .text       start:0x027cbe5c end:0x027cbed8
+
+src/arm7/sdk/wl/wl_send_indication_84.c:
+    complete
+    .text       start:0x027cbed8 end:0x027cbf54
+
+src/arm7/sdk/wl/wifi_host_return_current_request.c:
+    complete
+    .text       start:0x027cbf54 end:0x027cbfa4
+
+src/arm7/sdk/wl/func_arm7_027cbfa4.c:
+    complete
+    .text       start:0x027cbfa4 end:0x027cbfc8
+
+src/arm7/sdk/wl/func_arm7_027cbfc8.c:
+    complete
+    .text       start:0x027cbfc8 end:0x027cbff4
+
+src/arm7/sdk/wl/wifi_mlme_run_channel_survey.c:
+    complete
+    .text       start:0x027cbff4 end:0x027cc274
+
+src/arm7/sdk/wl/wifi_mlme_reassociation_timed_out.c:
+    complete
+    .text       start:0x027cc274 end:0x027cc2b0
+
+src/arm7/sdk/wl/wifi_mlme_run_reassociation.c:
+    complete
+    .text       start:0x027cc2b0 end:0x027cc364
+
+src/arm7/sdk/wl/wifi_mlme_association_timed_out.c:
+    complete
+    .text       start:0x027cc364 end:0x027cc3a0
+
+src/arm7/sdk/wl/wifi_mlme_run_association.c:
+    complete
+    .text       start:0x027cc3a0 end:0x027cc45c
+
+src/arm7/sdk/wl/wifi_mlme_authentication_timed_out.c:
+    complete
+    .text       start:0x027cc45c end:0x027cc498
+
+src/arm7/sdk/wl/wifi_mlme_run_authentication.c:
+    complete
+    .text       start:0x027cc498 end:0x027cc574
+
+src/arm7/sdk/wl/func_arm7_027cc574.c:
+    complete
+    .text       start:0x027cc574 end:0x027cc5ac
+
+src/arm7/sdk/wl/func_arm7_027cc5ac.c:
+    complete
+    .text       start:0x027cc5ac end:0x027cc648
+
+src/arm7/sdk/wl/wifi_scan_tick_alarm.c:
+    complete
+    .text       start:0x027cc648 end:0x027cc6a8
+
+src/arm7/sdk/wl/wifi_mlme_run_scan.c:
+    complete
+    .text       start:0x027cc6a8 end:0x027cc89c
+
+src/arm7/sdk/wl/wifi_cmd_start_channel_survey.c:
+    complete
+    .text       start:0x027cc89c end:0x027cc97c
+
+src/arm7/sdk/wl/func_arm7_027cc97c.c:
+    complete
+    .text       start:0x027cc97c end:0x027ccb20
+
+src/arm7/sdk/wl/wifi_cmd_send_disassoc.c:
+    complete
+    .text       start:0x027ccb20 end:0x027ccc1c
+
+src/arm7/sdk/wl/wifi_cmd_start_reassociation.c:
+    complete
+    .text       start:0x027ccc1c end:0x027ccce4
+
+src/arm7/sdk/wl/wifi_cmd_start_association.c:
+    complete
+    .text       start:0x027ccce4 end:0x027ccdc4
+
+src/arm7/sdk/wl/wifi_cmd_send_deauth.c:
+    complete
+    .text       start:0x027ccdc4 end:0x027ccef0
+
+src/arm7/sdk/wl/wifi_cmd_start_authentication.c:
+    complete
+    .text       start:0x027ccef0 end:0x027ccfc4
+
+src/arm7/sdk/wl/wifi_cmd_start_join.c:
+    complete
+    .text       start:0x027ccfc4 end:0x027cd170
+
+src/arm7/sdk/wl/wifi_cmd_start_scan.c:
+    complete
+    .text       start:0x027cd170 end:0x027cd2b4
+
+src/arm7/sdk/wl/func_arm7_027cd2b4.c:
+    complete
+    .text       start:0x027cd2b4 end:0x027cd360
+
+src/arm7/sdk/wl/wifi_cmd_end_session.c:
+    complete
+    .text       start:0x027cd360 end:0x027cd3a0
+
+src/arm7/sdk/wl/wifi_cmd_report_extra_data.c:
+    complete
+    .text       start:0x027cd3a0 end:0x027cd484
+
+src/arm7/sdk/wl/wifi_cmd_report_assoc_listen.c:
+    complete
+    .text       start:0x027cd484 end:0x027cd4ac
+
+src/arm7/sdk/wl/wifi_cmd_report_listen_period.c:
+    complete
+    .text       start:0x027cd4ac end:0x027cd4d4
+
+src/arm7/sdk/wl/wifi_cmd_report_beacon_period.c:
+    complete
+    .text       start:0x027cd4d4 end:0x027cd4fc
+
+src/arm7/sdk/wl/wifi_cmd_report_ssid.c:
+    complete
+    .text       start:0x027cd4fc end:0x027cd548
+
+src/arm7/sdk/wl/wifi_cmd_report_bssid.c:
+    complete
+    .text       start:0x027cd548 end:0x027cd580
+
+src/arm7/sdk/wl/wifi_cmd_report_beacon_forwarding.c:
+    complete
+    .text       start:0x027cd580 end:0x027cd5bc
+
+src/arm7/sdk/wl/wifi_cmd_report_antenna_switching.c:
+    complete
+    .text       start:0x027cd5bc end:0x027cd61c
+
+src/arm7/sdk/wl/wifi_cmd_report_antenna_choice.c:
+    complete
+    .text       start:0x027cd61c end:0x027cd658
+
+src/arm7/sdk/wl/wifi_cmd_report_station_capacity.c:
+    complete
+    .text       start:0x027cd658 end:0x027cd684
+
+src/arm7/sdk/wl/wifi_cmd_read_baseband_pair.c:
+    complete
+    .text       start:0x027cd684 end:0x027cd6b8
+
+src/arm7/sdk/wl/wifi_cmd_report_open_auth_ban.c:
+    complete
+    .text       start:0x027cd6b8 end:0x027cd6e0
+
+src/arm7/sdk/wl/wifi_cmd_report_short_preamble.c:
+    complete
+    .text       start:0x027cd6e0 end:0x027cd710
+
+src/arm7/sdk/wl/wifi_cmd_report_ssid_mask.c:
+    complete
+    .text       start:0x027cd710 end:0x027cd74c
+
+src/arm7/sdk/wl/wifi_cmd_report_post_beacon_time.c:
+    complete
+    .text       start:0x027cd74c end:0x027cd774
+
+src/arm7/sdk/wl/wifi_cmd_report_beacons_per_run.c:
+    complete
+    .text       start:0x027cd774 end:0x027cd79c
+
+src/arm7/sdk/wl/wifi_cmd_report_probe_needs_ssid.c:
+    complete
+    .text       start:0x027cd79c end:0x027cd7cc
+
+src/arm7/sdk/wl/wifi_cmd_report_ssid_hidden.c:
+    complete
+    .text       start:0x027cd7cc end:0x027cd7fc
+
+src/arm7/sdk/wl/wifi_cmd_report_wep_key_index.c:
+    complete
+    .text       start:0x027cd7fc end:0x027cd824
+
+src/arm7/sdk/wl/wifi_cmd_report_wep_mode.c:
+    complete
+    .text       start:0x027cd824 end:0x027cd84c
+
+src/arm7/sdk/wl/wifi_cmd_report_rate_mode.c:
+    complete
+    .text       start:0x027cd84c end:0x027cd874
+
+src/arm7/sdk/wl/wifi_cmd_report_role.c:
+    complete
+    .text       start:0x027cd874 end:0x027cd89c
+
+src/arm7/sdk/wl/wifi_cmd_report_channel_info.c:
+    complete
+    .text       start:0x027cd89c end:0x027cd8d4
+
+src/arm7/sdk/wl/wifi_cmd_report_retry_limit.c:
+    complete
+    .text       start:0x027cd8d4 end:0x027cd8fc
+
+src/arm7/sdk/wl/wifi_cmd_report_own_mac.c:
+    complete
+    .text       start:0x027cd8fc end:0x027cd934
+
+src/arm7/sdk/wl/wifi_cmd_report_all_settings.c:
+    complete
+    .text       start:0x027cd934 end:0x027cda6c
+
+src/arm7/sdk/wl/func_arm7_027cda6c.c:
+    complete
+    .text       start:0x027cda6c end:0x027cdadc
+
+src/arm7/sdk/wl/func_arm7_027cdadc.c:
+    complete
+    .text       start:0x027cdadc end:0x027cdb28
+
+src/arm7/sdk/wl/func_arm7_027cdb28.c:
+    complete
+    .text       start:0x027cdb28 end:0x027cdb6c
+
+src/arm7/sdk/wl/func_arm7_027cdb6c.c:
+    complete
+    .text       start:0x027cdb6c end:0x027cdbb0
+
+src/arm7/sdk/wl/func_arm7_027cdbb0.c:
+    complete
+    .text       start:0x027cdbb0 end:0x027cdbd0
+
+src/arm7/sdk/wl/func_arm7_027cdbd0.c:
+    complete
+    .text       start:0x027cdbd0 end:0x027cdbe8
+
+src/arm7/sdk/wl/func_arm7_027cdbe8.c:
+    complete
+    .text       start:0x027cdbe8 end:0x027cdc30
+
+src/arm7/sdk/wl/func_arm7_027cdc30.c:
+    complete
+    .text       start:0x027cdc30 end:0x027cdc78
+
+src/arm7/sdk/wl/func_arm7_027cdc78.c:
+    complete
+    .text       start:0x027cdc78 end:0x027cdcc0
+
+src/arm7/sdk/wl/wifi_cmd_set_station_capacity.c:
+    complete
+    .text       start:0x027cdcc0 end:0x027cdd18
+
+src/arm7/sdk/wl/func_arm7_027cdd18.c:
+    complete
+    .text       start:0x027cdd18 end:0x027cde24
+
+src/arm7/sdk/wl/func_arm7_027cde24.c:
+    complete
+    .text       start:0x027cde24 end:0x027cde44
+
+src/arm7/sdk/wl/func_arm7_027cde44.c:
+    complete
+    .text       start:0x027cde44 end:0x027cde5c
+
+src/arm7/sdk/wl/func_arm7_027cde5c.c:
+    complete
+    .text       start:0x027cde5c end:0x027cde74
+
+src/arm7/sdk/wl/func_arm7_027cde74.c:
+    complete
+    .text       start:0x027cde74 end:0x027cde8c
+
+src/arm7/sdk/wl/func_arm7_027cde8c.c:
+    complete
+    .text       start:0x027cde8c end:0x027cdea8
+
+src/arm7/sdk/wl/func_arm7_027cdea8.c:
+    complete
+    .text       start:0x027cdea8 end:0x027cdec0
+
+src/arm7/sdk/wl/func_arm7_027cdec0.c:
+    complete
+    .text       start:0x027cdec0 end:0x027cded8
+
+src/arm7/sdk/wl/func_arm7_027cded8.c:
+    complete
+    .text       start:0x027cded8 end:0x027cdf20
+
+src/arm7/sdk/wl/func_arm7_027cdf20.c:
+    complete
+    .text       start:0x027cdf20 end:0x027cdf38
+
+src/arm7/sdk/wl/func_arm7_027cdf38.c:
+    complete
+    .text       start:0x027cdf38 end:0x027cdf50
+
+src/arm7/sdk/wl/func_arm7_027cdf50.c:
+    complete
+    .text       start:0x027cdf50 end:0x027cdf68
+
+src/arm7/sdk/wl/func_arm7_027cdf68.c:
+    complete
+    .text       start:0x027cdf68 end:0x027cdf80
+
+src/arm7/sdk/wl/func_arm7_027cdf80.c:
+    complete
+    .text       start:0x027cdf80 end:0x027cdfdc
+
+src/arm7/sdk/wl/func_arm7_027cdfdc.c:
+    complete
+    .text       start:0x027cdfdc end:0x027ce024
+
+src/arm7/sdk/wl/func_arm7_027ce024.c:
+    complete
+    .text       start:0x027ce024 end:0x027ce03c
+
+src/arm7/sdk/wl/func_arm7_027ce03c.c:
+    complete
+    .text       start:0x027ce03c end:0x027ce084
+
+src/arm7/sdk/wl/wifi_cmd_apply_all_settings.c:
+    complete
+    .text       start:0x027ce084 end:0x027ce178
+
+src/arm7/sdk/wl/wifi_test_resend_or_halt.c:
+    complete
+    .text       start:0x027ce178 end:0x027ce220
+
+src/arm7/sdk/wl/wifi_test_send_pattern_frames.c:
+    complete
+    .text       start:0x027ce220 end:0x027ce370
+
+src/arm7/sdk/wl/wifi_cmd_run_radio_test.c:
+    complete
+    .text       start:0x027ce370 end:0x027ce5f8
+
+src/arm7/sdk/wl/wifi_cmd_report_mode.c:
+    complete
+    .text       start:0x027ce5f8 end:0x027ce620
+
+src/arm7/sdk/wl/wifi_cmd_report_statistics.c:
+    complete
+    .text       start:0x027ce620 end:0x027ce678
+
+src/arm7/sdk/wl/wifi_cmd_report_firmware_info.c:
+    complete
+    .text       start:0x027ce678 end:0x027ce6e4
+
+src/arm7/sdk/wl/wifi_cmd_zero_statistics.c:
+    complete
+    .text       start:0x027ce6e4 end:0x027ce728
+
+src/arm7/sdk/wl/wifi_cmd_reset_driver.c:
+    complete
+    .text       start:0x027ce728 end:0x027ce76c
+
+src/arm7/sdk/wl/wifi_cmd_go_ready_mode.c:
+    complete
+    .text       start:0x027ce76c end:0x027ce7cc
+
+src/arm7/sdk/wl/wifi_cmd_go_idle_mode.c:
+    complete
+    .text       start:0x027ce7cc end:0x027ce830
+
+src/arm7/sdk/wl/wifi_cmd_power_down_mode.c:
+    complete
+    .text       start:0x027ce830 end:0x027ce87c
+
+src/arm7/sdk/wl/wifi_host_return_sent_frame.c:
+    complete
+    .text       start:0x027ce87c end:0x027ce8b4
+
+src/arm7/sdk/wl/wifi_cmd_reset_transmit_parts.c:
+    complete
+    .text       start:0x027ce8b4 end:0x027ce900
+
+src/arm7/sdk/wl/wifi_cmd_send_host_frame.c:
+    complete
+    .text       start:0x027ce900 end:0x027ce964
+
+src/arm7/sdk/wl/wifi_cmd_start_mp_poll.c:
+    complete
+    .text       start:0x027ce964 end:0x027cee38
+
+src/arm7/sdk/wl/wifi_cmd_arm_mp_reply.c:
+    complete
+    .text       start:0x027cee38 end:0x027cefb0
+    .data       start:0x027d6688 end:0x027d6690
+
+src/arm7/sdk/wl/wifi_tx_enqueue_host_data.c:
+    complete
+    .text       start:0x027cefb0 end:0x027cf190
+
+src/arm7/sdk/wl/wifi_frame_put_game_info_element.c:
+    complete
+    .text       start:0x027cf190 end:0x027cf2b4
+
+src/arm7/sdk/wl/wifi_frame_put_channel_element.c:
+    complete
+    .text       start:0x027cf2b4 end:0x027cf2fc
+
+src/arm7/sdk/wl/wifi_frame_put_rates_element.c:
+    complete
+    .text       start:0x027cf2fc end:0x027cf3b4
+
+src/arm7/sdk/wl/wifi_frame_put_ssid_element.c:
+    complete
+    .text       start:0x027cf3b4 end:0x027cf428
+
+src/arm7/sdk/wl/wifi_tx_fill_header.c:
+    complete
+    .text       start:0x027cf428 end:0x027cf484
+
+src/arm7/sdk/wl/wifi_tx_build_ps_poll.c:
+    complete
+    .text       start:0x027cf484 end:0x027cf4d8
+
+src/arm7/sdk/wl/wifi_frame_new_deauthentication.c:
+    complete
+    .text       start:0x027cf4d8 end:0x027cf55c
+
+src/arm7/sdk/wl/wifi_frame_new_authentication.c:
+    complete
+    .text       start:0x027cf55c end:0x027cf610
+
+src/arm7/sdk/wl/wifi_frame_new_probe_answer.c:
+    complete
+    .text       start:0x027cf610 end:0x027cf6e0
+
+src/arm7/sdk/wl/wifi_frame_new_probe_ask.c:
+    complete
+    .text       start:0x027cf6e0 end:0x027cf770
+
+src/arm7/sdk/wl/wifi_frame_new_reassoc_answer.c:
+    complete
+    .text       start:0x027cf770 end:0x027cf8dc
+
+src/arm7/sdk/wl/wifi_frame_new_assoc_answer.c:
+    complete
+    .text       start:0x027cf8dc end:0x027cfa54
+
+src/arm7/sdk/wl/wifi_frame_new_reassoc_ask.c:
+    complete
+    .text       start:0x027cfa54 end:0x027cfb0c
+
+src/arm7/sdk/wl/wifi_frame_new_assoc_ask.c:
+    complete
+    .text       start:0x027cfb0c end:0x027cfbb8
+
+src/arm7/sdk/wl/wifi_frame_new_disassociation.c:
+    complete
+    .text       start:0x027cfbb8 end:0x027cfc3c
+
+src/arm7/sdk/wl/wifi_beacon_copy_game_info.c:
+    complete
+    .text       start:0x027cfc3c end:0x027cfd48
+
+src/arm7/sdk/wl/wifi_beacon_build.c:
+    complete
+    .text       start:0x027cfd48 end:0x027d00b4
+
+src/arm7/sdk/wl/func_arm7_027d00b4.c:
+    complete
+    .text       start:0x027d00b4 end:0x027d00dc
+
+src/arm7/sdk/wl/wifi_beacon_enable.c:
+    complete
+    .text       start:0x027d00dc end:0x027d0128
+
+src/arm7/sdk/wl/wifi_tx_fire_ps_poll.c:
+    complete
+    .text       start:0x027d0128 end:0x027d01c4
+
+src/arm7/sdk/wl/wifi_tx_enqueue_mgmt.c:
+    complete
+    .text       start:0x027d01c4 end:0x027d0240
+
+src/arm7/sdk/wl/wifi_tx_drain_queue.c:
+    complete
+    .text       start:0x027d0240 end:0x027d02d8
+
+src/arm7/sdk/wl/wifi_tx_drain_every_queue.c:
+    complete
+    .text       start:0x027d02d8 end:0x027d03c0
+
+src/arm7/sdk/wl/wifi_tx_drop_frames_to_mac.c:
+    complete
+    .text       start:0x027d03c0 end:0x027d0424
+
+src/arm7/sdk/wl/wifi_tx_drop_station_frames.c:
+    complete
+    .text       start:0x027d0424 end:0x027d0500
+
+src/arm7/sdk/wl/wifi_tx_halt_slot.c:
+    complete
+    .text       start:0x027d0500 end:0x027d0590
+
+src/arm7/sdk/wl/wifi_tx_report_slot_result.c:
+    complete
+    .text       start:0x027d0590 end:0x027d0600
+
+src/arm7/sdk/wl/wifi_tx_abort_data_slot.c:
+    complete
+    .text       start:0x027d0600 end:0x027d06b0
+
+src/arm7/sdk/wl/wifi_tx_abort_cmd_slot.c:
+    complete
+    .text       start:0x027d06b0 end:0x027d0708
+
+src/arm7/sdk/wl/wifi_tx_abort_reply_slots.c:
+    complete
+    .text       start:0x027d0708 end:0x027d074c
+
+src/arm7/sdk/wl/wifi_tx_tally_sent_frame.c:
+    complete
+    .text       start:0x027d074c end:0x027d0798
+
+src/arm7/sdk/wl/wifi_tx_group_slot_done.c:
+    complete
+    .text       start:0x027d0798 end:0x027d08b8
+
+src/arm7/sdk/wl/wifi_tx_loc3_slot_done.c:
+    complete
+    .text       start:0x027d08b8 end:0x027d0924
+
+src/arm7/sdk/wl/wifi_tx_mgmt_slot_done.c:
+    complete
+    .text       start:0x027d0924 end:0x027d0d58
+
+src/arm7/sdk/wl/wifi_tx_data_slot_done.c:
+    complete
+    .text       start:0x027d0d58 end:0x027d0ee8
+
+src/arm7/sdk/wl/wifi_tx_place_frame_in_ram.c:
+    complete
+    .text       start:0x027d0ee8 end:0x027d1034
+
+src/arm7/sdk/wl/wifi_tx_start_next_groupcast.c:
+    complete
+    .text       start:0x027d1034 end:0x027d10f4
+
+src/arm7/sdk/wl/wifi_tx_start_next_of_queue.c:
+    complete
+    .text       start:0x027d10f4 end:0x027d1324
+
+src/arm7/sdk/wl/wifi_task_age_reassembly.c:
+    complete
+    .text       start:0x027d1324 end:0x027d139c
+
+src/arm7/sdk/wl/wifi_rx_append_fragment.c:
+    complete
+    .text       start:0x027d139c end:0x027d15dc
+
+src/arm7/sdk/wl/wifi_rx_begin_reassembly.c:
+    complete
+    .text       start:0x027d15dc end:0x027d182c
+
+src/arm7/sdk/wl/wifi_task_sort_data_frame.c:
+    complete
+    .text       start:0x027d182c end:0x027d1948
+
+src/arm7/sdk/wl/wifi_auth_verify_challenge_reply.c:
+    complete
+    .text       start:0x027d1948 end:0x027d19d0
+
+src/arm7/sdk/wl/wifi_auth_fill_challenge.c:
+    complete
+    .text       start:0x027d19d0 end:0x027d1a44
+
+src/arm7/sdk/wl/wifi_task_route_mgmt_frame.c:
+    complete
+    .text       start:0x027d1a44 end:0x027d1d84
+
+src/arm7/sdk/wl/wifi_rx_scan_elements.c:
+    complete
+    .text       start:0x027d1d84 end:0x027d2090
+
+src/arm7/sdk/wl/func_arm7_027d2090.c:
+    complete
+    .text       start:0x027d2090 end:0x027d2094
+
+src/arm7/sdk/wl/wifi_parent_serve_ps_poll.c:
+    complete
+    .text       start:0x027d2094 end:0x027d20fc
+
+src/arm7/sdk/wl/wifi_rx_handle_deauth_frame.c:
+    complete
+    .text       start:0x027d20fc end:0x027d21b8
+
+src/arm7/sdk/wl/wifi_rx_handle_auth_frame.c:
+    complete
+    .text       start:0x027d21b8 end:0x027d26c4
+
+src/arm7/sdk/wl/wifi_scan_record_heard_network.c:
+    complete
+    .text       start:0x027d26c4 end:0x027d2a04
+    .data       start:0x027d6690 end:0x027d68c4
+
+src/arm7/sdk/wl/wifi_parent_answer_probe.c:
+    complete
+    .text       start:0x027d2a04 end:0x027d2aac
+
+src/arm7/sdk/wl/wifi_child_take_reassoc_answer.c:
+    complete
+    .text       start:0x027d2aac end:0x027d2bd8
+
+src/arm7/sdk/wl/wifi_parent_answer_reassoc_ask.c:
+    complete
+    .text       start:0x027d2bd8 end:0x027d2d4c
+
+src/arm7/sdk/wl/wifi_child_take_assoc_answer.c:
+    complete
+    .text       start:0x027d2d4c end:0x027d2e70
+
+src/arm7/sdk/wl/wifi_parent_answer_assoc_ask.c:
+    complete
+    .text       start:0x027d2e70 end:0x027d3014
+
+src/arm7/sdk/wl/wifi_rx_handle_disassoc_frame.c:
+    complete
+    .text       start:0x027d3014 end:0x027d3104
+
+src/arm7/sdk/wl/wifi_rx_handle_beacon_frame.c:
+    complete
+    .text       start:0x027d3104 end:0x027d37f8
+
+src/arm7/sdk/wl/wifi_child_forward_mp_ack.c:
+    complete
+    .text       start:0x027d37f8 end:0x027d38dc
+
+src/arm7/sdk/wl/wifi_parent_store_mp_reply.c:
+    complete
+    .text       start:0x027d38dc end:0x027d3a70
+
+src/arm7/sdk/wl/wifi_child_forward_mp_poll.c:
+    complete
+    .text       start:0x027d3a70 end:0x027d3c28
+
+src/arm7/sdk/wl/wifi_task_deliver_data.c:
+    complete
+    .text       start:0x027d3c28 end:0x027d3f04
+
+src/arm7/sdk/wl/wifi_task_age_networks.c:
+    complete
+    .text       start:0x027d3f04 end:0x027d3f54
+
+src/arm7/sdk/wl/wifi_scan_forget_networks.c:
+    complete
+    .text       start:0x027d3f54 end:0x027d3f8c
+
+src/arm7/sdk/wl/wifi_scan_remember_network.c:
+    complete
+    .text       start:0x027d3f8c end:0x027d40e8
+
+src/arm7/sdk/wl/wifi_flash_fetch_radio_block.c:
+    complete
+    .text       start:0x027d40e8 end:0x027d41dc
+
+src/arm7/sdk/wl/wifi_flash_read_locked.c:
+    complete
+    .text       start:0x027d41dc end:0x027d422c
+
+src/arm7/sdk/wl/wifi_flash_read_radio_bytes.c:
+    complete
+    .text       start:0x027d422c end:0x027d428c
+
+src/arm7/sdk/wl/wifi_flash_await_idle.c:
+    complete
+    .text       start:0x027d428c end:0x027d42cc
+
+src/arm7/sdk/wl/wifi_flash_validate_radio_block.c:
+    complete
+    .text       start:0x027d42cc end:0x027d4378
+
+src/arm7/sdk/spi/nvram_is_write_enabled.c:
+    complete
+    .text       start:0x027d4378 end:0x027d43b0
+
+src/arm7/sdk/spi/nvram_is_idle.c:
+    complete
+    .text       start:0x027d43b0 end:0x027d43dc
+
+src/arm7/sdk/spi/nvram_execute_process.c:
+    complete
+    .text       start:0x027d43dc end:0x027d46b8
+
+src/arm7/sdk/spi/nvram_analyze_command.c:
+    complete
+    .text       start:0x027d46b8 end:0x027d485c
+    .bss        start:0x027d818c end:0x027d81ac
+
+src/arm7/sdk/spi/nvram_init.c:
+    complete
+    .text       start:0x027d485c end:0x027d4884
+
+src/arm7/sdk/spi/nvram_software_reset.c:
+    complete
+    .text       start:0x027d4884 end:0x027d48c4
+
+src/arm7/sdk/spi/nvram_read_id.c:
+    complete
+    .text       start:0x027d48c4 end:0x027d4960
+
+src/arm7/sdk/spi/nvram_chip_erase.c:
+    complete
+    .text       start:0x027d4960 end:0x027d49a0
+
+src/arm7/sdk/spi/nvram_release_power_down.c:
+    complete
+    .text       start:0x027d49a0 end:0x027d49e0
+
+src/arm7/sdk/spi/nvram_deep_power_down.c:
+    complete
+    .text       start:0x027d49e0 end:0x027d4a20
+
+src/arm7/sdk/spi/nvram_erase_sector.c:
+    complete
+    .text       start:0x027d4a20 end:0x027d4ae4
+
+src/arm7/sdk/spi/nvram_erase_page.c:
+    complete
+    .text       start:0x027d4ae4 end:0x027d4ba8
+
+src/arm7/sdk/spi/nvram_program_page.c:
+    complete
+    .text       start:0x027d4ba8 end:0x027d4cd4
+
+src/arm7/sdk/spi/nvram_write_page.c:
+    complete
+    .text       start:0x027d4cd4 end:0x027d4e00
+
+src/arm7/sdk/spi/nvram_fast_read.c:
+    complete
+    .text       start:0x027d4e00 end:0x027d4f3c
+
+src/arm7/sdk/spi/nvram_read.c:
+    complete
+    .text       start:0x027d4f3c end:0x027d505c
+
+src/arm7/sdk/spi/nvram_read_status.c:
+    complete
+    .text       start:0x027d505c end:0x027d50d0
+
+src/arm7/sdk/spi/nvram_write_disable.c:
+    complete
+    .text       start:0x027d50d0 end:0x027d5110
+
+src/arm7/sdk/spi/nvram_write_enable.c:
+    complete
+    .text       start:0x027d5110 end:0x027d5150
+
+src/arm7/sdk/rtc/func_arm7_027d5150.c:
+    complete
+    .text       start:0x027d5150 end:0x027d51c8
+
+src/arm7/sdk/rtc/func_arm7_027d51c8.c:
+    complete
+    .text       start:0x027d51c8 end:0x027d5244
+
+src/arm7/sdk/rtc/func_arm7_027d5244.c:
+    complete
+    .text       start:0x027d5244 end:0x027d5364
+
+src/arm7/sdk/rtc/func_arm7_027d5364.c:
+    complete
+    .text       start:0x027d5364 end:0x027d53f4
+
+src/arm7/sdk/rtc/clock_serve_arm9_requests.c:
+    complete
+    .text       start:0x027d53f4 end:0x027d58a8
+
+src/arm7/sdk/rtc/func_arm7_027d58a8.c:
+    complete
+    .text       start:0x027d58a8 end:0x027d58e8
+
+src/arm7/sdk/rtc/func_arm7_027d58e8.c:
+    complete
+    .text       start:0x027d58e8 end:0x027d5a24
+
+src/arm7/sdk/rtc/func_arm7_027d5a24.c:
+    complete
+    .text       start:0x027d5a24 end:0x027d5b18
+    .bss        start:0x027d81ac end:0x027d84fc
+
+src/arm7/sdk/rtc/func_arm7_027d5b18.c:
+    complete
+    .text       start:0x027d5b18 end:0x027d5b7c
+
+src/arm7/sdk/rtc/func_arm7_027d5b7c.c:
+    complete
+    .text       start:0x027d5b7c end:0x027d5c94
+
+src/arm7/sdk/rtc/func_arm7_027d5c94.c:
+    complete
+    .text       start:0x027d5c94 end:0x027d5dbc
+
+src/arm7/sdk/rtc/func_arm7_027d5dbc.c:
+    complete
+    .text       start:0x027d5dbc end:0x027d5de8
+
+src/arm7/sdk/rtc/func_arm7_027d5de8.c:
+    complete
+    .text       start:0x027d5de8 end:0x027d5e14
+
+src/arm7/sdk/rtc/func_arm7_027d5e14.c:
+    complete
+    .text       start:0x027d5e14 end:0x027d5e40
+
+src/arm7/sdk/rtc/func_arm7_027d5e40.c:
+    complete
+    .text       start:0x027d5e40 end:0x027d5e6c
+
+src/arm7/sdk/rtc/func_arm7_027d5e6c.c:
+    complete
+    .text       start:0x027d5e6c end:0x027d5e98
+
+src/arm7/sdk/rtc/func_arm7_027d5e98.c:
+    complete
+    .text       start:0x027d5e98 end:0x027d5ec4
+
+src/arm7/sdk/rtc/func_arm7_027d5ec4.c:
+    complete
+    .text       start:0x027d5ec4 end:0x027d5ef0
+
+src/arm7/sdk/rtc/func_arm7_027d5ef0.c:
+    complete
+    .text       start:0x027d5ef0 end:0x027d5f1c
+
+src/arm7/sdk/rtc/func_arm7_027d5f1c.c:
+    complete
+    .text       start:0x027d5f1c end:0x027d5f68
+
+src/arm7/sdk/rtc/func_arm7_027d5f68.c:
+    complete
+    .text       start:0x027d5f68 end:0x027d5fb4
+
+src/arm7/sdk/rtc/func_arm7_027d5fb4.c:
+    complete
+    .text       start:0x027d5fb4 end:0x027d6004
+
+src/arm7/sdk/rtc/func_arm7_027d6004.c:
+    complete
+    .text       start:0x027d6004 end:0x027d6054
+
+src/arm7/sdk/rtc/func_arm7_027d6054.c:
+    complete
+    .text       start:0x027d6054 end:0x027d60a8
+
+src/arm7/sdk/rtc/func_arm7_027d60a8.c:
+    complete
+    .text       start:0x027d60a8 end:0x027d60fc
+
+src/arm7/sdk/rtc/func_arm7_027d60fc.c:
+    complete
+    .text       start:0x027d60fc end:0x027d6128
+
+src/arm7/sdk/rtc/func_arm7_027d6128.c:
+    complete
+    .text       start:0x027d6128 end:0x027d6154
+
+src/arm7/sdk/rtc/func_arm7_027d6154.c:
+    complete
+    .text       start:0x027d6154 end:0x027d6180
+
+src/arm7/sdk/rtc/func_arm7_027d6180.c:
+    complete
+    .text       start:0x027d6180 end:0x027d61ac
+
+src/arm7/sdk/rtc/func_arm7_027d61ac.c:
+    complete
+    .text       start:0x027d61ac end:0x027d61d8
+
+src/arm7/sdk/rtc/func_arm7_027d61d8.c:
+    complete
+    .text       start:0x027d61d8 end:0x027d6204
+
+src/arm7/sdk/rtc/func_arm7_027d6204.c:
+    complete
+    .text       start:0x027d6204 end:0x027d6304
+
+src/arm7/sdk/rtc/func_arm7_027d6304.c:
+    complete
+    .text       start:0x027d6304 end:0x027d6344
+
+src/arm7/sdk/rtc/func_arm7_027d6344.c:
+    complete
+    .text       start:0x027d6344 end:0x027d6384
+
+src/arm7/sdk/rtc/func_arm7_027d6384.c:
+    complete
+    .text       start:0x027d6384 end:0x027d63b8
+
+src/arm7/sdk/rtc/func_arm7_027d63b8.c:
+    complete
+    .text       start:0x027d63b8 end:0x027d6428
+
+src/arm7/sdk/rtc/func_arm7_027d6428.c:
+    complete
+    .text       start:0x027d6428 end:0x027d64b8
+
+src/arm7/sdk/rtc/func_arm7_027d64b8.c:
+    complete
+    .text       start:0x027d64b8 end:0x027d6570
+
+src/arm7/sdk/os/vblank_intr_arm7.c:
+    complete
+    .text       start:0x037f8000 end:0x037f802c
+
+src/arm7/sdk/os/calc_crc16.c:
+    complete
+    .text       start:0x037f802c end:0x037f80ac
+
+src/arm7/sdk/os/user_settings_choose_copy.c:
+    complete
+    .text       start:0x037f80ac end:0x037f816c
+
+src/arm7/sdk/os/user_settings_load_from_flash.c:
+    complete
+    .text       start:0x037f816c end:0x037f82e0
+
+src/arm7/sdk/os/init_wram_heap.c:
+    complete
+    .text       start:0x037f82e0 end:0x037f838c
+
+src/arm7/sdk/os/arm7_main.c:
+    complete
+    .text       start:0x037f838c end:0x037f8444
+
+src/arm7/sdk/os/cpu_idle_until_irq_arm7.c:
+    complete
+    .text       start:0x037f8444 end:0x037f8450
+
+src/arm7/sdk/wl/wifi_task_thread_main.c:
+    complete
+    .text       start:0x037f8450 end:0x037f8510
+
+src/arm7/sdk/wl/wifi_task_schedule.c:
+    complete
+    .text       start:0x037f8510 end:0x037f85d0
+
+src/arm7/sdk/wl/wifi_task_pop_next.c:
+    complete
+    .text       start:0x037f85d0 end:0x037f8648
+
+src/arm7/sdk/wl/wifi_task_wait_for_host.c:
+    complete
+    .text       start:0x037f8648 end:0x037f868c
+
+src/arm7/sdk/wl/wifi_host_take_inbox_buffer.c:
+    complete
+    .text       start:0x037f868c end:0x037f86cc
+
+src/arm7/sdk/wl/wifi_buf_list_push_tail.c:
+    complete
+    .text       start:0x037f86cc end:0x037f8744
+
+src/arm7/sdk/wl/wifi_buf_list_unlink.c:
+    complete
+    .text       start:0x037f8744 end:0x037f8828
+
+src/arm7/sdk/wl/wifi_buffer_new.c:
+    complete
+    .text       start:0x037f8828 end:0x037f88d0
+
+src/arm7/sdk/wl/wifi_buffer_release.c:
+    complete
+    .text       start:0x037f88d0 end:0x037f8954
+
+src/arm7/sdk/wl/wifi_buffer_transfer.c:
+    complete
+    .text       start:0x037f8954 end:0x037f89c8
+
+src/arm7/sdk/wl/wifi_buf_list_push_tail_if_loose.c:
+    complete
+    .text       start:0x037f89c8 end:0x037f8a5c
+
+src/arm7/sdk/wl/func_arm7_037f8a5c.c:
+    complete
+    .text       start:0x037f8a5c end:0x037f8a64
+
+src/arm7/sdk/wl/wifi_task_dispatch_command.c:
+    complete
+    .text       start:0x037f8a64 end:0x037f8d74
+
+src/arm7/sdk/wl/wifi_buffer_give_to_host.c:
+    complete
+    .text       start:0x037f8d74 end:0x037f8e04
+
+src/arm7/sdk/wl/wifi_open_session.c:
+    complete
+    .text       start:0x037f8e04 end:0x037f92c8
+
+src/arm7/sdk/wl/wifi_close_session.c:
+    complete
+    .text       start:0x037f92c8 end:0x037f9380
+
+src/arm7/sdk/wl/wifi_switch_mode.c:
+    complete
+    .text       start:0x037f9380 end:0x037f941c
+
+src/arm7/sdk/wl/wifi_irq_dispatch.c:
+    complete
+    .text       start:0x037f941c end:0x037f9500
+
+src/arm7/sdk/wl/wifi_irq_before_beacon.c:
+    complete
+    .text       start:0x037f9500 end:0x037f958c
+
+src/arm7/sdk/wl/wifi_irq_beacon_sent.c:
+    complete
+    .text       start:0x037f958c end:0x037f9868
+
+src/arm7/sdk/wl/wifi_irq_after_beacon.c:
+    complete
+    .text       start:0x037f9868 end:0x037f98e4
+
+src/arm7/sdk/wl/wifi_irq_stats_half_full.c:
+    complete
+    .text       start:0x037f98e4 end:0x037f9920
+
+src/arm7/sdk/wl/wifi_irq_tx_error_counted.c:
+    complete
+    .text       start:0x037f9920 end:0x037f9a44
+
+src/arm7/sdk/wl/wifi_irq_rx_event_counted.c:
+    complete
+    .text       start:0x037f9a44 end:0x037f9c00
+
+src/arm7/sdk/wl/wifi_irq_tx_finished.c:
+    complete
+    .text       start:0x037f9c00 end:0x037f9e28
+
+src/arm7/sdk/wl/wifi_irq_rx_finished.c:
+    complete
+    .text       start:0x037f9e28 end:0x037fa0b4
+
+src/arm7/sdk/wl/wifi_irq_mp_command_done.c:
+    complete
+    .text       start:0x037fa0b4 end:0x037fa1bc
+
+src/arm7/sdk/wl/wifi_irq_tx_begun.c:
+    complete
+    .text       start:0x037fa1bc end:0x037fa270
+
+src/arm7/sdk/wl/wifi_irq_rx_begun.c:
+    complete
+    .text       start:0x037fa270 end:0x037fa4cc
+
+src/arm7/sdk/wl/wifi_tx_pause_data_slots.c:
+    complete
+    .text       start:0x037fa4cc end:0x037fa554
+
+src/arm7/sdk/wl/wifi_mp_reply_wait_expired.c:
+    complete
+    .text       start:0x037fa554 end:0x037fa5c0
+
+src/arm7/sdk/wl/wifi_rx_fold_ring_pointer.c:
+    complete
+    .text       start:0x037fa5c0 end:0x037fa5e8
+
+src/arm7/sdk/wl/wifi_mp_free_sent_reply_slot.c:
+    complete
+    .text       start:0x037fa5e8 end:0x037fa62c
+
+src/arm7/sdk/wl/wifi_task_refresh_beacon.c:
+    complete
+    .text       start:0x037fa62c end:0x037fa680
+
+src/arm7/sdk/wl/wifi_task_collect_tx_results.c:
+    complete
+    .text       start:0x037fa680 end:0x037fa880
+
+src/arm7/sdk/wl/wifi_task_drain_rx_ring.c:
+    complete
+    .text       start:0x037fa880 end:0x037fac44
+
+src/arm7/sdk/wl/wifi_task_finish_mp_poll.c:
+    complete
+    .text       start:0x037fac44 end:0x037fad28
+
+src/arm7/sdk/wl/wifi_task_resume_sending.c:
+    complete
+    .text       start:0x037fad28 end:0x037fade4
+
+src/arm7/sdk/wl/wifi_rx_take_from_ring.c:
+    complete
+    .text       start:0x037fade4 end:0x037fae58
+
+src/arm7/sdk/wl/wifi_tx_lay_out_slots.c:
+    complete
+    .text       start:0x037fae58 end:0x037fb204
+
+src/arm7/sdk/wl/wifi_rx_set_up_ring.c:
+    complete
+    .text       start:0x037fb204 end:0x037fb340
+
+src/arm7/sdk/os/irq_dispatch_lowest_pending_arm7.c:
+    complete
+    .text       start:0x037fb340 end:0x037fb394
+
+src/arm7/sdk/os/irq_wake_and_switch_on_exit_arm7.c:
+    complete
+    .text       start:0x037fb394 end:0x037fb4b0
+
+src/arm7/sdk/os/v_blank_irq_count_and_call_slot_arm7.c:
+    complete
+    .text       start:0x037fb4b0 end:0x037fb508
+
+src/arm7/sdk/os/timer3_irq_call_slot_handler_arm7.c:
+    complete
+    .text       start:0x037fb508 end:0x037fb518
+
+src/arm7/sdk/os/timer2_irq_call_slot_handler_arm7.c:
+    complete
+    .text       start:0x037fb518 end:0x037fb528
+
+src/arm7/sdk/os/timer1_irq_call_slot_handler_arm7.c:
+    complete
+    .text       start:0x037fb528 end:0x037fb538
+
+src/arm7/sdk/os/timer0_irq_call_slot_handler_arm7.c:
+    complete
+    .text       start:0x037fb538 end:0x037fb548
+
+src/arm7/sdk/os/dma3_irq_call_slot_handler_arm7.c:
+    complete
+    .text       start:0x037fb548 end:0x037fb558
+
+src/arm7/sdk/os/dma2_irq_call_slot_handler_arm7.c:
+    complete
+    .text       start:0x037fb558 end:0x037fb568
+
+src/arm7/sdk/os/dma1_irq_call_slot_handler_arm7.c:
+    complete
+    .text       start:0x037fb568 end:0x037fb578
+
+src/arm7/sdk/os/dma0_irq_call_slot_handler_arm7.c:
+    complete
+    .text       start:0x037fb578 end:0x037fb588
+
+src/arm7/sdk/os/irq_slot_call_and_clear_arm7.c:
+    complete
+    .text       start:0x037fb588 end:0x037fb61c
+    .rodata     start:0x0380773c end:0x03807740
+
+src/arm7/sdk/os/irq_ignore_unused_arm7.c:
+    complete
+    .text       start:0x037fb61c end:0x037fb620
+
+src/arm7/sdk/os/irq_ack_pending_arm7.c:
+    complete
+    .text       start:0x037fb620 end:0x037fb654
+
+src/arm7/sdk/os/irq_clear_enable_bits_arm7.c:
+    complete
+    .text       start:0x037fb654 end:0x037fb690
+
+src/arm7/sdk/os/irq_set_enable_bits_arm7.c:
+    complete
+    .text       start:0x037fb690 end:0x037fb6c8
+
+src/arm7/sdk/os/irq_replace_enable_bits_arm7.c:
+    complete
+    .text       start:0x037fb6c8 end:0x037fb6fc
+
+src/arm7/sdk/os/timer_install_irq_slot_arm7.c:
+    complete
+    .text       start:0x037fb6fc end:0x037fb748
+    .bss        start:0x038078a0 end:0x038078ec
+
+src/arm7/sdk/os/irq_install_handlers_arm7.c:
+    complete
+    .text       start:0x037fb748 end:0x037fb7f0
+    .bss        start:0x038078ec end:0x03807a78
+
+src/arm7/sdk/os/irq_reset_wake_mask_and_frames_arm7.c:
+    complete
+    .text       start:0x037fb7f0 end:0x037fb810
+
+src/arm7/sdk/os/os_unlock_cartridge_alias_arm7.c:
+    complete
+    .text       start:0x037fb810 end:0x037fb81c
+
+src/arm7/sdk/os/lock_id_allocate_arm7.c:
+    complete
+    .text       start:0x037fb81c end:0x037fb8b4
+
+src/arm7/sdk/os/lock_id_free_arm7.c:
+    complete
+    .text       start:0x037fb8b4 end:0x037fb8e4
+
+src/arm7/sdk/os/lock_word_pause_between_tries_arm7.c:
+    complete
+    .text       start:0x037fb8e4 end:0x037fb8f4
+
+src/arm7/sdk/os/lock_word_owner_id_arm7.c:
+    complete
+    .text       start:0x037fb8f4 end:0x037fb8fc
+
+src/arm7/sdk/os/slot_lock_on_release_noop_arm7.c:
+    complete
+    .text       start:0x037fb8fc end:0x037fb900
+
+src/arm7/sdk/os/slot_lock_on_acquire_noop_arm7.c:
+    complete
+    .text       start:0x037fb900 end:0x037fb904
+
+src/arm7/sdk/os/slot_lock_try_once_arm7.c:
+    complete
+    .text       start:0x037fb904 end:0x037fb924
+
+src/arm7/sdk/os/slot_lock_release_arm7.c:
+    complete
+    .text       start:0x037fb924 end:0x037fb944
+
+src/arm7/sdk/os/slot_lock_acquire_arm7.c:
+    complete
+    .text       start:0x037fb944 end:0x037fb964
+
+src/arm7/sdk/os/lock_word_swap_once_arm7.c:
+    complete
+    .text       start:0x037fb964 end:0x037fb9e8
+
+src/arm7/sdk/os/lock_word_clear_if_owner_arm7.c:
+    complete
+    .text       start:0x037fb9e8 end:0x037fba74
+
+src/arm7/sdk/os/lock_word_spin_acquire_arm7.c:
+    complete
+    .text       start:0x037fba74 end:0x037fbabc
+
+src/arm7/sdk/os/lock_id_handshake_and_free_ids_arm7.c:
+    complete
+    .text       start:0x037fbabc end:0x037fbb34
+
+src/arm7/sdk/os/func_arm7_037fbb34.c:
+    complete
+    .text       start:0x037fbb34 end:0x037fbb38
+
+src/arm7/sdk/os/thread_release_switching_arm7.c:
+    complete
+    .text       start:0x037fbb38 end:0x037fbb70
+
+src/arm7/sdk/os/thread_hold_switching_arm7.c:
+    complete
+    .text       start:0x037fbb70 end:0x037fbba8
+
+src/arm7/sdk/os/func_arm7_037fbba8.c:
+    complete
+    .text       start:0x037fbba8 end:0x037fbbdc
+
+src/arm7/sdk/os/thread_wake_after_nap_arm7.c:
+    complete
+    .text       start:0x037fbbdc end:0x037fbbe8
+
+src/arm7/sdk/os/thread_nap_milliseconds_arm7.c:
+    complete
+    .text       start:0x037fbbe8 end:0x037fbc48
+
+src/arm7/sdk/os/thread_reprioritize_arm7.c:
+    complete
+    .text       start:0x037fbc48 end:0x037fbcf8
+
+src/arm7/sdk/os/thread_switch_to_first_ready_arm7.c:
+    complete
+    .text       start:0x037fbcf8 end:0x037fbdcc
+
+src/arm7/sdk/os/thread_first_runnable_arm7.c:
+    complete
+    .text       start:0x037fbdcc end:0x037fbdf8
+
+src/arm7/sdk/os/thread_make_ready_arm7.c:
+    complete
+    .text       start:0x037fbdf8 end:0x037fbe2c
+
+src/arm7/sdk/os/thread_ready_all_waiters_arm7.c:
+    complete
+    .text       start:0x037fbe2c end:0x037fbe9c
+
+src/arm7/sdk/os/thread_wait_on_queue_arm7.c:
+    complete
+    .text       start:0x037fbe9c end:0x037fbf04
+
+src/arm7/sdk/os/thread_end_current_arm7.c:
+    complete
+    .text       start:0x037fbf04 end:0x037fbf60
+
+src/arm7/sdk/os/thread_spawn_arm7.c:
+    complete
+    .text       start:0x037fbf60 end:0x037fc060
+
+src/arm7/sdk/os/thread_set_up_table_once_arm7.c:
+    complete
+    .text       start:0x037fc060 end:0x037fc18c
+
+src/arm7/sdk/os/thread_unlink_arm7.c:
+    complete
+    .text       start:0x037fc18c end:0x037fc1d4
+
+src/arm7/sdk/os/thread_link_by_priority_arm7.c:
+    complete
+    .text       start:0x037fc1d4 end:0x037fc23c
+
+src/arm7/sdk/os/thread_first_free_id_arm7.c:
+    complete
+    .text       start:0x037fc23c end:0x037fc270
+
+src/arm7/sdk/os/context_prepare_for_entry_arm7.c:
+    complete
+    .text       start:0x037fc270 end:0x037fc2d4
+
+src/arm7/sdk/os/context_capture_arm7.c:
+    complete
+    .text       start:0x037fc2d4 end:0x037fc308
+
+src/arm7/sdk/os/context_resume_arm7.c:
+    complete
+    .text       start:0x037fc308 end:0x037fc334
+
+src/arm7/sdk/os/msg_queue_peek_oldest_arm7.c:
+    complete
+    .text       start:0x037fc334 end:0x037fc3ac
+
+src/arm7/sdk/os/msg_queue_pop_oldest_arm7.c:
+    complete
+    .text       start:0x037fc3ac end:0x037fc44c
+
+src/arm7/sdk/os/msg_queue_push_back_arm7.c:
+    complete
+    .text       start:0x037fc44c end:0x037fc4e0
+
+src/arm7/sdk/os/msg_queue_set_up_ring_arm7.c:
+    complete
+    .text       start:0x037fc4e0 end:0x037fc500
+
+src/arm7/sdk/os/mutex_pop_oldest_held_arm7.c:
+    complete
+    .text       start:0x037fc500 end:0x037fc528
+
+src/arm7/sdk/os/mutex_unlink_from_owner_arm7.c:
+    complete
+    .text       start:0x037fc528 end:0x037fc54c
+
+src/arm7/sdk/os/mutex_append_to_owner_arm7.c:
+    complete
+    .text       start:0x037fc54c end:0x037fc574
+
+src/arm7/sdk/os/osi_unlock_all_mutexes.c:
+    complete
+    .text       start:0x037fc574 end:0x037fc5b4
+
+src/arm7/sdk/os/mutex_release_arm7.c:
+    complete
+    .text       start:0x037fc5b4 end:0x037fc624
+
+src/arm7/sdk/os/mutex_take_arm7.c:
+    complete
+    .text       start:0x037fc624 end:0x037fc6b0
+
+src/arm7/sdk/os/mutex_clear_arm7.c:
+    complete
+    .text       start:0x037fc6b0 end:0x037fc6c4
+
+src/arm7/sdk/os/system_start_services_arm7.c:
+    complete
+    .text       start:0x037fc6c4 end:0x037fc6fc
+
+src/arm7/sdk/os/arena_set_low_end_arm7.c:
+    complete
+    .text       start:0x037fc6fc end:0x037fc710
+
+src/arm7/sdk/os/arena_set_high_end_arm7.c:
+    complete
+    .text       start:0x037fc710 end:0x037fc724
+
+src/arm7/sdk/os/arena_default_low_end_arm7.c:
+    complete
+    .text       start:0x037fc724 end:0x037fc77c
+
+src/arm7/sdk/os/arena_default_high_end_arm7.c:
+    complete
+    .text       start:0x037fc77c end:0x037fc7ec
+
+src/arm7/sdk/os/arena_low_end_arm7.c:
+    complete
+    .text       start:0x037fc7ec end:0x037fc800
+
+src/arm7/sdk/os/arena_high_end_arm7.c:
+    complete
+    .text       start:0x037fc800 end:0x037fc814
+
+src/arm7/sdk/os/arena_apply_defaults_arm7.c:
+    complete
+    .text       start:0x037fc814 end:0x037fc8b8
+
+src/arm7/sdk/os/heap_verify_and_count_free_arm7.c:
+    complete
+    .text       start:0x037fc8b8 end:0x037fca5c
+
+src/arm7/sdk/os/heap_carve_from_range_arm7.c:
+    complete
+    .text       start:0x037fca5c end:0x037fcb04
+
+src/arm7/sdk/os/heap_set_up_arena_table_arm7.c:
+    complete
+    .text       start:0x037fcb04 end:0x037fcbac
+
+src/arm7/sdk/os/heap_select_default_arm7.c:
+    complete
+    .text       start:0x037fcbac end:0x037fcbe8
+
+src/arm7/sdk/os/heap_return_block_arm7.c:
+    complete
+    .text       start:0x037fcbe8 end:0x037fcc5c
+
+src/arm7/sdk/os/heap_take_first_fit_arm7.c:
+    complete
+    .text       start:0x037fcc5c end:0x037fcd74
+
+src/arm7/sdk/os/heap_merge_into_free_list.c:
+    complete
+    .text       start:0x037fcd74 end:0x037fce28
+
+src/arm7/sdk/os/heap_unlink_block.c:
+    complete
+    .text       start:0x037fce28 end:0x037fce50
+
+src/arm7/sdk/os/heap_link_at_front.c:
+    complete
+    .text       start:0x037fce50 end:0x037fce6c
+
+src/arm7/sdk/os/timer_mark_in_use_arm7.c:
+    complete
+    .text       start:0x037fce6c end:0x037fce88
+
+src/arm7/sdk/os/tick_read64_arm7.c:
+    complete
+    .text       start:0x037fce88 end:0x037fcf38
+
+src/arm7/sdk/os/tick_on_timer0_overflow_arm7.c:
+    complete
+    .text       start:0x037fcf38 end:0x037fcfc0
+
+src/arm7/sdk/os/tick_is_running_arm7.c:
+    complete
+    .text       start:0x037fcfc0 end:0x037fcfd0
+
+src/arm7/sdk/os/tick_start_timer0_arm7.c:
+    complete
+    .text       start:0x037fcfd0 end:0x037fd064
+    .bss        start:0x03807a78 end:0x03807a8c
+
+src/arm7/sdk/os/alarm_on_timer1_irq_arm7.c:
+    complete
+    .text       start:0x037fd064 end:0x037fd074
+
+src/arm7/sdk/os/alarm_fire_due_and_rearm_arm7.c:
+    complete
+    .text       start:0x037fd074 end:0x037fd174
+
+src/arm7/sdk/os/alarm_withdraw_arm7.c:
+    complete
+    .text       start:0x037fd174 end:0x037fd204
+
+src/arm7/sdk/os/alarm_arm_repeating_arm7.c:
+    complete
+    .text       start:0x037fd204 end:0x037fd280
+
+src/arm7/sdk/os/alarm_arm_one_shot_arm7.c:
+    complete
+    .text       start:0x037fd280 end:0x037fd2f4
+
+src/arm7/sdk/os/alarm_queue_by_fire_time_arm7.c:
+    complete
+    .text       start:0x037fd2f4 end:0x037fd424
+
+src/arm7/sdk/os/alarm_clear_arm7.c:
+    complete
+    .text       start:0x037fd424 end:0x037fd434
+
+src/arm7/sdk/os/alarm_is_set_up_arm7.c:
+    complete
+    .text       start:0x037fd434 end:0x037fd444
+
+src/arm7/sdk/os/alarm_set_up_timer1_queue_arm7.c:
+    complete
+    .text       start:0x037fd444 end:0x037fd494
+    .bss        start:0x03807a8c end:0x03807a98
+
+src/arm7/sdk/os/alarm_start_timer1_for_due_arm7.c:
+    complete
+    .text       start:0x037fd494 end:0x037fd530
+
+src/arm7/sdk/os/func_arm7_037fd530.c:
+    complete
+    .text       start:0x037fd530 end:0x037fd57c
+
+src/arm7/sdk/os/line_alarm_classify_timing_arm7.c:
+    complete
+    .text       start:0x037fd57c end:0x037fd5cc
+
+src/arm7/sdk/os/line_alarm_on_vcount_irq_arm7.c:
+    complete
+    .text       start:0x037fd5cc end:0x037fd754
+
+src/arm7/sdk/os/line_alarm_withdraw_tagged_arm7.c:
+    complete
+    .text       start:0x037fd754 end:0x037fd7d0
+
+src/arm7/sdk/os/line_alarm_withdraw_arm7.c:
+    complete
+    .text       start:0x037fd7d0 end:0x037fd824
+
+src/arm7/sdk/os/line_alarm_assign_tag_arm7.c:
+    complete
+    .text       start:0x037fd824 end:0x037fd850
+
+src/arm7/sdk/os/line_alarm_program_vcount_irq_arm7.c:
+    complete
+    .text       start:0x037fd850 end:0x037fd8ac
+
+src/arm7/sdk/os/line_alarm_arm_every_frame_arm7.c:
+    complete
+    .text       start:0x037fd8ac end:0x037fd944
+
+src/arm7/sdk/os/line_alarm_arm_one_shot_arm7.c:
+    complete
+    .text       start:0x037fd944 end:0x037fd9dc
+
+src/arm7/sdk/os/line_alarm_clear_arm7.c:
+    complete
+    .text       start:0x037fd9dc end:0x037fd9f0
+
+src/arm7/sdk/os/line_alarm_unlink_arm7.c:
+    complete
+    .text       start:0x037fd9f0 end:0x037fda28
+
+src/arm7/sdk/os/line_alarm_push_tail_arm7.c:
+    complete
+    .text       start:0x037fda28 end:0x037fda6c
+
+src/arm7/sdk/os/line_alarm_queue_by_frame_line_arm7.c:
+    complete
+    .text       start:0x037fda6c end:0x037fdaf4
+
+src/arm7/sdk/os/line_alarm_is_set_up_arm7.c:
+    complete
+    .text       start:0x037fdaf4 end:0x037fdb04
+
+src/arm7/sdk/os/line_alarm_set_up_queue_arm7.c:
+    complete
+    .text       start:0x037fdb04 end:0x037fdb6c
+    .bss        start:0x03807a98 end:0x03807aac
+
+src/arm7/sdk/os/cpu_unmask_irq_arm7.c:
+    complete
+    .text       start:0x037fdb6c end:0x037fdb80
+
+src/arm7/sdk/os/cpu_mask_irq_arm7.c:
+    complete
+    .text       start:0x037fdb80 end:0x037fdb94
+
+src/arm7/sdk/os/cpu_restore_irq_bit_arm7.c:
+    complete
+    .text       start:0x037fdb94 end:0x037fdbac
+
+src/arm7/sdk/os/cpu_mask_irq_fiq_arm7.c:
+    complete
+    .text       start:0x037fdbac end:0x037fdbc0
+
+src/arm7/sdk/os/cpu_restore_irq_fiq_bits_arm7.c:
+    complete
+    .text       start:0x037fdbc0 end:0x037fdbd8
+
+src/arm7/sdk/os/cpu_current_mode_arm7.c:
+    complete
+    .text       start:0x037fdbd8 end:0x037fdbe4
+
+src/arm7/sdk/os/cpu_busy_wait_cycles_arm7.c:
+    complete
+    .text       start:0x037fdbe4 end:0x037fdc04
+
+src/arm7/sdk/os/cpu_delay_loop_arm7.c:
+    complete
+    .text       start:0x037fdc04 end:0x037fdc10
+
+src/arm7/sdk/os/cpu_halt_forever_arm7.c:
+    complete
+    .text       start:0x037fdc10 end:0x037fdc24
+
+src/arm7/sdk/os/reset_quiesce_and_restart_arm7.c:
+    complete
+    .text       start:0x037fdc24 end:0x037fdc78
+
+src/arm7/sdk/os/func_arm7_037fdc78.c:
+    complete
+    .text       start:0x037fdc78 end:0x037fdca8
+
+src/arm7/sdk/os/reset_on_os_tag_message_arm7.c:
+    complete
+    .text       start:0x037fdca8 end:0x037fdce4
+
+src/arm7/sdk/os/reset_was_requested_arm7.c:
+    complete
+    .text       start:0x037fdce4 end:0x037fdcf4
+
+src/arm7/sdk/os/reset_listen_for_request_arm7.c:
+    complete
+    .text       start:0x037fdcf4 end:0x037fdd34
+
+src/arm7/sdk/mi/dma_halt_channel_arm7.c:
+    complete
+    .text       start:0x037fdd34 end:0x037fddb8
+
+src/arm7/sdk/mi/dma_spin_until_channel_idle_arm7.c:
+    complete
+    .text       start:0x037fddb8 end:0x037fde28
+
+src/arm7/sdk/mi/mem_fill_halfwords_arm7.c:
+    complete
+    .text       start:0x037fde28 end:0x037fde40
+
+src/arm7/sdk/mi/mem_copy_halfwords_arm7.c:
+    complete
+    .text       start:0x037fde40 end:0x037fde5c
+
+src/arm7/sdk/mi/mem_fill_words_arm7.c:
+    complete
+    .text       start:0x037fde5c end:0x037fde70
+
+src/arm7/sdk/mi/mem_copy_words_arm7.c:
+    complete
+    .text       start:0x037fde70 end:0x037fde88
+
+src/arm7/sdk/mi/mem_fill_words_in_blocks_arm7.c:
+    complete
+    .text       start:0x037fde88 end:0x037fded4
+
+src/arm7/sdk/mi/mem_fill_bytes_arm7.c:
+    complete
+    .text       start:0x037fded4 end:0x037fdf68
+
+src/arm7/sdk/mi/mem_copy_bytes_arm7.c:
+    complete
+    .text       start:0x037fdf68 end:0x037fe098
+
+src/arm7/sdk/mi/atomic_exchange_word_arm7.c:
+    complete
+    .text       start:0x037fe098 end:0x037fe0a0
+
+src/arm7/sdk/pxi/fifo_set_up_arm7.c:
+    complete
+    .text       start:0x037fe0a0 end:0x037fe0ac
+
+src/arm7/sdk/pxi/fifo_dispatch_received_arm7.c:
+    complete
+    .text       start:0x037fe0ac end:0x037fe1cc
+
+src/arm7/sdk/pxi/fifo_push_word_arm7.c:
+    complete
+    .text       start:0x037fe1cc end:0x037fe270
+
+src/arm7/sdk/pxi/fifo_peer_has_handler_arm7.c:
+    complete
+    .text       start:0x037fe270 end:0x037fe298
+
+src/arm7/sdk/pxi/fifo_register_tag_handler_arm7.c:
+    complete
+    .text       start:0x037fe298 end:0x037fe304
+
+src/arm7/sdk/pxi/fifo_reset_and_handshake_arm7.c:
+    complete
+    .text       start:0x037fe304 end:0x037fe3e0
+
+src/arm7/sdk/pad/func_arm7_037fe3e0.c:
+    complete
+    .text       start:0x037fe3e0 end:0x037fe3fc
+
+src/arm7/sdk/pad/func_arm7_037fe3fc.c:
+    complete
+    .text       start:0x037fe3fc end:0x037fe41c
+
+src/arm7/sdk/pad/func_arm7_037fe41c.c:
+    complete
+    .text       start:0x037fe41c end:0x037fe45c
+
+src/arm7/sdk/pad/func_arm7_037fe45c.c:
+    complete
+    .text       start:0x037fe45c end:0x037fe4fc
+    .bss        start:0x03807b38 end:0x03807b68
+
+src/arm7/sdk/snd/snd_hw_set_output_control.c:
+    complete
+    .text       start:0x037fe4fc end:0x037fe534
+
+src/arm7/sdk/snd/func_arm7_037fe534.c:
+    complete
+    .text       start:0x037fe534 end:0x037fe544
+
+src/arm7/sdk/snd/snd_hw_enable.c:
+    complete
+    .text       start:0x037fe544 end:0x037fe58c
+
+src/arm7/sdk/snd/func_arm7_037fe58c.c:
+    complete
+    .text       start:0x037fe58c end:0x037fe598
+
+src/arm7/sdk/snd/snd_hw_disable.c:
+    complete
+    .text       start:0x037fe598 end:0x037fe5dc
+
+src/arm7/sdk/snd/func_arm7_037fe5dc.c:
+    complete
+    .text       start:0x037fe5dc end:0x037fe5e8
+
+src/arm7/sdk/snd/snd_hw_reset.c:
+    complete
+    .text       start:0x037fe5e8 end:0x037fe63c
+
+src/arm7/sdk/snd/func_arm7_037fe63c.c:
+    complete
+    .text       start:0x037fe63c end:0x037fe654
+
+src/arm7/sdk/snd/func_arm7_037fe654.c:
+    complete
+    .text       start:0x037fe654 end:0x037fe66c
+
+src/arm7/sdk/snd/snd_hw_scale_volume_for_pan.c:
+    complete
+    .text       start:0x037fe66c end:0x037fe6d8
+
+src/arm7/sdk/snd/snd_hw_set_pan_edge_attenuation.c:
+    complete
+    .text       start:0x037fe6d8 end:0x037fe73c
+
+src/arm7/sdk/snd/func_arm7_037fe73c.c:
+    complete
+    .text       start:0x037fe73c end:0x037fe74c
+
+src/arm7/sdk/snd/snd_hw_set_pan_override.c:
+    complete
+    .text       start:0x037fe74c end:0x037fe7b0
+    .data       start:0x038077b8 end:0x038077bc
+
+src/arm7/sdk/snd/snd_hw_is_channel_busy.c:
+    complete
+    .text       start:0x037fe7b0 end:0x037fe7cc
+
+src/arm7/sdk/snd/snd_hw_set_channel_pan.c:
+    complete
+    .text       start:0x037fe7cc end:0x037fe848
+    .bss        start:0x03807b68 end:0x03807b8c
+
+src/arm7/sdk/snd/func_arm7_037fe848.c:
+    complete
+    .text       start:0x037fe848 end:0x037fe860
+
+src/arm7/sdk/snd/snd_hw_set_channel_volume.c:
+    complete
+    .text       start:0x037fe860 end:0x037fe8e4
+
+src/arm7/sdk/snd/snd_hw_stop_channel.c:
+    complete
+    .text       start:0x037fe8e4 end:0x037fe910
+
+src/arm7/sdk/snd/snd_hw_setup_noise.c:
+    complete
+    .text       start:0x037fe910 end:0x037fe9c0
+
+src/arm7/sdk/snd/snd_hw_setup_psg.c:
+    complete
+    .text       start:0x037fe9c0 end:0x037fea78
+
+src/arm7/sdk/snd/snd_hw_setup_pcm.c:
+    complete
+    .text       start:0x037fea78 end:0x037feb48
+
+src/arm7/sdk/snd/snd_drv_next_random.c:
+    complete
+    .text       start:0x037feb48 end:0x037feb7c
+    .data       start:0x038077bc end:0x038077e4
+
+src/arm7/sdk/snd/snd_drv_sine_wave.c:
+    complete
+    .text       start:0x037feb7c end:0x037febe8
+
+src/arm7/sdk/snd/sound_decibel_to_hw_volume_arm7.c:
+    complete
+    .text       start:0x037febe8 end:0x037fec60
+
+src/arm7/sdk/snd/func_arm7_037fec60.c:
+    complete
+    .text       start:0x037fec60 end:0x037fec6c
+
+src/arm7/sdk/snd/sound_pitch_shift_timer_arm7.c:
+    complete
+    .text       start:0x037fec6c end:0x037fed94
+
+src/arm7/sdk/snd/func_arm7_037fed94.c:
+    complete
+    .text       start:0x037fed94 end:0x037feda0
+
+src/arm7/sdk/snd/snd_drv_thread.c:
+    complete
+    .text       start:0x037feda0 end:0x037fee20
+
+src/arm7/sdk/snd/snd_drv_on_interval_alarm.c:
+    complete
+    .text       start:0x037fee20 end:0x037fee6c
+
+src/arm7/sdk/snd/sndi_unlock_mutex.c:
+    complete
+    .text       start:0x037fee6c end:0x037fee70
+
+src/arm7/sdk/snd/sndi_lock_mutex.c:
+    complete
+    .text       start:0x037fee70 end:0x037fee74
+
+src/arm7/sdk/snd/snd_send_wakeup_message.c:
+    complete
+    .text       start:0x037fee74 end:0x037fee90
+
+src/arm7/sdk/snd/snd_wait_for_interval_timer.c:
+    complete
+    .text       start:0x037fee90 end:0x037feebc
+
+src/arm7/sdk/snd/snd_stop_interval_timer.c:
+    complete
+    .text       start:0x037feebc end:0x037feed0
+
+src/arm7/sdk/snd/snd_start_interval_timer.c:
+    complete
+    .text       start:0x037feed0 end:0x037fef28
+
+src/arm7/sdk/snd/snd_init_interval_timer.c:
+    complete
+    .text       start:0x037fef28 end:0x037fef60
+    .bss        start:0x03807b8c end:0x0380808c
+
+src/arm7/sdk/snd/snd_create_thread.c:
+    complete
+    .text       start:0x037fef60 end:0x037fefa8
+
+src/arm7/sdk/snd/sound_start_driver_arm7.c:
+    complete
+    .text       start:0x037fefa8 end:0x037fefe0
+
+src/arm7/sdk/snd/snd_is_capture_active.c:
+    complete
+    .text       start:0x037fefe0 end:0x037feff8
+
+src/arm7/sdk/snd/snd_setup_capture.c:
+    complete
+    .text       start:0x037feff8 end:0x037ff050
+
+src/arm7/sdk/snd/snd_ex_channel_update_lfo.c:
+    complete
+    .text       start:0x037ff050 end:0x037ff0ec
+
+src/arm7/sdk/snd/snd_ex_channel_update_sweep.c:
+    complete
+    .text       start:0x037ff0ec end:0x037ff15c
+
+src/arm7/sdk/snd/snd_ex_channel_compare_volume.c:
+    complete
+    .text       start:0x037ff15c end:0x037ff1bc
+
+src/arm7/sdk/snd/snd_ex_channel_start.c:
+    complete
+    .text       start:0x037ff1bc end:0x037ff208
+
+src/arm7/sdk/snd/snd_ex_channel_init.c:
+    complete
+    .text       start:0x037ff208 end:0x037ff2a0
+
+src/arm7/sdk/snd/snd_ex_channel_calc_decay_rate.c:
+    complete
+    .text       start:0x037ff2a0 end:0x037ff300
+
+src/arm7/sdk/snd/snd_lfo_get_value.c:
+    complete
+    .text       start:0x037ff300 end:0x037ff350
+
+src/arm7/sdk/snd/snd_lfo_update.c:
+    complete
+    .text       start:0x037ff350 end:0x037ff3b4
+
+src/arm7/sdk/snd/func_arm7_037ff3b4.c:
+    complete
+    .text       start:0x037ff3b4 end:0x037ff3c4
+
+src/arm7/sdk/snd/func_arm7_037ff3c4.c:
+    complete
+    .text       start:0x037ff3c4 end:0x037ff3e8
+
+src/arm7/sdk/snd/snd_ex_channel_invalidate_wave.c:
+    complete
+    .text       start:0x037ff3e8 end:0x037ff470
+
+src/arm7/sdk/snd/snd_ex_channel_get_locked_channels.c:
+    complete
+    .text       start:0x037ff470 end:0x037ff490
+
+src/arm7/sdk/snd/snd_ex_channel_unlock_channels.c:
+    complete
+    .text       start:0x037ff490 end:0x037ff4cc
+
+src/arm7/sdk/snd/snd_ex_channel_lock_channels.c:
+    complete
+    .text       start:0x037ff4cc end:0x037ff5c4
+
+src/arm7/sdk/snd/snd_ex_channel_stop_unlocked_channels.c:
+    complete
+    .text       start:0x037ff5c4 end:0x037ff68c
+
+src/arm7/sdk/snd/func_arm7_037ff68c.c:
+    complete
+    .text       start:0x037ff68c end:0x037ff6a0
+
+src/arm7/sdk/snd/snd_ex_channel_alloc.c:
+    complete
+    .text       start:0x037ff6a0 end:0x037ff7d8
+
+src/arm7/sdk/snd/func_arm7_037ff7d8.c:
+    complete
+    .text       start:0x037ff7d8 end:0x037ff7e8
+
+src/arm7/sdk/snd/func_arm7_037ff7e8.c:
+    complete
+    .text       start:0x037ff7e8 end:0x037ff7f4
+
+src/arm7/sdk/snd/func_arm7_037ff7f4.c:
+    complete
+    .text       start:0x037ff7f4 end:0x037ff810
+
+src/arm7/sdk/snd/func_arm7_037ff810.c:
+    complete
+    .text       start:0x037ff810 end:0x037ff818
+
+src/arm7/sdk/snd/func_arm7_037ff818.c:
+    complete
+    .text       start:0x037ff818 end:0x037ff834
+
+src/arm7/sdk/snd/snd_ex_channel_set_attack.c:
+    complete
+    .text       start:0x037ff834 end:0x037ff858
+
+src/arm7/sdk/snd/snd_ex_channel_update_envelope.c:
+    complete
+    .text       start:0x037ff858 end:0x037ff90c
+
+src/arm7/sdk/snd/snd_ex_channel_start_noise.c:
+    complete
+    .text       start:0x037ff90c end:0x037ff958
+
+src/arm7/sdk/snd/snd_ex_channel_start_psg.c:
+    complete
+    .text       start:0x037ff958 end:0x037ff9ac
+
+src/arm7/sdk/snd/snd_ex_channel_start_pcm.c:
+    complete
+    .text       start:0x037ff9ac end:0x037ff9e8
+
+src/arm7/sdk/snd/snd_ex_channel_main.c:
+    complete
+    .text       start:0x037ff9e8 end:0x037ffcf4
+
+src/arm7/sdk/snd/snd_exchannel_update.c:
+    complete
+    .text       start:0x037ffcf4 end:0x037ffee0
+
+src/arm7/sdk/snd/snd_exchannel_init_all.c:
+    complete
+    .text       start:0x037ffee0 end:0x037fff40
+
+src/arm7/sdk/snd/snd_track_alloc.c:
+    complete
+    .text       start:0x037fff40 end:0x037fff84
+
+src/arm7/sdk/snd/snd_player_get_variable_ptr.c:
+    complete
+    .text       start:0x037fff84 end:0x037fffc8
+
+src/arm7/sdk/snd/snd_player_step_tracks.c:
+    complete
+    .text       start:0x037fffc8 end:0x03800048
+
+src/arm7/sdk/snd/snd_track_step.c:
+    complete
+    .text       start:0x03800048 end:0x038009fc
+
+src/arm7/sdk/snd/snd_track_note_on.c:
+    complete
+    .text       start:0x038009fc end:0x03800c08
+
+src/arm7/sdk/snd/snd_player_update_channels.c:
+    complete
+    .text       start:0x03800c08 end:0x03800c4c
+
+src/arm7/sdk/snd/snd_track_update_channels.c:
+    complete
+    .text       start:0x03800c4c end:0x03800d8c
+
+src/arm7/sdk/snd/snd_track_channel_callback.c:
+    complete
+    .text       start:0x03800d8c end:0x03800df4
+
+src/arm7/sdk/snd/snd_player_stop.c:
+    complete
+    .text       start:0x03800df4 end:0x03800e30
+
+src/arm7/sdk/snd/snd_player_close_track.c:
+    complete
+    .text       start:0x03800e30 end:0x03800e84
+
+src/arm7/sdk/snd/snd_track_close.c:
+    complete
+    .text       start:0x03800e84 end:0x03800ea4
+
+src/arm7/sdk/snd/snd_player_get_track.c:
+    complete
+    .text       start:0x03800ea4 end:0x03800ed0
+
+src/arm7/sdk/snd/snd_player_advance.c:
+    complete
+    .text       start:0x03800ed0 end:0x03800f90
+
+src/arm7/sdk/snd/snd_track_free_channels.c:
+    complete
+    .text       start:0x03800f90 end:0x03800fcc
+
+src/arm7/sdk/snd/snd_track_release_channels.c:
+    complete
+    .text       start:0x03800fcc end:0x0380103c
+
+src/arm7/sdk/snd/snd_player_setup.c:
+    complete
+    .text       start:0x0380103c end:0x038010e4
+
+src/arm7/sdk/snd/snd_track_start.c:
+    complete
+    .text       start:0x038010e4 end:0x038010f8
+
+src/arm7/sdk/snd/snd_track_init.c:
+    complete
+    .text       start:0x038010f8 end:0x038011ec
+
+src/arm7/sdk/snd/snd_track_read_arg.c:
+    complete
+    .text       start:0x038011ec end:0x038012b4
+
+src/arm7/sdk/snd/snd_track_read_var_length.c:
+    complete
+    .text       start:0x038012b4 end:0x038012f4
+
+src/arm7/sdk/snd/snd_track_read_u24.c:
+    complete
+    .text       start:0x038012f4 end:0x03801354
+
+src/arm7/sdk/snd/snd_track_read_u16.c:
+    complete
+    .text       start:0x03801354 end:0x038013a4
+
+src/arm7/sdk/snd/snd_seq_read_byte.c:
+    complete
+    .text       start:0x038013a4 end:0x038013f4
+
+src/arm7/sdk/snd/snd_seq_fill_cache.c:
+    complete
+    .text       start:0x038013f4 end:0x03801430
+
+src/arm7/sdk/snd/snd_arm7_set_track_param.c:
+    complete
+    .text       start:0x03801430 end:0x038014d4
+
+src/arm7/sdk/snd/snd_arm7_set_player_param.c:
+    complete
+    .text       start:0x038014d4 end:0x03801520
+
+src/arm7/sdk/snd/snd_arm7_invalidate_bank.c:
+    complete
+    .text       start:0x03801520 end:0x0380157c
+
+src/arm7/sdk/snd/snd_arm7_invalidate_seq.c:
+    complete
+    .text       start:0x0380157c end:0x03801614
+
+src/arm7/sdk/snd/snd_arm7_set_track_channel_mask.c:
+    complete
+    .text       start:0x03801614 end:0x0380168c
+
+src/arm7/sdk/snd/snd_arm7_set_track_mute.c:
+    complete
+    .text       start:0x0380168c end:0x03801728
+
+src/arm7/sdk/snd/snd_arm7_skip_seq.c:
+    complete
+    .text       start:0x03801728 end:0x038017f4
+    .bss        start:0x0380808c end:0x03809210
+
+src/arm7/sdk/snd/snd_arm7_pause_seq.c:
+    complete
+    .text       start:0x038017f4 end:0x03801860
+
+src/arm7/sdk/snd/snd_arm7_stop_seq.c:
+    complete
+    .text       start:0x03801860 end:0x038018b8
+
+src/arm7/sdk/snd/snd_arm7_prepare_seq.c:
+    complete
+    .text       start:0x038018b8 end:0x038019f0
+
+src/arm7/sdk/snd/snd_arm7_seq_main.c:
+    complete
+    .text       start:0x038019f0 end:0x03801a7c
+
+src/arm7/sdk/snd/snd_arm7_init_seq.c:
+    complete
+    .text       start:0x03801a7c end:0x03801ae0
+
+src/arm7/sdk/snd/snd_arm7_get_bank_wave_data.c:
+    complete
+    .text       start:0x03801ae0 end:0x03801b20
+
+src/arm7/sdk/snd/snd_arm7_note_on.c:
+    complete
+    .text       start:0x03801b20 end:0x03801c28
+
+src/arm7/sdk/snd/func_arm7_03801c28.c:
+    complete
+    .text       start:0x03801c28 end:0x03801c70
+
+src/arm7/sdk/snd/snd_arm7_read_inst_data.c:
+    complete
+    .text       start:0x03801c70 end:0x03801df4
+
+src/arm7/sdk/snd/snd_arm7_update_shared_work.c:
+    complete
+    .text       start:0x03801df4 end:0x03801e94
+
+src/arm7/sdk/snd/func_arm7_03801e94.c:
+    complete
+    .text       start:0x03801e94 end:0x03801eb0
+
+src/arm7/sdk/snd/snd_arm7_set_player_variable.c:
+    complete
+    .text       start:0x03801eb0 end:0x03801ed0
+
+src/arm7/sdk/snd/snd_arm7_alarm_handler.c:
+    complete
+    .text       start:0x03801ed0 end:0x03801f00
+
+src/arm7/sdk/snd/snd_arm7_stop_alarm.c:
+    complete
+    .text       start:0x03801f00 end:0x03801f40
+
+src/arm7/sdk/snd/snd_arm7_start_alarm.c:
+    complete
+    .text       start:0x03801f40 end:0x03802008
+
+src/arm7/sdk/snd/snd_arm7_setup_alarm.c:
+    complete
+    .text       start:0x03802008 end:0x03802064
+
+src/arm7/sdk/snd/snd_arm7_init_alarms.c:
+    complete
+    .text       start:0x03802064 end:0x03802090
+
+src/arm7/sdk/snd/snd_arm7_write_snapshot.c:
+    complete
+    .text       start:0x03802090 end:0x038020fc
+
+src/arm7/sdk/snd/snd_arm7_stop_timer.c:
+    complete
+    .text       start:0x038020fc end:0x038021c0
+
+src/arm7/sdk/snd/snd_arm7_start_timer.c:
+    complete
+    .text       start:0x038021c0 end:0x038022b4
+
+src/arm7/sdk/snd/snd_arm7_set_channel_pan.c:
+    complete
+    .text       start:0x038022b4 end:0x038022fc
+
+src/arm7/sdk/snd/snd_arm7_set_channel_volume.c:
+    complete
+    .text       start:0x038022fc end:0x03802354
+
+src/arm7/sdk/snd/snd_arm7_set_channel_timer.c:
+    complete
+    .text       start:0x03802354 end:0x0380239c
+
+src/arm7/sdk/snd/func_arm7_0380239c.c:
+    complete
+    .text       start:0x0380239c end:0x038023b4
+
+src/arm7/sdk/snd/snd_arm7_on_pxi_receive.c:
+    complete
+    .text       start:0x038023b4 end:0x03802408
+
+src/arm7/sdk/snd/snd_arm7_process_commands.c:
+    complete
+    .text       start:0x03802408 end:0x03802854
+
+src/arm7/sdk/snd/snd_arm7_init.c:
+    complete
+    .text       start:0x03802854 end:0x03802894
+    .bss        start:0x03809210 end:0x03809244
+
+src/arm7/sdk/fs/file_sys_set_up_once_arm7.c:
+    complete
+    .text       start:0x03802894 end:0x038028c8
+
+src/arm7/sdk/fs/func_arm7_038028c8.c:
+    complete
+    .text       start:0x038028c8 end:0x038028d4
+
+src/arm7/sdk/fs/file_sys_start_card_access_arm7.c:
+    complete
+    .text       start:0x038028d4 end:0x0380292c
+    .bss        start:0x03809244 end:0x03809260
+
+src/arm7/sdk/card/card_set_thread_priority.c:
+    complete
+    .text       start:0x0380292c end:0x03802974
+
+src/arm7/sdk/card/func_arm7_03802974.c:
+    complete
+    .text       start:0x03802974 end:0x03802984
+
+src/arm7/sdk/card/cardi_init_common_arm7.c:
+    complete
+    .text       start:0x03802984 end:0x03802a2c
+    .bss        start:0x03809260 end:0x03809870
+
+src/arm7/sdk/card/card_service_thread_arm7.c:
+    complete
+    .text       start:0x03802a2c end:0x03802b50
+
+src/arm7/sdk/card/card_on_request_tag_message_arm7.c:
+    complete
+    .text       start:0x03802b50 end:0x03802c3c
+
+src/arm7/sdk/card/card_save_erase_sector_at.c:
+    complete
+    .text       start:0x03802c3c end:0x03802c8c
+
+src/arm7/sdk/card/card_save_compare_with_source.c:
+    complete
+    .text       start:0x03802c8c end:0x03802d2c
+
+src/arm7/sdk/card/cardi_write_backup.c:
+    complete
+    .text       start:0x03802d2c end:0x03802dfc
+
+src/arm7/sdk/card/card_save_program_pages_no_erase.c:
+    complete
+    .text       start:0x03802dfc end:0x03802ecc
+
+src/arm7/sdk/card/cardi_read_backup.c:
+    complete
+    .text       start:0x03802ecc end:0x03802f34
+
+src/arm7/sdk/card/card_save_send_command_and_address.c:
+    complete
+    .text       start:0x03802f34 end:0x03802fe0
+
+src/arm7/sdk/card/card_save_send_write_enable.c:
+    complete
+    .text       start:0x03802fe0 end:0x03803024
+
+src/arm7/sdk/card/card_spi_clock_byte_in_and_compare.c:
+    complete
+    .text       start:0x03803024 end:0x0380308c
+
+src/arm7/sdk/card/card_spi_clock_byte_out.c:
+    complete
+    .text       start:0x0380308c end:0x038030d8
+
+src/arm7/sdk/card/card_spi_clock_byte_in.c:
+    complete
+    .text       start:0x038030d8 end:0x0380311c
+
+src/arm7/sdk/card/card_spi_move_bytes.c:
+    complete
+    .text       start:0x0380311c end:0x038031ac
+
+src/arm7/sdk/card/func_arm7_038031ac.c:
+    complete
+    .text       start:0x038031ac end:0x038031c4
+
+src/arm7/sdk/card/card_save_wait_until_idle.c:
+    complete
+    .text       start:0x038031c4 end:0x038032a4
+
+src/arm7/sdk/card/func_arm7_038032a4.c:
+    complete
+    .text       start:0x038032a4 end:0x038032b4
+
+src/arm7/sdk/card/card_save_is_chip_idle.c:
+    complete
+    .text       start:0x038032b4 end:0x03803320
+
+src/arm7/sdk/card/scanline_timer_has_time_left.c:
+    complete
+    .text       start:0x03803320 end:0x03803378
+
+src/arm7/sdk/card/card_start_service_arm7.c:
+    complete
+    .text       start:0x03803378 end:0x038033f8
+    .bss        start:0x03809870 end:0x03809aac
+
+src/arm7/sdk/card/card_lock_and_read_chip_id.c:
+    complete
+    .text       start:0x038033f8 end:0x03803460
+
+src/arm7/sdk/card/card_rom_begin_cpu_read.c:
+    complete
+    .text       start:0x03803460 end:0x038034d8
+
+src/arm7/sdk/card/card_rom_issue_chip_id_command.c:
+    complete
+    .text       start:0x038034d8 end:0x0380353c
+
+src/arm7/sdk/card/card_rom_read_pages_by_cpu_arm7.c:
+    complete
+    .text       start:0x0380353c end:0x03803634
+
+src/arm7/sdk/card/card_rom_load_command_bytes_arm7.c:
+    complete
+    .text       start:0x03803634 end:0x038036d4
+
+src/arm7/sdk/card/card_report_done_and_wake.c:
+    complete
+    .text       start:0x038036d4 end:0x03803750
+
+src/arm7/sdk/card/card_rom_take_from_buffered_page_arm7.c:
+    complete
+    .text       start:0x03803750 end:0x038037e8
+
+src/arm7/sdk/card/func_arm7_038037e8.c:
+    complete
+    .text       start:0x038037e8 end:0x038037fc
+
+src/arm7/sdk/card/func_arm7_038037fc.c:
+    complete
+    .text       start:0x038037fc end:0x03803818
+
+src/arm7/sdk/card/func_arm7_03803818.c:
+    complete
+    .text       start:0x03803818 end:0x03803834
+
+src/arm7/sdk/card/func_arm7_03803834.c:
+    complete
+    .text       start:0x03803834 end:0x03803850
+
+src/arm7/sdk/card/func_arm7_03803850.c:
+    complete
+    .text       start:0x03803850 end:0x0380386c
+
+src/arm7/sdk/card/func_arm7_0380386c.c:
+    complete
+    .text       start:0x0380386c end:0x0380388c
+
+src/arm7/sdk/card/func_arm7_0380388c.c:
+    complete
+    .text       start:0x0380388c end:0x038038a8
+
+src/arm7/sdk/card/func_arm7_038038a8.c:
+    complete
+    .text       start:0x038038a8 end:0x038038ac
+
+src/arm7/sdk/card/func_arm7_038038ac.c:
+    complete
+    .text       start:0x038038ac end:0x038038b0
+
+src/arm7/sdk/card/func_arm7_038038b0.c:
+    complete
+    .text       start:0x038038b0 end:0x038038b4
+
+src/arm7/sdk/card/func_arm7_038038b4.c:
+    complete
+    .text       start:0x038038b4 end:0x038038c4
+
+src/arm7/sdk/card/card_push_removal_tag_word_arm7.c:
+    complete
+    .text       start:0x038038c4 end:0x0380390c
+
+src/arm7/sdk/card/func_arm7_0380390c.c:
+    complete
+    .text       start:0x0380390c end:0x0380392c
+
+src/arm7/sdk/card/card_check_removed_every_ten_frames.c:
+    complete
+    .text       start:0x0380392c end:0x03803a04
+    .data       start:0x038077e4 end:0x038077ec
+
+src/arm7/sdk/card/card_test_removal_irq_flag.c:
+    complete
+    .text       start:0x03803a04 end:0x03803a30
+
+src/arm7/sdk/card/card_compare_chip_id_with_boot.c:
+    complete
+    .text       start:0x03803a30 end:0x03803a98
+
+src/arm7/sdk/card/card_is_pulled_out.c:
+    complete
+    .text       start:0x03803a98 end:0x03803ae8
+
+src/arm7/sdk/card/card_on_removal_message_arm7.c:
+    complete
+    .text       start:0x03803ae8 end:0x03803b14
+
+src/arm7/sdk/card/card_register_removal_handler_arm7.c:
+    complete
+    .text       start:0x03803b14 end:0x03803b74
+
+src/arm7/sdk/svc/bios_reboot_soft_arm7.c:
+    complete
+    .text       start:0x03803b74 end:0x03803b78
+
+src/arm7/sdk/svc/bios_delay_loop_arm7.c:
+    complete
+    .text       start:0x03803b78 end:0x03803b7c
+
+src/arm7/sdk/svc/bios_await_irq_flags_arm7.c:
+    complete
+    .text       start:0x03803b7c end:0x03803b8c
+
+src/arm7/sdk/svc/svc_wait_vblank_intr.c:
+    complete
+    .text       start:0x03803b8c end:0x03803b92
+
+src/arm7/sdk/svc/bios_halt_until_irq_arm7.c:
+    complete
+    .text       start:0x03803b92 end:0x03803b96
+
+src/arm7/sdk/svc/bios_enter_sleep_mode_arm7.c:
+    complete
+    .text       start:0x03803b96 end:0x03803b9a
+
+src/arm7/sdk/svc/bios_ramp_sound_bias_arm7.c:
+    complete
+    .text       start:0x03803b9a end:0x03803b9e
+
+src/arm7/sdk/svc/bios_ramp_sound_bias_up_arm7.c:
+    complete
+    .text       start:0x03803b9e end:0x03803ba6
+
+src/arm7/sdk/svc/bios_ramp_sound_bias_down_arm7.c:
+    complete
+    .text       start:0x03803ba6 end:0x03803bae
+
+src/arm7/sdk/svc/bios_quotient_arm7.c:
+    complete
+    .text       start:0x03803bae end:0x03803bb2
+
+src/arm7/sdk/svc/bios_remainder_arm7.c:
+    complete
+    .text       start:0x03803bb2 end:0x03803bb8
+
+src/arm7/sdk/svc/bios_fill_or_copy_arm7.c:
+    complete
+    .text       start:0x03803bb8 end:0x03803bbc
+
+src/arm7/sdk/svc/bios_fast_fill_or_copy_arm7.c:
+    complete
+    .text       start:0x03803bbc end:0x03803bc0
+
+src/arm7/sdk/svc/bios_square_root_arm7.c:
+    complete
+    .text       start:0x03803bc0 end:0x03803bc4
+
+src/arm7/sdk/svc/bios_checksum_crc16_arm7.c:
+    complete
+    .text       start:0x03803bc4 end:0x03803bc8
+
+src/arm7/sdk/svc/bios_running_on_dev_unit_arm7.c:
+    complete
+    .text       start:0x03803bc8 end:0x03803bcc
+
+src/arm7/sdk/svc/bios_widen_bit_depth_arm7.c:
+    complete
+    .text       start:0x03803bcc end:0x03803bd0
+
+src/arm7/sdk/svc/bios_unpack_lz77_by_bytes_arm7.c:
+    complete
+    .text       start:0x03803bd0 end:0x03803bd4
+
+src/arm7/sdk/svc/bios_unpack_lz77_by_halfwords_arm7.c:
+    complete
+    .text       start:0x03803bd4 end:0x03803bd8
+
+src/arm7/sdk/svc/bios_unpack_huffman_arm7.c:
+    complete
+    .text       start:0x03803bd8 end:0x03803bdc
+
+src/arm7/sdk/svc/bios_unpack_run_length_by_bytes_arm7.c:
+    complete
+    .text       start:0x03803bdc end:0x03803be0
+
+src/arm7/sdk/svc/bios_unpack_run_length_by_halfwords_arm7.c:
+    complete
+    .text       start:0x03803be0 end:0x03803be4
+
+src/arm7/sdk/svc/bios_sine_table_entry_arm7.c:
+    complete
+    .text       start:0x03803be4 end:0x03803be8
+
+src/arm7/sdk/svc/bios_pitch_table_entry_arm7.c:
+    complete
+    .text       start:0x03803be8 end:0x03803bec
+
+src/arm7/sdk/svc/bios_volume_table_entry_arm7.c:
+    complete
+    .text       start:0x03803bec end:0x03803bf0
+
+src/arm7/sdk/math/math_count_population.c:
+    complete
+    .text       start:0x03803bf0 end:0x03803c34
+
+src/arm7/sdk/spi/serial_dev_on_fifo_message.c:
+    complete
+    .text       start:0x03803c34 end:0x03803ca4
+
+src/arm7/sdk/spi/serial_dev_worker_loop.c:
+    complete
+    .text       start:0x03803ca4 end:0x03803d10
+
+src/arm7/sdk/spi/spii_check_entry.c:
+    complete
+    .text       start:0x03803d10 end:0x03803d38
+
+src/arm7/sdk/spi/spii_set_entry.c:
+    complete
+    .text       start:0x03803d38 end:0x03803e0c
+
+src/arm7/sdk/spi/spii_release_exception.c:
+    complete
+    .text       start:0x03803e0c end:0x03803e50
+
+src/arm7/sdk/spi/spii_get_exception.c:
+    complete
+    .text       start:0x03803e50 end:0x03803e68
+
+src/arm7/sdk/spi/spii_check_exception.c:
+    complete
+    .text       start:0x03803e68 end:0x03803e84
+
+src/arm7/sdk/spi/spii_return_result.c:
+    complete
+    .text       start:0x03803e84 end:0x03803f58
+
+src/arm7/sdk/spi/spi_unlock.c:
+    complete
+    .text       start:0x03803f58 end:0x03803fc4
+
+src/arm7/sdk/spi/spi_lock.c:
+    complete
+    .text       start:0x03803fc4 end:0x03804028
+
+src/arm7/sdk/spi/spi_init.c:
+    complete
+    .text       start:0x03804028 end:0x03804148
+    .bss        start:0x03809aac end:0x03809f10
+
+src/arm7/sdk/tp/touch_apply_stability_request.c:
+    complete
+    .text       start:0x03804148 end:0x03804190
+
+src/arm7/sdk/tp/touch_queue_auto_sample.c:
+    complete
+    .text       start:0x03804190 end:0x03804208
+
+src/arm7/sdk/tp/tp_execute_process.c:
+    complete
+    .text       start:0x03804208 end:0x0380443c
+
+src/arm7/sdk/tp/touch_tune_stability_range.c:
+    complete
+    .text       start:0x0380443c end:0x03804530
+    .bss        start:0x03809f10 end:0x03809fec
+
+src/arm7/sdk/tp/tp_analyze_command.c:
+    complete
+    .text       start:0x03804530 end:0x038046f0
+
+src/arm7/sdk/tp/touch_reset_driver_arm7.c:
+    complete
+    .text       start:0x038046f0 end:0x03804800
+
+src/arm7/sdk/tp/tp_exec_sampling.c:
+    complete
+    .text       start:0x03804800 end:0x03804a50
+
+src/arm7/sdk/tp/touch_measure_axis.c:
+    complete
+    .text       start:0x03804a50 end:0x03804c48
+
+src/arm7/sdk/tp/touch_read_pen_line.c:
+    complete
+    .text       start:0x03804c48 end:0x03804da4
+
+src/arm7/sdk/pm/pm_execute_process.c:
+    complete
+    .text       start:0x03804da4 end:0x03804f2c
+    .bss        start:0x03809fec end:0x0380a028
+
+src/arm7/sdk/pm/pm_analyze_command.c:
+    complete
+    .text       start:0x03804f2c end:0x03805100
+
+src/arm7/sdk/pm/power_reset_driver_state_arm7.c:
+    complete
+    .text       start:0x03805100 end:0x0380513c
+
+src/arm7/sdk/pm/func_arm7_0380513c.c:
+    complete
+    .text       start:0x0380513c end:0x03805168
+
+src/arm7/sdk/pm/func_arm7_03805168.c:
+    complete
+    .text       start:0x03805168 end:0x03805198
+
+src/arm7/sdk/pm/pmi_reset_control.c:
+    complete
+    .text       start:0x03805198 end:0x038051c4
+
+src/arm7/sdk/pm/pmi_set_control.c:
+    complete
+    .text       start:0x038051c4 end:0x038051e8
+
+src/arm7/sdk/pm/pmi_get_register.c:
+    complete
+    .text       start:0x038051e8 end:0x03805278
+
+src/arm7/sdk/pm/pmi_set_register.c:
+    complete
+    .text       start:0x03805278 end:0x038052e8
+
+src/arm7/sdk/pm/func_arm7_038052e8.c:
+    complete
+    .text       start:0x038052e8 end:0x03805304
+
+src/arm7/sdk/pm/pmi_set_led.c:
+    complete
+    .text       start:0x03805304 end:0x0380536c
+    .data       start:0x038077ec end:0x03807880
+
+src/arm7/sdk/pm/power_apply_arm9_command.c:
+    complete
+    .text       start:0x0380536c end:0x038054a0
+
+src/arm7/sdk/pm/power_sleep_until_trigger.c:
+    complete
+    .text       start:0x038054a0 end:0x0380566c
+
+src/arm7/sdk/pm/func_arm7_0380566c.c:
+    complete
+    .text       start:0x0380566c end:0x03805678
+
+src/arm7/sdk/pm/func_arm7_03805678.c:
+    complete
+    .text       start:0x03805678 end:0x03805688
+
+src/arm7/sdk/pm/power_led_select_pattern.c:
+    complete
+    .text       start:0x03805688 end:0x038056ac
+    .bss        start:0x0380a028 end:0x0380a030
+
+src/arm7/sdk/pm/power_led_step_pattern.c:
+    complete
+    .text       start:0x038056ac end:0x038057d4
+
+src/arm7/sdk/pm/func_arm7_038057d4.c:
+    complete
+    .text       start:0x038057d4 end:0x03805878
+
+src/arm7/sdk/pm/func_arm7_03805878.c:
+    complete
+    .text       start:0x03805878 end:0x038058b0
+
+src/arm7/sdk/func_arm7_038058b0.c:
+    complete
+    .text       start:0x038058b0 end:0x03805904
+    .bss        start:0x0380a030 end:0x0380af74
+
+src/arm7/sdk/mic/func_arm7_03805904.c:
+    complete
+    .text       start:0x03805904 end:0x03805a6c
+    .bss        start:0x0380af74 end:0x0380afb0
+
+src/arm7/sdk/mic/func_arm7_03805a6c.c:
+    complete
+    .text       start:0x03805a6c end:0x03805aa8
+
+src/arm7/sdk/mic/func_arm7_03805aa8.c:
+    complete
+    .text       start:0x03805aa8 end:0x03805d04
+
+src/arm7/sdk/mic/func_arm7_03805d04.c:
+    complete
+    .text       start:0x03805d04 end:0x03805da8
+
+src/arm7/sdk/mic/func_arm7_03805da8.c:
+    complete
+    .text       start:0x03805da8 end:0x0380607c
+
+src/arm7/sdk/mic/func_arm7_0380607c.c:
+    complete
+    .text       start:0x0380607c end:0x038060bc
+
+src/arm7/sdk/mic/func_arm7_038060bc.c:
+    complete
+    .text       start:0x038060bc end:0x03806184
+
+src/arm7/sdk/mic/func_arm7_03806184.c:
+    complete
+    .text       start:0x03806184 end:0x0380624c
+
+src/arm7/sdk/os/irq_nest_dispatch_by_priority.c:
+    complete
+    .text       start:0x0380624c end:0x038063d0
+    .bss        start:0x0380afb0 end:0x0380afc0
+
+src/arm7/sdk/os/irq_nest_unhook_vector.c:
+    complete
+    .text       start:0x038063d0 end:0x0380641c
+
+src/arm7/sdk/os/irq_nest_hook_vector.c:
+    complete
+    .text       start:0x0380641c end:0x03806488
+
+src/arm7/sdk/os/irq_write_vector_entries.c:
+    complete
+    .text       start:0x03806488 end:0x038064b0
+
+src/arm7/sdk/ctrdg/cartridge_send_word_until_taken_arm7.c:
+    complete
+    .text       start:0x038064b0 end:0x038064f8
+
+src/arm7/sdk/ctrdg/cartridge_release_slot_if_taken_arm7.c:
+    complete
+    .text       start:0x038064f8 end:0x03806520
+
+src/arm7/sdk/ctrdg/cartridge_spin_until_slot_owned_arm7.c:
+    complete
+    .text       start:0x03806520 end:0x03806590
+
+src/arm7/sdk/ctrdg/cartridge_restore_rom_waits_arm7.c:
+    complete
+    .text       start:0x03806590 end:0x038065c4
+
+src/arm7/sdk/ctrdg/cartridge_stash_and_slow_rom_waits_arm7.c:
+    complete
+    .text       start:0x038065c4 end:0x0380660c
+
+src/arm7/sdk/ctrdg/cartridge_header_still_matches_arm7.c:
+    complete
+    .text       start:0x0380660c end:0x03806718
+
+src/arm7/sdk/ctrdg/ctrdg_is_pulled_out.c:
+    complete
+    .text       start:0x03806718 end:0x03806770
+
+src/arm7/sdk/ctrdg/cartridge_zero_state_take_lock_id_arm7.c:
+    complete
+    .text       start:0x03806770 end:0x038067b0
+
+src/arm7/sdk/ctrdg/func_arm7_038067b0.c:
+    complete
+    .text       start:0x038067b0 end:0x038067bc
+
+src/arm7/sdk/ctrdg/func_arm7_038067bc.c:
+    complete
+    .text       start:0x038067bc end:0x038067dc
+
+src/arm7/sdk/ctrdg/cartridge_check_removed_every_ten_frames.c:
+    complete
+    .text       start:0x038067dc end:0x038068f0
+    .data       start:0x03807880 end:0x03807888
+
+src/arm7/sdk/ctrdg/cartridge_logo_matches_bios.c:
+    complete
+    .text       start:0x038068f0 end:0x0380699c
+
+src/arm7/sdk/ctrdg/cartridge_on_shutdown_message.c:
+    complete
+    .text       start:0x0380699c end:0x038069c8
+
+src/arm7/sdk/ctrdg/cartridge_store_init_done_word.c:
+    complete
+    .text       start:0x038069c8 end:0x03806a00
+
+src/arm7/sdk/ctrdg/cartridge_check_logo_from_arm9_once.c:
+    complete
+    .text       start:0x03806a00 end:0x03806ae8
+
+src/arm7/sdk/ctrdg/cartridge_set_up_once_arm7.c:
+    complete
+    .text       start:0x03806ae8 end:0x03806b44
+
+src/arm7/sdk/runtime/ll_udiv_arm7.c:
+    complete
+    .text       start:0x03806b44 end:0x03806b8c
+
+src/arm7/sdk/runtime/ll_sdiv_arm7.c:
+    complete
+    .text       start:0x03806b8c end:0x03806d4c
+
+src/arm7/sdk/runtime/s32_div_f_arm7.c:
+    complete
+    .text       start:0x03806d4c end:0x03806f58
+
+src/arm7/sdk/runtime/u32_div_f_arm7.c:
+    complete
+    .text       start:0x03806f58 end:0x0380713c
+
+src/arm7/sdk/os/crc16_table.c:
+    complete
+    .text       start:0x0380713c end:0x0380715c
+
+src/arm7/sdk/snd/snd_volume_tables.c:
+    complete
+    .text       start:0x0380715c end:0x03807280
+
+src/arm7/sdk/snd/snd_ex_channel_tables.c:
+    complete
+    .text       start:0x03807280 end:0x038072a8
+
+src/arm7/sdk/card/card_request_tables.c:
+    complete
+    .text       start:0x038072a8 end:0x038072e4
+
+src/arm7/sdk/os/irq_nest_priorities.c:
+    complete
+    .text       start:0x038072e4 end:0x03807394
+
+src/arm7/sdk/mi/reset_handshake_and_reboot_arm7.c:
+    complete
+    .text       start:0x03807394 end:0x03807408
+
+src/arm7/sdk/os/reset_master_off_and_reboot_arm7.c:
+    complete
+    .text       start:0x03807408 end:0x03807424
+
+src/arm7/sdk/wm/wmsp_threads.c:
+    complete
+    .text       start:0x03807424 end:0x03807514
+
+src/arm7/sdk/os/pick_wireless_channels.c:
+    complete
+    .text       start:0x03807514 end:0x03807640
+
+src/arm7/sdk/wm/wmsp_get_callback_buffer.c:
+    complete
+    .text       start:0x03807640 end:0x0380769c
+
+src/arm7/sdk/wm/wmsp_wait_callback_free.c:
+    complete
+    .text       start:0x0380769c end:0x038076e8
+
+src/arm7/sdk/wm/wmsp_send_reply.c:
+    complete
+    .text       start:0x038076e8 end:0x0380773c

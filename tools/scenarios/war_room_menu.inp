@@ -1,0 +1,18 @@
+@ Ov004Task_RunPressStartScreen
++60 press start until MainMenu_Setup
++180 shot main
++10 shot touch-128-72
++4 shot release-touch
++90 shot menu
++10 press a until func_0210322c
+@ MapSelect_Init
++90 shot maps
++10 press down
++60 shot next
++10 press up
++30 shot first
++10 press r
++60 shot r
++10 press left
++60 shot rules
+end
