@@ -1,0 +1,40 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Advance Wars: Dual Strike",
+  "system": "NDS",
+  "type": "port",
+  "original": {
+    "region": "USA",
+    "serial": "AWRE"
+  },
+  "project": "Advanced Orbital Strike DS",
+  "status": "released",
+  "targets": [
+    "Windows",
+    "Linux"
+  ],
+  "toolchain": "SDL2",
+  "approach": "Native C/C++ source port based on the Advance Wars: Dual Strike decompilation, using SDL2.",
+  "maintainers": [
+    {
+      "name": "Sinon-Hecate-II",
+      "link": "https://github.com/Sinon-Hecate-II"
+    }
+  ],
+  "links": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/Sinon-Hecate-II/AOSDS/releases"
+    },
+    {
+      "label": "Upstream decompilation",
+      "url": "https://github.com/sturmds/advance-wars-dual-strike-decomp"
+    }
+  ],
+  "help": [
+    "Retail gameplay and visual comparisons",
+    "Campaign and DS Battle testing",
+    "Bug reports and regression testing"
+  ],
+  "notes": "Public Windows beta available. Linux game builds are supported from source. Includes a launcher, ROM asset extraction, retail save compatibility, configurable controls and single- and dual-screen layouts. Requires a user-provided USA copy of the original game; no ROM or extracted retail assets are bundled. Development and retail parity testing are ongoing."
+}
