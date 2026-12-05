@@ -15,8 +15,8 @@ For contributors: do not add extracted Nintendo resources to a patch or share te
 
 These source links identify the complete relevant block. Read the statements in order; the annotations explain the key locals, branches and invariants.
 
-- [`load` — lines 189–199](../../ports/runtime/frontend.c#L189-L199): `data` is allocated input, `size` the input byte count, `written/used` are decompressor output/input consumption. Require exact expected output capacity. Free data on both success and failure.
-- [`colour` — lines 200–203](../../ports/runtime/frontend.c#L200-L203): `v` is little-endian RGB555, `r/g/b` extract five-bit channels. The host scales each to 8 bits by `*255/31` and supplies alpha 0xff. Compare DS pixels at five-bit precision.
+- [`load` — lines 210–220](../../ports/runtime/frontend.c#L210-L220): `data` is allocated input, `size` the input byte count, `written/used` are decompressor output/input consumption. Require exact expected output capacity. Free data on both success and failure.
+- [`colour` — lines 221–224](../../ports/runtime/frontend.c#L221-L224): `v` is little-endian RGB555, `r/g/b` extract five-bit channels. The host scales each to 8 bits by `*255/31` and supplies alpha 0xff. Compare DS pixels at five-bit precision.
 - [`driver_mix` — lines 83–89](../../ports/windows/sdl_runtime.c#L83-L89): The SDL audio callback writes PCM into the supplied stream. Its arguments describe the output buffer and byte size; do not perform file extraction or UI work inside the callback.
 
 ## Source files and line references

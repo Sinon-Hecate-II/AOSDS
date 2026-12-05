@@ -52,6 +52,7 @@
   "ports/runtime/frontend_gallery.inc.c",
   "ports/runtime/frontend_history.inc.c",
   "ports/runtime/frontend_map_skin.inc.c",
+  "ports/runtime/frontend_single_map.inc.c",
   "ports/runtime/frontend_medals.inc.c",
   "ports/runtime/frontend_opening.inc.c",
   "ports/runtime/frontend_results.inc.c",

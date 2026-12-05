@@ -1,3 +1,13 @@
+## Advanced Orbital Strike DS V2.70 — Single-screen map selector polish
+
+- Use the original Select Map lettering without decorative end sprites.
+- Fit the property icons and counts inside their panel; preserve the red and blue list borders and improve the draggable scrollbar.
+
+## Advanced Orbital Strike DS V2.69 — Single-screen Versus map selection
+
+- Rework the single-screen map selector using original map artwork, property counts and a five-row scrolling list; retain the dual-screen layout.
+- Add category arrows and a draggable map scrollbar, with the original preview available through screen swapping.
+
 ## Advanced Orbital Strike DS V2.68 — Native game icon
 
 - Embed the custom AOSDS icon in the Windows game executable.

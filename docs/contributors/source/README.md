@@ -40,7 +40,7 @@ Regenerate with `python3 ports/tools/generate_contributor_reference.py`. Counts 
 | [`ports/runtime/design_connected.c`](ports__runtime__design_connected.c.md) | 27 | 3 | 66 |
 | [`ports/runtime/design_terrain.c`](ports__runtime__design_terrain.c.md) | 3 | 1 | 6 |
 | [`ports/runtime/design_ui_layout.h`](ports__runtime__design_ui_layout.h.md) | 14 | 0 | 29 |
-| [`ports/runtime/frontend.c`](ports__runtime__frontend.c.md) | 72 | 38 | 117 |
+| [`ports/runtime/frontend.c`](ports__runtime__frontend.c.md) | 71 | 39 | 103 |
 | [`ports/runtime/frontend.h`](ports__runtime__frontend.h.md) | 0 | 0 | 0 |
 | [`ports/runtime/frontend_campaign.inc.c`](ports__runtime__frontend_campaign.inc.c.md) | 94 | 30 | 182 |
 | [`ports/runtime/frontend_campaign_ending.inc.c`](ports__runtime__frontend_campaign_ending.inc.c.md) | 20 | 15 | 58 |
@@ -58,7 +58,8 @@ Regenerate with `python3 ports/tools/generate_contributor_reference.py`. Counts 
 | [`ports/runtime/frontend_force_rank.inc.c`](ports__runtime__frontend_force_rank.inc.c.md) | 14 | 5 | 34 |
 | [`ports/runtime/frontend_gallery.inc.c`](ports__runtime__frontend_gallery.inc.c.md) | 20 | 8 | 26 |
 | [`ports/runtime/frontend_history.inc.c`](ports__runtime__frontend_history.inc.c.md) | 22 | 4 | 30 |
-| [`ports/runtime/frontend_map_skin.inc.c`](ports__runtime__frontend_map_skin.inc.c.md) | 12 | 3 | 31 |
+| [`ports/runtime/frontend_map_skin.inc.c`](ports__runtime__frontend_map_skin.inc.c.md) | 15 | 5 | 36 |
+| [`ports/runtime/frontend_single_map.inc.c`](ports__runtime__frontend_single_map.inc.c.md) | 13 | 3 | 48 |
 | [`ports/runtime/frontend_medals.inc.c`](ports__runtime__frontend_medals.inc.c.md) | 1 | 0 | 5 |
 | [`ports/runtime/frontend_opening.inc.c`](ports__runtime__frontend_opening.inc.c.md) | 3 | 0 | 10 |
 | [`ports/runtime/frontend_results.inc.c`](ports__runtime__frontend_results.inc.c.md) | 31 | 0 | 124 |
@@ -117,4 +118,4 @@ Regenerate with `python3 ports/tools/generate_contributor_reference.py`. Counts 
 | [`src/game/main/menus/main_menu_draw_page.c`](src__game__main__menus__main_menu_draw_page.c.md) | 1 | 1 | 5 |
 | [`src/game/main/menus/main_menu_handle_keys.c`](src__game__main__menus__main_menu_handle_keys.c.md) | 1 | 0 | 3 |
 
-Total: 110 files; 1620 definition landmarks; 611 file-scope landmarks; 3311 local declaration candidates.
+Total: 111 files; 1635 definition landmarks; 617 file-scope landmarks; 3350 local declaration candidates.

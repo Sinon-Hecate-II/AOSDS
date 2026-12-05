@@ -47,7 +47,22 @@ static int versus_ds,setup_blocked;
 static unsigned ds_first_map,ds_first_choice;
 static unsigned versus_choice,versus_playlist,versus_saved[6];
 static unsigned map_page_size(void);
-static const char *const versus_titles[]={"CLASSIC","2 COs","PRE-DEPLOYED","3 COs","4 COs","WAR ROOM"};
+/* Single-screen viewport coordinates (DS logical pixels). Keep rendering and
+ * hit testing on the same grid; the dual-screen selector stays 3 x 9. */
+enum {
+ SINGLE_MAP_ROWS = 5,
+ SINGLE_MAP_LIST_X = 6, SINGLE_MAP_LIST_Y = 84,
+ SINGLE_MAP_ROW_WIDTH = 84, SINGLE_MAP_ROW_HEIGHT = 19,
+ SINGLE_MAP_TRACK_X = 92, SINGLE_MAP_TRACK_WIDTH = 7,
+ SINGLE_MAP_FRAME_Y = 76, SINGLE_MAP_FRAME_ROWS = 14,
+ SINGLE_MAP_CATEGORY_Y = 40, SINGLE_MAP_CATEGORY_HEIGHT = 32,
+ SINGLE_MAP_LIST_WIDTH = 104
+};
+/* Relative to the current category, never an absolute catalogue index. */
+static unsigned single_map_first;
+static unsigned single_map_visible_start(void);
+static void single_map_scroll_begin(int y);
+static void single_map_scroll_to(int y);
 #define VERSUS_MAP_COUNT versus_visible_count
 static void versus_mode(int ds){
  versus_ds=ds;ds_first_map=ds_first_choice=0;setup_blocked=0;versus_visible_count=0;
@@ -55,7 +70,7 @@ static void versus_mode(int ds){
   const VersusMap *m=&port_versus_catalog[i];
   if(!ds || (m->players==2 && m->category>=2 && m->category<=6))versus_maps[versus_visible_count++]=*m;
  }
- versus_choice=versus_playlist=0;memset(versus_saved,0,sizeof(versus_saved));
+ versus_choice=versus_playlist=single_map_first=0;memset(versus_saved,0,sizeof(versus_saved));
 }
 static unsigned versus_start(void){unsigned i;for(i=0;i<VERSUS_MAP_COUNT;++i)if(versus_maps[i].category==versus_playlist+2)return i;return 0;}
 static unsigned versus_count(void){unsigned i,count=0;for(i=0;i<VERSUS_MAP_COUNT;++i)count+=versus_maps[i].category==versus_playlist+2;return count;}
@@ -67,6 +82,7 @@ static void versus_cycle(int right){
  versus_saved[versus_playlist]=versus_choice-versus_start();
  versus_playlist=versus_neighbor(versus_playlist,right);
  versus_choice=versus_start()+versus_saved[versus_playlist];
+ single_map_first=0;
 }
 
 
@@ -104,10 +120,11 @@ static int dual_layout;
  * display mode changes presentation only, never these menu coordinates. */
 enum { MENU_SCREEN_CENTER_Y = 96 };
 static int menu_row_y(unsigned row){return MENU_SCREEN_CENTER_Y-((int)page.entryCount+1)*12+16+(int)row*24;}
-static unsigned map_page_size(void){return dual_layout?27:6;}
+static unsigned map_page_size(void){return dual_layout?27:SINGLE_MAP_ROWS;}
 void port_front_dual(int enabled){dual_layout=enabled!=0;}
 static void versus_page(int next){
  unsigned size=map_page_size(),count=versus_count(),pages=(count+size-1)/size,row=versus_choice-versus_start();
+ if(!count)return;
  unsigned page=(row/size+(next?1:pages-1))%pages,index=page*size+row%size;
  if(index>=count)index=count-1;
  versus_choice=versus_start()+index;
@@ -118,7 +135,7 @@ static unsigned setup_co[4]={CO_JAKE,CO_SASHA,CO_JAVIER,CO_GRIMM},setup_partner[
 void port_front_setup_enable(int value){setup_enabled=value;}
 static int setup_open(void){if(!setup_enabled && !versus_ds)return 1;screen=PORT_FRONT_CO_SETUP;setup_row=0;setup_goal=0;setup_visual=gPlayRecords.visualMode<=VISUAL_D?gPlayRecords.visualMode:VISUAL_A;setup_validate_teams();setup_begin_cos();return 0;}
 static int versus_pick(void){
- if(versus_ds && !ds_first_map){ds_first_map=versus_maps[versus_choice].id;ds_first_choice=versus_choice;versus_choice=versus_playlist=0;memset(versus_saved,0,sizeof(versus_saved));return 0;}
+ if(versus_ds && !ds_first_map){ds_first_map=versus_maps[versus_choice].id;ds_first_choice=versus_choice;versus_choice=versus_playlist=single_map_first=0;memset(versus_saved,0,sizeof(versus_saved));return 0;}
  return setup_open();
 }
 static void versus_back(void){
@@ -131,6 +148,7 @@ static int versus_input(void){
  if(gKeypad->pressed&PAD_BUTTON_L){versus_cycle(0);return 0;}
  if(gKeypad->pressed&PAD_BUTTON_R){versus_cycle(1);return 0;}
  start=versus_start();count=versus_count();row=versus_choice-start;
+ if(!count)return 0;
  if(map_page_size()==27){
   unsigned base=row/27*27,within=row%27,col=within/9,r=within%9,available=count-base,cols,rows;
   if(available>27)available=27;
@@ -146,9 +164,12 @@ static int versus_input(void){
  }else{
   if(gKeypad->repeat&PAD_KEY_DOWN)row=(row+1)%count;
   if(gKeypad->repeat&PAD_KEY_UP)row=(row+count-1)%count;
-  if(gKeypad->pressed&PAD_KEY_RIGHT)row=(row+6)%count;
-  if(gKeypad->pressed&PAD_KEY_LEFT)row=(row+count-(6%count))%count;
+  if(gKeypad->pressed&PAD_KEY_RIGHT)row=(row+SINGLE_MAP_ROWS)%count;
+  if(gKeypad->pressed&PAD_KEY_LEFT)row=(row+count-(SINGLE_MAP_ROWS%count))%count;
   versus_choice=start+row;
+  if(gKeypad->pressed&PAD_BUTTON_X)versus_page(1);
+  if(gKeypad->pressed&PAD_BUTTON_Y)versus_page(0);
+  single_map_visible_start();
  }
  return (gKeypad->pressed&PAD_BUTTON_A)?versus_pick():0;
 }
@@ -312,6 +333,7 @@ static void mode_heading(u32 *pixels,u32 text_id){
  }sprite(pixels,x-19,0,64,64,mode_ends+2048,mode_palettes+32);
 }
 #include "frontend_map_skin.inc.c"
+#include "frontend_single_map.inc.c"
 #include "frontend_setup.inc.c"
 #include "campaign_finale.h"
 #include "frontend_campaign.inc.c"
@@ -613,30 +635,6 @@ static void help_at(u32 *pixels,int y){
  }
  if(used && lines<(page.entryCount==6?1u:2u)){line[used]=0;port_ui_text(pixels,8,y,line,0xffffffff);}
 }
-static void versus_draw(u32 *pixels){
- const VersusMap *m=&versus_maps[versus_choice];unsigned x,y,row,start=versus_start()+((versus_choice-versus_start())/6)*6,city=0,base=0,air=0,port=0;char text[48];
- for(y=0;y<192;++y)for(x=0;x<256;++x)pixels[y*256+x]=y<26?0xffe52f38:0xffe9efdc;
- port_ui_text(pixels,5,4,"SELECT MAP",0xffffffff);port_ui_text(pixels,165,5,versus_titles[versus_playlist],0xffffffff);
- for(row=0;row<6 && start+row<versus_start()+versus_count();++row){
-  unsigned at=start+row;int top=31+(int)row*23;
-  for(y=top;y<(unsigned)top+21;++y)for(x=4;x<120;++x)pixels[y*256+x]=y==(unsigned)top?(at==versus_choice?0xffff3038:0xffc2c8c6):0xfffafafa;
-  port_ui_text(pixels,8,top+2,(const char *)Text_Get(versus_maps[at].name),at==versus_choice?0xffa82028:0xff565e60);
- }
- for(y=0;y<m->height;++y)for(x=0;x<m->width;++x){unsigned t=m->tiles[y*m->width+x]&31;city+=t==6;base+=t==14;air+=t==10;port+=t==11;}
- {unsigned size=104/m->width,other=94/m->height;if(size>other)size=other;if(!size)size=1;
-  unsigned ox=126+(104-m->width*size)/2,oy=34+(94-m->height*size)/2;
-  for(y=0;y<m->height*size;++y)for(x=0;x<m->width*size;++x){unsigned tile=m->tiles[(y/size)*m->width+x/size],t=tile&31,owner=tile>>5;
-   u32 ink=t==7 || t==19 || t==9?0xff5486de:t==2?0xff77c9ff:t==3?0xffa68b61:t==4?0xff408343:t==5 || t==12?0xffb0aba3:0xffa7ce60;
-   if(t==6 || t==8 || t==10 || t==11 || t==14)ink=owner==1?0xfff05c4c:owner==2?0xff6a72e7:0xffd0d0c8;
-   pixels[(oy+y)*256+ox+x]=ink;
-  }
- }
- snprintf(text,sizeof(text),"%ux%u  2 Players",m->width,m->height);port_ui_text(pixels,125,132,text,0xff30454b);
- snprintf(text,sizeof(text),"City %u Base %u",city,base);port_ui_text(pixels,125,147,text,0xff30454b);
- snprintf(text,sizeof(text),"Air %u Port %u",air,port);port_ui_text(pixels,125,162,text,0xff30454b);
- for(y=180;y<192;++y)for(x=0;x<256;++x)pixels[y*256+x]=0xff304560;
- snprintf(text,sizeof(text),"%u/%u Q/E Lists Z OK X Back",versus_choice-versus_start()+1,versus_count());port_ui_text(pixels,8,178,text,0xffffffff);
-}
 #include "frontend_opening.inc.c"
 int port_front_draw(u32 *pixels){
  unsigned i,x,y;
@@ -667,7 +665,7 @@ int port_front_draw(u32 *pixels){
   }
  }
  if(screen==PORT_FRONT_CO_SETUP || screen==PORT_FRONT_RULES)return setup_draw(pixels,0);
- if(screen==PORT_FRONT_MAPS){if(dual_layout)return map_selector_bottom(pixels);versus_draw(pixels);return 0;}
+ if(screen==PORT_FRONT_MAPS)return dual_layout?map_selector_bottom(pixels):single_map_draw(pixels);
  if(screen==PORT_FRONT_TITLE){
   if(dual_layout)return title_draw(pixels,0);
   memcpy(pixels,title_background,sizeof(title_background));
@@ -731,8 +729,9 @@ static int versus_pointer_index(int x,int y)
   if(x<0 || x>=216 || y<40 || y>=184)return -1;
   index=((versus_choice-versus_start())/27)*27+(unsigned)(x/72)*9+(unsigned)(y-40)/16;
  }else{
-  if(x<0 || x>=120 || y<31 || y>=169)return -1;
-  index=((versus_choice-versus_start())/6)*6+(unsigned)(y-31)/23;
+  if(x<SINGLE_MAP_LIST_X || x>=SINGLE_MAP_LIST_X+SINGLE_MAP_ROW_WIDTH ||
+     y<SINGLE_MAP_LIST_Y || y>=SINGLE_MAP_LIST_Y+SINGLE_MAP_ROWS*SINGLE_MAP_ROW_HEIGHT)return -1;
+  index=single_map_visible_start()+(unsigned)(y-SINGLE_MAP_LIST_Y)/SINGLE_MAP_ROW_HEIGHT;
  }
  return index<versus_count()?(int)(versus_start()+index):-1;
 }
@@ -761,6 +760,14 @@ int port_front_click(int x,int y){
   if(y<32 && x>=32 && x<64){versus_cycle(0);return 0;}
   if(y<32 && x>=192 && x<224){versus_cycle(1);return 0;}
   if(x>=224 && y>=96){if(y<128)versus_page(0);else if(y<160)versus_page(1);else versus_back();return 0;}
+ }
+ if(screen==PORT_FRONT_MAPS && !dual_layout){
+  if(y>=SINGLE_MAP_CATEGORY_Y && y<SINGLE_MAP_CATEGORY_Y+SINGLE_MAP_CATEGORY_HEIGHT){
+   if(x<20){versus_cycle(0);return 0;}
+   if(x>=SINGLE_MAP_LIST_WIDTH-20 && x<SINGLE_MAP_LIST_WIDTH){versus_cycle(1);return 0;}
+  }
+  if(x>=224 && y>=160){versus_back();return 0;}
+  if(single_map_track_hit(x,y)){single_map_scroll_begin(y);return 0;}
  }
  if(screen==PORT_FRONT_MAPS){
   int index=versus_pointer_index(x,y);
@@ -792,11 +799,14 @@ int port_front_click(int x,int y){
 
 int port_front_pointer(const PortPointerEvent *event)
 {
- static int list_press=-1,confirm_on_release;
+ static int list_press=-1,confirm_on_release,scroll_drag;
  int x=event->x,y=event->y;
  if(screen==PORT_FRONT_GALLERY){gallery_pointer(event);return 0;}
  if(event->phase==PORT_POINTER_PRESS){
-  list_press=-1;
+  list_press=-1;scroll_drag=0;
+  if(screen==PORT_FRONT_MAPS && !dual_layout && single_map_track_hit(x,y)){
+   scroll_drag=1;single_map_scroll_begin(y);return 0;
+  }
   if(screen==PORT_FRONT_MAPS){
    int index=versus_pointer_index(x,y);
    if(index>=0){
@@ -809,6 +819,12 @@ int port_front_pointer(const PortPointerEvent *event)
   return port_front_click(x,y);
  }
 
+ if(scroll_drag){
+  if(screen==PORT_FRONT_MAPS && !dual_layout && event->phase!=PORT_POINTER_CANCEL)
+   single_map_scroll_to(y);
+  if(event->phase!=PORT_POINTER_DRAG)scroll_drag=0;
+  return 0;
+ }
  if(screen==PORT_FRONT_DESIGN && design_stroke_active){
   if(event->phase!=PORT_POINTER_CANCEL && !design_intro && design_panel==DESIGN_PANEL_NONE)
    design_stroke(x,y);
@@ -847,26 +863,12 @@ int port_front_draw_top(u32 *pixels){
  if(screen==PORT_FRONT_CAMPAIGN)return campaign_draw(pixels,1);
  if(screen==PORT_FRONT_TITLE)return title_draw(pixels,1);
  if(screen==PORT_FRONT_CO_SETUP || screen==PORT_FRONT_RULES)return setup_draw(pixels,1);
- if(screen==PORT_FRONT_MAPS && dual_layout)return map_selector_top(pixels);
+ /* The swapped upper screen keeps its original preview in either layout. */
+ if(screen==PORT_FRONT_MAPS)return map_selector_top(pixels);
  if(wallpaper(pixels,1))return -1;
  mode_heading(pixels,0x7d00000a);
- if(screen==PORT_FRONT_MAPS){
-  const VersusMap *m=&versus_maps[versus_choice];unsigned size=224/m->width,other=120/m->height,ox,oy;
-  if(size>other)size=other;
-  if(!size)size=1;
-  ox=(256-m->width*size)/2;oy=49+(120-m->height*size)/2;
-  port_ui_text(pixels,12,29,(const char *)Text_Get(m->name),0xff253b53);
-  for(y=0;y<m->height*size;++y)for(x=0;x<m->width*size;++x){
-   unsigned tile=m->tiles[(y/size)*m->width+x/size],t=tile&31,owner=tile>>5;
-   u32 ink=t==7 || t==19 || t==9?0xff5486de:t==2?0xff77c9ff:t==3?0xffa68b61:t==4?0xff408343:t==5 || t==12?0xffb0aba3:0xffa7ce60;
-   if(t==6 || t==8 || t==10 || t==11 || t==14)ink=owner==1?0xfff05c4c:owner==2?0xff6a72e7:0xffd0d0c8;
-   pixels[(oy+y)*256+ox+x]=ink;
-  }
-  port_ui_text(pixels,12,175,"Q/E Playlist  Z Select  X Back",0xff253b53);
- }else{
-  front_draw_medals(pixels);
-  for(y=176;y<192;++y)for(x=0;x<256;++x)pixels[y*256+x]=0xff000000;
-  help_at(pixels,179);
- }
+ front_draw_medals(pixels);
+ for(y=176;y<192;++y)for(x=0;x<256;++x)pixels[y*256+x]=0xff000000;
+ help_at(pixels,179);
  return 0;
 }

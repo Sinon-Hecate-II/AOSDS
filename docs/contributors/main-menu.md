@@ -49,10 +49,10 @@ The main menu is a retail page state machine. The first page (0) contains Campai
 
 These source links identify the complete relevant block. Read the statements in order; the annotations explain the key locals, branches and invariants.
 
-- [`build_page` — lines 381–411](../../ports/runtime/frontend.c#L381-L411): `number` is a retail page ID. The switch invokes page builders; page 12 explicitly defines Combat difficulty rows. The later `hidden` writes gate Continue on mode-specific saves. `bind_buttons()` updates callbacks only after the page is complete.
-- [`confirm` — lines 419–455](../../ports/runtime/frontend.c#L419-L455): `p` is the active page; `kind` comes from `page.entries[button->id]`. Do not switch on `button->id` for cross-page actions. The early returns keep each mode from falling through to the notice screen.
-- [`menu_row_y` — line 106](../../ports/runtime/frontend.c#L106-L106): `row` is zero-based. The arithmetic centres a group of 24-pixel-spaced controls around the 96-pixel lower-screen centre; change render and touch geometry together.
-- [`bind_buttons` — lines 464–471](../../ports/runtime/frontend.c#L464-L471): `cursor` comes from the remembered page index; `i` enumerates entries. Hidden rows are not active. The `while` finds the next visible row before selecting it and refreshing help.
+- [`build_page` — lines 403–433](../../ports/runtime/frontend.c#L403-L433): `number` is a retail page ID. The switch invokes page builders; page 12 explicitly defines Combat difficulty rows. The later `hidden` writes gate Continue on mode-specific saves. `bind_buttons()` updates callbacks only after the page is complete.
+- [`confirm` — lines 441–477](../../ports/runtime/frontend.c#L441-L477): `p` is the active page; `kind` comes from `page.entries[button->id]`. Do not switch on `button->id` for cross-page actions. The early returns keep each mode from falling through to the notice screen.
+- [`menu_row_y` — line 122](../../ports/runtime/frontend.c#L122-L122): `row` is zero-based. The arithmetic centres a group of 24-pixel-spaced controls around the 96-pixel lower-screen centre; change render and touch geometry together.
+- [`bind_buttons` — lines 486–493](../../ports/runtime/frontend.c#L486-L493): `cursor` comes from the remembered page index; `i` enumerates entries. Hidden rows are not active. The `while` finds the next visible row before selecting it and refreshing help.
 
 ## Source files and line references
 

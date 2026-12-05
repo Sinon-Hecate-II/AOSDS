@@ -40,7 +40,7 @@ Follow [setup](../setup.md) to extract your own matching ROM resources and confi
 | Area | Test names or additional conditions |
 |---|---|
 | Controller backend | `native_sdl_virtual_controller` (SDL virtual-device test; skips if API unavailable or physical device attached) |
-| Main menu / display | `native_single_menu_integration`, `native_battle_menu_integration`, `native_display_default_integration`, `native_release_startup_diagnostics` |
+| Main menu / display | `native_single_menu_integration`, `native_single_map_integration`, `native_battle_menu_integration`, `native_display_default_integration`, `native_release_startup_diagnostics` |
 | History / War Room | `native_history_integration`, `native_war_room_integration` |
 | Campaign mission openings | `native_campaign_opening_*` (56 difficulty/map fixtures), `native_campaign_audit_*` (early and middle objective regressions) |
 | Campaign tutorial meter | `native_campaign_power_meter` (Normal 1–5 and Hard 1 opening-turn HUD visibility) |

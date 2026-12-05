@@ -2,6 +2,16 @@
 #ifndef AWDS_LAUNCHER_CHANGELOG_HISTORY_H
 #define AWDS_LAUNCHER_CHANGELOG_HISTORY_H
 static const wchar_t *const launcher_history_lines[] = {
+ L"Advanced Orbital Strike DS V2.70 \u2014 Single-screen map selector polish",
+ L"",
+ L"\u2022 Use the original Select Map lettering without decorative end sprites.",
+ L"\u2022 Fit the property icons and counts inside their panel; preserve the red and blue list borders and improve the draggable scrollbar.",
+ L"",
+ L"Advanced Orbital Strike DS V2.69 \u2014 Single-screen Versus map selection",
+ L"",
+ L"\u2022 Rework the single-screen map selector using original map artwork, property counts and a five-row scrolling list; retain the dual-screen layout.",
+ L"\u2022 Add category arrows and a draggable map scrollbar, with the original preview available through screen swapping.",
+ L"",
  L"Advanced Orbital Strike DS V2.68 \u2014 Native game icon",
  L"",
  L"\u2022 Embed the custom AOSDS icon in the Windows game executable.",

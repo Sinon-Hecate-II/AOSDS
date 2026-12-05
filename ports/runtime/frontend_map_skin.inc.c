@@ -87,32 +87,70 @@ static int map_selector_bottom(u32 *pixels){
  selector_number(pixels,192,32,offset/27+1,150);selector_icon(pixels,200,32,162);selector_number(pixels,208,32,(count+26)/27,150);
  return 0;
 }
-static int map_selector_preview(u32 *pixels,const VersusMap *m,int unlocked){
- static const unsigned properties[]={14,10,11,6,22,17};
- unsigned x,y,i,counts[6]={0};u8 dim_palette[32];
- int origin_x=(int)m->width>=48?((int)m->width-48)/2:-((48-(int)m->width+1)/2);
- int origin_y=(int)m->height>=40?((int)m->height-40)/2:-((40-(int)m->height+1)/2);
- const u8 *pal=property_palettes+property_info[6*2+1]*32;
- if(map_background(pixels,1))return -1;
- if(unlocked)for(y=0;y<160;++y)for(x=0;x<192;++x){
-  int tx=origin_x+(int)x/4,ty=origin_y+(int)y/4;unsigned tile,terrain,base,owner,at,ink;
-  if(tx<0 || ty<0 || tx>=(int)m->width || ty>=(int)m->height)continue;
-  tile=m->tiles[ty*m->width+tx];terrain=tile&31;owner=tile>>5;base=mini_terrain[terrain];
-  if(terrain==21 || terrain==26 || terrain==28)owner=0;
-  if(terrain==9 && ty>0){unsigned above=m->tiles[(ty-1)*m->width+tx]&31;if(above==26 || above==29)base=31;}
-  if(base+owner>=sizeof(art_data_021587e0_u16)/sizeof(mini_offsets[0]))continue;
-  at=mini_offsets[base+owner]+(y%4)*2;if(at>=sizeof(art_data_02149080_u16)/sizeof(mini_pictures[0]))continue;
-  ink=(mini_pictures[at]>>((x%4)*4))&15;
-  if(ink)pixels[(y+16)*256+x+32]=colour((const u8 *)mini_palette,ink);
+/* MapPreview_DrawBlock: original four-by-four tile pictures and palette.
+ * x/y are pixels relative to the selected terrain cell. Zero is transparent. */
+static u32 selector_tile_pixel(const VersusMap *map,unsigned tx,unsigned ty,
+                               unsigned x,unsigned y)
+{
+ unsigned tile=map->tiles[ty*map->width+tx];
+ unsigned terrain=tile&31,owner=tile>>5,base=mini_terrain[terrain];
+ if(terrain==TERRAIN_MINICANNON || terrain==TERRAIN_BLACK_CANNON ||
+    terrain==TERRAIN_VOLCANO)owner=0;
+ if(terrain==TERRAIN_OBJECT_PART && ty>0){
+  unsigned above=map->tiles[(ty-1)*map->width+tx]&31;
+  if(above==TERRAIN_BLACK_CANNON || above==TERRAIN_BLACK_OBELISK)base=31;
  }
- if(unlocked)for(y=0;y<m->height;++y)for(x=0;x<m->width;++x)for(i=0;i<6;++i)counts[i]+=(m->tiles[y*m->width+x]&31)==properties[i];
- selector_window(pixels,88,160,10,4);selector_map_name(pixels,96,168,64,unlocked?(const char *)Text_Get(m->name):"???????",0);
- selector_window(pixels,-8,128,10,9);
- for(i=0;i<16;++i){unsigned c=pal[i*2]|pal[i*2+1]<<8;c=(c&0x7bde)>>1;dim_palette[i*2]=(u8)c;dim_palette[i*2+1]=(u8)(c>>8);}
- for(i=0;i<6;++i){int px=4+(int)(i%3)*21,py=128+(int)(i/3)*28;
+ if(base+owner>=sizeof(art_data_021587e0_u16)/sizeof(mini_offsets[0]))return 0;
+ unsigned at=mini_offsets[base+owner]+y*2;
+ if(at>=sizeof(art_data_02149080_u16)/sizeof(mini_pictures[0]))return 0;
+ unsigned ink=(mini_pictures[at]>>(x*4))&15;
+ return ink?colour((const u8 *)mini_palette,ink):0;
+}
+
+/* MapPreview_Draw counts all cells, not just the visible preview crop.
+ * MapSelect_Draw orders its six icons base, airport, port, city, tower, silo. */
+static void selector_properties_spaced(u32 *pixels,const VersusMap *map,int unlocked,
+                                       int x,int y,int row_spacing)
+{
+ static const unsigned properties[]={TERRAIN_BASE,TERRAIN_AIRPORT,TERRAIN_PORT,
+  TERRAIN_CITY,TERRAIN_COM_TOWER,TERRAIN_SILO};
+ unsigned counts[6]={0};
+ u8 dim_palette[32];
+ const u8 *pal=property_palettes+property_info[6*2+1]*32;
+ if(unlocked)for(unsigned ty=0;ty<map->height;++ty)
+  for(unsigned tx=0;tx<map->width;++tx)
+   for(unsigned i=0;i<6;++i)counts[i]+=(map->tiles[ty*map->width+tx]&31)==properties[i];
+ for(unsigned i=0;i<16;++i){
+  unsigned c=pal[i*2]|pal[i*2+1]<<8;c=(c&0x7bde)>>1;
+  dim_palette[i*2]=(u8)c;dim_palette[i*2+1]=(u8)(c>>8);
+ }
+ for(unsigned i=0;i<6;++i){
+  int px=x+(int)(i%3)*21,py=y+(int)(i/3)*row_spacing;
   sprite(pixels,px,py,16,32,property_pictures+properties[i]*256,counts[i]?pal:dim_palette);
   if(counts[i])selector_number(pixels,px+(counts[i]<10?8:0),py+24,counts[i],266);
  }
+}
+
+/* Keep the original dual-screen arrangement at its retail row spacing. */
+static void selector_properties(u32 *pixels,const VersusMap *map,int unlocked,int x,int y)
+{
+ selector_properties_spaced(pixels,map,unlocked,x,y,28);
+}
+
+static int map_selector_preview(u32 *pixels,const VersusMap *m,int unlocked){
+ unsigned x,y;
+ int origin_x=(int)m->width>=48?((int)m->width-48)/2:-((48-(int)m->width+1)/2);
+ int origin_y=(int)m->height>=40?((int)m->height-40)/2:-((40-(int)m->height+1)/2);
+ if(map_background(pixels,1))return -1;
+ if(unlocked)for(y=0;y<160;++y)for(x=0;x<192;++x){
+  int tx=origin_x+(int)x/4,ty=origin_y+(int)y/4;
+  if(tx<0 || ty<0 || tx>=(int)m->width || ty>=(int)m->height)continue;
+  u32 ink=selector_tile_pixel(m,(unsigned)tx,(unsigned)ty,x%4,y%4);
+  if(ink)pixels[(y+16)*256+x+32]=ink;
+ }
+ selector_window(pixels,88,160,10,4);selector_map_name(pixels,96,168,64,unlocked?(const char *)Text_Get(m->name):"???????",0);
+ selector_window(pixels,-8,128,10,9);
+ selector_properties(pixels,m,unlocked,4,128);
  mode_heading(pixels,0x7d000005);return 0;
 }
 
