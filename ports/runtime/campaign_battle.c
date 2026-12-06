@@ -8,6 +8,7 @@
 #include "retail_ai/blast_effects.h"
 #endif
 #include "campaign_battle.h"
+#include "campaign_dialogue_skip.h"
 #include "campaign_skills.h"
 #include "campaign_experience.h"
 #include "campaign_objects.h"
@@ -105,6 +106,7 @@ void port_front_event_close(void);
 void port_feedback_marker(u32*,int,int,unsigned);
 extern u8 gGameFlagsLow[4];
 extern s16 gEventScriptOwnsInput;extern u16 gEventScriptKeys;
+const void *Text_Get(u32);
 
 int port_campaign_map(unsigned map)
 {
@@ -122,7 +124,7 @@ int port_campaign_playable(unsigned map)
  return !second || (linked_campaign_enabled && port_battle_campaign_second_map(map));
 }
 void port_campaign_reset(void){
- port_campaign_finale_reset();port_satellite_view_reset();port_campaign_experience_reset();linked_mission=(PortLinkedCampaign){0};active=debrief=dialogue=window=armed=survival_events=survival_intro=0;survival_intro_age=0;timer_scene=0;window_screen=window_army=1;helper_count=last_keys=text_id=0;song=UINT32_MAX;fade_left=muted_song=0;port_audio_music_fade(127,127,0);memset(data_022977f0,0,sizeof(data_022977f0));memset(gEventScriptQueue,0,sizeof(gEventScriptQueue));gEventScriptOwnsInput=0;port_front_event_close();}
+ port_campaign_finale_reset();port_satellite_view_reset();port_campaign_experience_reset();linked_mission=(PortLinkedCampaign){0};active=debrief=dialogue=window=armed=survival_events=survival_intro=0;survival_intro_age=0;timer_scene=0;window_screen=window_army=1;helper_count=last_keys=text_id=0;song=UINT32_MAX;fade_left=muted_song=0;port_audio_music_fade(127,127,0);memset(data_022977f0,0,sizeof(data_022977f0));memset(gEventScriptQueue,0,sizeof(gEventScriptQueue));gEventScriptOwnsInput=0;gEventSkipState=PORT_EVENT_SKIP_READY;port_front_event_close();}
 int port_campaign_active(void){return active && !survival_events;}
 int port_campaign_linked(void){return active && linked_mission.completed != NULL;}
 int port_campaign_busy(void){
@@ -373,9 +375,41 @@ void port_campaign_hint(void)
  EventScript_StartOrQueue(Ov000_gMapHeaders[map].hintScript);
 }
 
+/* Native counterpart of func_02014b28: only campaign map events, never
+ * Survival/War Room, the protected final-mission choice, or requested intel.
+ * The three original global event scripts are not hosted by this interpreter;
+ * its loaded map scripts have their own explicit protected choice callback. */
+static int campaign_dialogue_skip_allowed(void)
+{
+ if (survival_events || MAP_STATE->gameMode != GAME_MODE_CAMPAIGN ||
+     port_campaign_finale_choice(0) >= 0) return 0;
+ unsigned map = MAP_STATE->unk_1c4->mapId;
+ const MapHeader *header = &Ov000_gMapHeaders[map];
+ for (unsigned i = 0; i < EVENT_SCRIPT_SLOTS; ++i) {
+  const EventScriptCommand *start = data_022977f0[i].start;
+  if (start && (start == header->termsScript || start == header->hintScript)) return 0;
+ }
+ return 1;
+}
+
+static void campaign_finish_dialogue(int skipping)
+{
+ dialogue = 0;
+ for (unsigned i = 0; i < EVENT_SCRIPT_SLOTS; ++i)
+  if (data_022977f0[i].hold == 1) data_022977f0[i].hold = 0;
+ if (skipping) {
+  window = 0;
+  port_front_event_close();
+ } else if (gEventSkipState == PORT_EVENT_SKIP_PROTECTED) {
+  /* func_020154c4 clears the protected state after the text effect. */
+  gEventSkipState = PORT_EVENT_SKIP_READY;
+ }
+}
+
 static void stop(EventScriptSlot *slot){memset(slot,0,sizeof(*slot));}
 static BOOL command(s16 index){
  EventScriptSlot *slot=&data_022977f0[index];const EventScriptCommand *pc=slot->pc++;
+ if (port_event_skip_command(gEventSkipState, pc->opcode)) return TRUE;
  switch(pc->opcode){
  case EVENT_OP_JUMP:slot->pc=pc->u.jump;return TRUE;
  case EVENT_OP_JUMP_IF_TRUE:
@@ -444,11 +478,22 @@ static BOOL command(s16 index){
  case EVENT_OP_SET_FLAG:GameFlag_Set(pc->unk_08,1);return TRUE;
  case EVENT_OP_CLEAR_FLAG:GameFlag_Set(pc->unk_08,0);return TRUE;
  case EVENT_OP_JUMP_IF_FLAG_SET:if(GameFlag_IsSet(pc->unk_08))slot->pc=pc->u.jump;return TRUE;
- case EVENT_OP_SHOW_PICTURE:window_screen=pc->arg;picture=pc->unk_08;window=1;return FALSE;
- case EVENT_OP_CHANGE_PICTURE:picture=pc->unk_08;return FALSE;
+ case EVENT_OP_SHOW_PICTURE:
+  window_screen=pc->arg;picture=pc->unk_08;
+  if (gEventSkipState == PORT_EVENT_SKIPPING) return FALSE;
+  window=1;return FALSE;
+ case EVENT_OP_CHANGE_PICTURE:
+  picture=pc->unk_08;return gEventSkipState == PORT_EVENT_SKIPPING;
  case EVENT_OP_PRINT_WINDOW_TEXT:
+  /* A protected text interrupts the skip, even if Start was pressed in
+   * an earlier line of the same event. Keep the original command order. */
+  gEventSkipState=port_dialogue_next_state(gEventSkipState,
+      !campaign_dialogue_skip_allowed() || pc->arg==0x26000063 ||
+      port_dialogue_protected(Text_Get(pc->arg)));
+  if (gEventSkipState == PORT_EVENT_SKIPPING) return TRUE;
   text_id=pc->arg;port_front_event_context(window_screen,window_army);port_front_event_text(picture,text_id);dialogue=window=1;slot->hold=1;armed=0;return FALSE;
- case EVENT_OP_SLIDE_IN:window=dialogue=0;port_front_event_close();slot->wait=12;return FALSE;
+ case EVENT_OP_SLIDE_IN:window=dialogue=0;port_front_event_close();
+  if(gEventSkipState!=PORT_EVENT_SKIPPING)slot->wait=12;return FALSE;
  case EVENT_OP_SET_PALETTE:window_army=pc->unk_08;return TRUE;
  case EVENT_OP_LOAD_ARMY_PALETTE:{unsigned p=pc->unk_08==5?MAP_STATE->currentPlayer:(unsigned)pc->unk_08;window_army=p?MAP_STATE->players[p].armyColour:5;return TRUE;}
  case EVENT_OP_LOAD_CURRENT_ARMY_PALETTE:window_army=MAP_STATE->players[MAP_STATE->currentPlayer].armyColour;return TRUE;
@@ -536,11 +581,22 @@ int port_campaign_tick(unsigned held){
   }
  }
  int consumed=port_campaign_busy();
- if(dialogue){if(!held)armed=1;if(port_front_event_input(armed?pressed:0)){dialogue=0;for(unsigned i=0;i<EVENT_SCRIPT_SLOTS;++i)if(data_022977f0[i].hold==1)data_022977f0[i].hold=0;}}
+ if(dialogue){
+  if(!held)armed=1;
+  if(port_dialogue_start_requested(gEventSkipState,armed?pressed:0,
+                                  campaign_dialogue_skip_allowed())){
+   gEventSkipState=PORT_EVENT_SKIPPING;
+   campaign_finish_dialogue(1);
+  }else if(port_front_event_input(armed?pressed:0)){
+   campaign_finish_dialogue(0);
+  }
+ }
  for(unsigned i=0;i<EVENT_OP_COUNT;++i)data_021585c0[i]=command;
  gEventScriptKeys=0;
  for(s16 i=0;i<EVENT_SCRIPT_SLOTS;++i)EventScript_StepSlot(i);
  if(!EventScript_IsRunning()){
+  if(gEventSkipState==PORT_EVENT_SKIPPING)campaign_finish_dialogue(1);
+  gEventSkipState=PORT_EVENT_SKIP_READY;
   gEventScriptOwnsInput=0;
   if(gEventScriptQueue[0]){const EventScriptCommand *next=gEventScriptQueue[0];memmove(gEventScriptQueue,gEventScriptQueue+1,(EVENT_SCRIPT_QUEUE_SIZE-1)*sizeof(*gEventScriptQueue));gEventScriptQueue[EVENT_SCRIPT_QUEUE_SIZE-1]=NULL;EventScript_Start(next);}
  }

@@ -59,7 +59,7 @@ static void war_confirm(void){
 #ifndef AWDS_RETAIL_AI_INTEGRATION
   war_notice=1;return;
 #else
-  if(!dual_layout || !port_war_second_map(m->id)){war_notice=1;return;}
+  if(!port_war_second_map(m->id)){war_notice=1;return;}
 #endif
  }
  launch_pending=PORT_FRONT_LAUNCH_WAR_ROOM;
@@ -156,7 +156,7 @@ static int war_draw(u32 *p,int upper){
  corner(p,132,y,0,0);corner(p,196,y,1,0);corner(p,132,y+16,0,1);corner(p,196,y+16,1,1);
  selector_number(p,200,64,base/7+1,150);selector_icon(p,208,64,162);selector_number(p,216,64,(war_counts[war_list]+6)/7,150);
  sprite(p,224,96,32,32,map_tp3+512,common_palette);sprite(p,224,128,32,32,map_tp3+1024,common_palette);back_button(p);
- if(war_notice){selector_window(p,24,64,26,7);selector_map_name(p,32,76,192,"Linked battles require dual screens.",0);selector_map_name(p,32,100,192,"Press A or B to return.",0);}
+ if(war_notice){selector_window(p,24,64,26,7);selector_map_name(p,32,76,192,"Linked battle unavailable.",0);selector_map_name(p,32,100,192,"Press A or B to return.",0);}
  return 0;
 }
 

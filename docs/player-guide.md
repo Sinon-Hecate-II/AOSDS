@@ -14,7 +14,7 @@ The embedded worker is intended to run offline, without end-user development too
 
 ## Display and controls
 
-In **Options**, select the display mode and choose **Edit screen layout** to arrange the displays. Choose **Back to options**, then **Save changes** to apply display and save-format preferences. Dual screen is the default; stacked, side-by-side and bottom-focus presets are available for layout configuration. Single-screen mode uses one 256×192 display. It starts on the bottom screen; press **Tab** to view the top screen and again to return. Mouse/touch gestures are disabled when viewing the top screen. The startup intro automatically shows the upper-screen animation and transitions into a combined one-screen title with the original logo flash.
+In **Options**, select the display mode and choose **Edit screen layout** to arrange the displays. Choose **Back to options**, then **Save changes** to apply display and save-format preferences. Dual screen is the default; stacked, side-by-side and bottom-focus presets are available for layout configuration. Single-screen mode uses one 256×192 display. It starts on the bottom screen; press **Tab** to view the top screen and again to return. The combined single-screen Versus map selector disables screen swapping until you leave it; the lower CO setup is shared with dual-screen mode. Mouse/touch gestures are disabled when viewing the top screen. In linked Versus DS Battles, War Room and Campaign, the active battlefield is always shown on the lower view. Tab previews the upper view without issuing orders to the hidden map; return with Tab to play. When the turn advances to the other battlefield, the display automatically follows it. Linked battles require the retail AI build and the original map data, but not a dual-screen layout. The startup intro automatically shows the upper-screen animation and transitions into a combined one-screen title with the original logo flash.
 
 | Key | Function |
 | --- | --- |
@@ -27,6 +27,8 @@ In **Options**, select the display mode and choose **Edit screen layout** to arr
 | Enter / P | Start / Select |
 | Tab | Swap screens |
 | M | Toggle mute |
+
+In Normal and Hard Campaign, press **Start (Enter by default)** during an eligible mission briefing or battlefield dialogue to skip the remaining eligible conversation. Protected story choices and tutorial text still require their usual input. The briefing stops at Terms before CO deployment; Start does not automatically launch the mission from the briefing. A continues to reveal and advance text normally.
 
 Use **Options → Input bindings** to remap keyboard and controller actions, enable/disable controller input, or restore defaults. SDL-mapped controllers support D-pad, stick, buttons and triggers; see [bindings](contributors/input-bindings.md). Save changes to apply at the next launch.
 

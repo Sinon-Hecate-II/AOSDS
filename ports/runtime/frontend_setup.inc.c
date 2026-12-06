@@ -10,10 +10,8 @@
 #include "game/skills.h"
 #include "campaign_skills.h"
 extern u8 port_co_palettes[CO_COUNT][32];
-extern char port_co_battle_names[CO_COUNT][4];
 void port_front_icon(u32 *,unsigned,int,int);
 static unsigned setup_players(void){return versus_maps[versus_choice].players;}
-static unsigned setup_pair_start(void){unsigned n=setup_players(),p=setup_row/6*2;return p>=n?(n-1)/2*2:p;}
 static void setup_goal_bounds(unsigned *min,unsigned *max){
  extern s8 Ov000_gUrbanTerrain[];const VersusMap *m=&versus_maps[versus_choice];unsigned i,counts[5]={0},total=0,most=0;
  for(i=0;i<m->width*m->height;++i)if(Ov000_gUrbanTerrain[m->tiles[i]&31]){++total;++counts[m->tiles[i]>>5];}
@@ -89,12 +87,12 @@ static int setup_next(void) {
         return PORT_FRONT_LAUNCH_VERSUS;
     }
 #ifdef AWDS_RETAIL_AI_INTEGRATION
-    if (dual_layout) {
-        return PORT_FRONT_LAUNCH_TWO_FRONTS;
-    }
-#endif
+    /* The two map contexts are independent of the host display layout. */
+    return PORT_FRONT_LAUNCH_TWO_FRONTS;
+#else
     setup_blocked = 1;
     return PORT_FRONT_STAY;
+#endif
 }
 #include "campaign_skills.h"
 
@@ -109,45 +107,58 @@ static unsigned setup_skill_co(void)
  return setup_row%3?setup_partner[setup_row/3]:setup_co[setup_row/3];
 }
 
-static int setup_skill_available(void)
+/* Retail Skills_AreDisabled checks flag 0x27 for offline Versus.
+ * The battle MAP_STATE is not initialised for this match yet, so use the
+ * equivalent profile gate rather than consulting a previous game's mode. */
+static int setup_skills_enabled(void)
 {
- return port_campaign_skill_rank(setup_skill_co())!=0;
+ return GameFlag_IsSet(0x27);
 }
 
-static int setup_input(void){
+static void setup_open_skills(void)
+{
+ if(!setup_skills_enabled())return;
+ unsigned co=setup_skill_co();
+ if(co && port_campaign_skill_rank(co)){
+  port_unit_audio_effect(0x10006);
+  setup_skill_picker=force_rank_open_for(co,setup_sets[setup_row/3][setup_row%3]);
+ }else port_unit_audio_effect(0x10009);
+}
+
+/* VsSetup_HandleKeys: same CO buttons, set cycling and confirmation in both
+ * host layouts. The screen mode must not change the selection state machine. */
+static int setup_co_input(u16 pressed,u16 repeat)
+{
+ if(pressed&PAD_BUTTON_B){screen=PORT_FRONT_MAPS;setup_row=0;return 0;}
+ if(repeat&PAD_KEY_LEFT)setup_move_cursor(-1);
+ if(repeat&PAD_KEY_RIGHT)setup_move_cursor(1);
+ if(repeat&PAD_KEY_UP)setup_change(-1);
+ if(repeat&PAD_KEY_DOWN)setup_change(1);
+ if(setup_skills_enabled()){
+  if(pressed&PAD_BUTTON_L)setup_step_set(-1);
+  if(pressed&PAD_BUTTON_R)setup_step_set(1);
+  if(pressed&(PAD_BUTTON_X|PAD_BUTTON_SELECT)){
+   setup_open_skills();
+   return 0;
+  }
+ }
+ /* Preserve native team editing until the separate retail team page is ported. */
+ if(pressed&PAD_BUTTON_Y)setup_cycle_team(setup_row/3);
+ if(pressed&(PAD_BUTTON_A|PAD_BUTTON_START))return setup_next();
+ return 0;
+}
+
+static int setup_input(void)
+{
  if(setup_skill_picker){
   if(force_rank_input(gKeypad->pressed,gKeypad->repeat))setup_skill_picker=0;
   return 0;
  }
- if(dual_layout && screen==PORT_FRONT_CO_SETUP){
-  u16 pressed=gKeypad->pressed,repeat=gKeypad->repeat;
-  if(pressed&PAD_BUTTON_B){screen=PORT_FRONT_MAPS;setup_row=0;return 0;}
-  if(repeat&PAD_KEY_LEFT)setup_move_cursor(-1);
-  if(repeat&PAD_KEY_RIGHT)setup_move_cursor(1);
-  if(repeat&PAD_KEY_UP)setup_change(-1);
-  if(repeat&PAD_KEY_DOWN)setup_change(1);
-  if(GameFlag_IsSet(39)){
-   if(pressed&PAD_BUTTON_L)setup_step_set(-1);
-   if(pressed&PAD_BUTTON_R)setup_step_set(1);
-  }
-  if(pressed&(PAD_BUTTON_X|PAD_BUTTON_SELECT)){
-   if(setup_skill_available())setup_skill_picker=force_rank_open_for(setup_skill_co(),setup_sets[setup_row/3][setup_row%3]);
-   else port_unit_audio_effect(0x10009);
-   return 0;
-  }
-  /* Preserve native team editing until the separate retail team page is ported. */
-  if(pressed&PAD_BUTTON_Y)setup_cycle_team(setup_row/3);
-  if(pressed&(PAD_BUTTON_A|PAD_BUTTON_START))return setup_next();
-  return 0;
- }
- if((gKeypad->pressed&PAD_BUTTON_SELECT) && setup_skill_available()){
-  setup_skill_picker=force_rank_open_for(setup_skill_co(),setup_sets[setup_row/3][setup_row%3]);
-  return 0;
- }
- unsigned rows=screen==PORT_FRONT_CO_SETUP?setup_players()*3+1:10;
- if(gKeypad->pressed&PAD_BUTTON_B){screen=screen==PORT_FRONT_RULES?PORT_FRONT_CO_SETUP:PORT_FRONT_MAPS;setup_row=0;return 0;}
- if(screen==PORT_FRONT_CO_SETUP && (gKeypad->pressed&(PAD_BUTTON_L|PAD_BUTTON_R))){setup_row=(setup_pair_start()+2)%setup_players()*3;}
- if(screen==PORT_FRONT_CO_SETUP && (gKeypad->pressed&PAD_BUTTON_X))setup_cycle_team(setup_row<setup_players()*3?setup_row/3:0);
+ if(screen==PORT_FRONT_CO_SETUP)
+  return setup_co_input(gKeypad->pressed,gKeypad->repeat);
+ /* Match rules retain their independent input and layout. */
+ const unsigned rows=10;
+ if(gKeypad->pressed&PAD_BUTTON_B){screen=PORT_FRONT_CO_SETUP;setup_row=0;return 0;}
  if(gKeypad->repeat&PAD_KEY_DOWN)setup_row=(setup_row+1)%rows;
  if(gKeypad->repeat&PAD_KEY_UP)setup_row=(setup_row+rows-1)%rows;
  if(gKeypad->repeat&PAD_KEY_LEFT)setup_change(-1);
@@ -155,12 +166,6 @@ static int setup_input(void){
  if(gKeypad->pressed&PAD_BUTTON_START)return setup_next();
  if(gKeypad->pressed&PAD_BUTTON_A){if(setup_row==rows-1)return setup_next();setup_change(1);}
  return 0;
-}
-static void setup_portrait(u32 *pixels,unsigned co,int x,int y){
- static u8 portraits[CO_COUNT][960],ready[CO_COUNT];char path[64];unsigned px,py;
- if(!co)return;
- if(!ready[co]){snprintf(path,sizeof(path),"syogun/%s",port_co_battle_names[co]);if(load(path,portraits[co],960,1))return;ready[co]=1;}
- for(py=0;py<48;++py)for(px=0;px<40;++px){unsigned at=((py/8)*5+px/8)*32+(py&7)*4+(px&7)/2,index=portraits[co][at]>>((px&1)*4)&15;if(index && x+(int)px>=0 && x+(int)px<256 && y+(int)py>=0 && y+(int)py<192)pixels[(y+py)*256+x+px]=colour(port_co_palettes[co],index);}
 }
 /* VsSetup_GetPanelTileX and original res_versus one-map panel. */
 extern char port_co_medium_names[CO_COUNT][4];
@@ -214,9 +219,10 @@ static void setup_draw_skills(u32 *pixels,int x,int y,unsigned co,unsigned set){
  }
 }
 static void setup_arrow(u32 *pixels,int x,int y,int down){sprite(pixels,x,y,16,16,tp_icons2+(down?52:48)*32,common_palette);}
-static int setup_dual_cos(u32 *pixels,int upper){
+/* Both display modes present the original physical CO selection screens. */
+static int setup_draw_cos(u32 *pixels,int upper){
  unsigned p,co=setup_skill_co(),selected=setup_row%3<2?setup_sets[setup_row/3][setup_row%3]:0;
- int skills=GameFlag_IsSet(39);
+ int skills=setup_skills_enabled();
  if(upper){
   mode_heading(pixels,versus_ds?0x7d000018:0x7d000017);
   if(skills)for(unsigned i=0;i<4;++i){int x=32+(i%2)*112,y=80+(i/2)*48;setup_draw_skills(pixels,x,y,co,i);port_front_icon(pixels,ICON_TEAM_LETTERS+i,x+32,y-8);}
@@ -258,7 +264,7 @@ typedef struct SetupSettingsView {
 static void setup_draw_setting(u32 *pixels,unsigned row,SetupSettingsView view,int arrows)
 {
  const int x=setting_x[row];
- const int y=setting_y[row]+(dual_layout?0:8);
+ const int y=setting_y[row]+(dual_layout || versus_ds ? 0 : 8);
  static const unsigned weather_icons[]={305,307,306,308,304};
  const unsigned icons[]={
   view.fog?289:290,weather_icons[view.weather],309+view.land,290,290,290,
@@ -321,7 +327,7 @@ int port_front_battle_rules(u32 *pixels,int upper,unsigned selected)
   clipped_name(pixels,4,175,248,Text_Get(0x7f000000+help[selected]),0xffffffff);
  }else{
   for(unsigned row=0;row<ARRAY_COUNT(art_gVsSetupSettingRowX_u8);++row)setup_draw_setting(pixels,row,view,0);
-  int x=setting_x[selected],y=setting_y[selected]+(dual_layout?0:8);
+  int x=setting_x[selected],y=setting_y[selected]+(dual_layout || versus_ds ? 0 : 8);
   corner(pixels,x-2,y-2,0,0);
   corner(pixels,x+26,y-2,1,0);
   back_button(pixels);
@@ -330,10 +336,10 @@ int port_front_battle_rules(u32 *pixels,int upper,unsigned selected)
 }
 
 static int setup_draw(u32 *pixels,int upper){
- unsigned p,y;char line[64];
+ unsigned p,y;
  if(setup_skill_picker)return force_rank_draw(pixels,upper);
  if(map_background(pixels,upper))return -1;
- if(dual_layout && screen==PORT_FRONT_CO_SETUP)return setup_dual_cos(pixels,upper);
+ if(screen==PORT_FRONT_CO_SETUP)return setup_draw_cos(pixels,upper);
  if(upper){mode_heading(pixels,versus_ds?0x7d000018:0x7d000017);
   if(setup_panels_load())return -1;
   for(p=0;p<setup_players();++p){
@@ -345,28 +351,14 @@ static int setup_draw(u32 *pixels,int upper){
    port_front_icon(pixels,setup_cpu[p]?208:204+p,x+16,56);
   }
   for(y=174;y<192;++y)memset(pixels+y*256,0,256*sizeof(u32));
-  if(screen==PORT_FRONT_CO_SETUP)port_ui_text(pixels,4,175,setup_players()>2?"Q/E: Armies  C: Team  Z: CO/control":"Choose CO/control. C: Change team",0xffffffff);
-  else {unsigned ref=setup_row==0?0:setup_row==1?(setup_weather==4?1:setup_weather==0?2:setup_weather==1?3:setup_weather==2?4:5):setup_row==2?6+setup_land:setup_row==3?10:setup_row==4?11:setup_row==5?12:setup_row==6?13:setup_row==7?14+setup_visual:19+setup_ai;clipped_name(pixels,4,175,248,setup_blocked?"DS Battle requires dual display and retail CPU.":setup_row==9?(versus_ds?"Start this DS Battle":"Start this Normal Battle"):(const char *)Text_Get(0x7f000000+ref),0xffffffff);}return 0;}
- if(!dual_layout)port_ui_text(pixels,4,0,"NORMAL BATTLE",0xff152415);
- if(screen==PORT_FRONT_CO_SETUP){
-  for(p=setup_pair_start();p<setup_players() && p<setup_pair_start()+2;++p){unsigned row=p*3;int x=8+(int)(p%2)*112;
-   snprintf(line,sizeof(line),"Team %u [C]",setup_team[p]+1);port_ui_text(pixels,x+4,4,line,0xff152415);
-   selector_window(pixels,x,48,12,14);port_front_icon(pixels,setup_cpu[p]?208:204+p,x+32,24);
-   port_ui_text(pixels,x+4,52,"Front",0xff152415);port_ui_text(pixels,x+52,52,"Tag",0xff152415);
-   setup_portrait(pixels,setup_co[p],x+4,76);setup_portrait(pixels,setup_partner[p],x+48,76);
-   clipped_name(pixels,x+2,130,44,setup_co[p]?(const char *)Text_Get(gCoTable[setup_co[p]].name.id):"No CO",0xff152415);
-   clipped_name(pixels,x+48,130,44,setup_partner[p]?(const char *)Text_Get(gCoTable[setup_partner[p]].name.id):"None",0xff152415);
-   if(setup_row>=row && setup_row<row+3){int left=x+(setup_row==row+1?46:0),top=setup_row==row+2?22:70;
-    corner(pixels,left,top,0,0);corner(pixels,left+(setup_row==row+2?94:46),top,1,0);}
-  }
-  if(setup_skill_available())port_ui_text(pixels,12,148,"P: Skills",0xff162221);
-  port_ui_text(pixels,48,166,"Next: Match Options",setup_row==setup_players()*3?0xffd62828:0xff152415);
- }else{
+  {unsigned ref=setup_row==0?0:setup_row==1?(setup_weather==4?1:setup_weather==0?2:setup_weather==1?3:setup_weather==2?4:5):setup_row==2?6+setup_land:setup_row==3?10:setup_row==4?11:setup_row==5?12:setup_row==6?13:setup_row==7?14+setup_visual:19+setup_ai;clipped_name(pixels,4,175,248,setup_blocked?"DS Battle requires retail CPU integration.":setup_row==9?(versus_ds?"Start this DS Battle":"Start this Normal Battle"):(const char *)Text_Get(0x7f000000+ref),0xffffffff);}return 0;}
+ if(!dual_layout && !versus_ds)port_ui_text(pixels,4,0,"NORMAL BATTLE",0xff152415);
+ {
   SetupSettingsView view={setup_fog,setup_weather,setup_land,setup_funds,
                           setup_days,setup_goal,setup_powers,setup_visual,setup_ai};
   for(p=0;p<ARRAY_COUNT(art_gVsSetupSettingRowX_u8);++p)setup_draw_setting(pixels,p,view,1);
   if (setup_row<ARRAY_COUNT(art_gVsSetupSettingRowX_u8)) {
-   int x=setting_x[setup_row],y=setting_y[setup_row]+(dual_layout?0:8);
+   int x=setting_x[setup_row],y=setting_y[setup_row]+(dual_layout || versus_ds ? 0 : 8);
    corner(pixels,x-2,y-2,0,0);
    corner(pixels,x+26,y-2,1,0);
   }
@@ -419,11 +411,11 @@ static int setup_click(int x,int y){
   if(force_rank_pointer(x,y))setup_skill_picker=0;
   return 0;
  }
- if(dual_layout && screen==PORT_FRONT_CO_SETUP){
+ if(screen==PORT_FRONT_CO_SETUP){
   if(x>=224 && y>=160){screen=PORT_FRONT_MAPS;setup_row=0;return 0;}
   if(x>=224 && y>=128)return setup_next();
-  if(GameFlag_IsSet(39)){
-   if(x>=224 && y>=96 && y<128){if(setup_skill_available())setup_skill_picker=force_rank_open_for(setup_skill_co(),setup_sets[setup_row/3][setup_row%3]);return 0;}
+  if(setup_skills_enabled()){
+   if(x>=224 && y>=96 && y<128){setup_open_skills();return 0;}
    if(y>=152 && y<184 && x>=56 && x<88){setup_step_set(-1);return 0;}
    if(y>=152 && y<184 && x>=152 && x<184){setup_step_set(1);return 0;}
   }
@@ -432,15 +424,11 @@ static int setup_click(int x,int y){
    if(y>=64 && y<144){setup_row=p*3+(x>=left+24);if(y<80 || y>=128)setup_change(y<80?-1:1);return 0;}
   }}return 0;
  }
- if(x>=8 && x<104 && y>=144 && y<160 && setup_skill_available()){
-  setup_skill_picker=force_rank_open_for(setup_skill_co(),setup_sets[setup_row/3][setup_row%3]);return 0;
- }
- if(x>=224 && y>=160){screen=screen==PORT_FRONT_RULES?PORT_FRONT_CO_SETUP:PORT_FRONT_MAPS;setup_row=0;return 0;}
+ if(x>=224 && y>=160){screen=PORT_FRONT_CO_SETUP;setup_row=0;return 0;}
  if(x>=224 && y>=128)return setup_next();
- if(screen==PORT_FRONT_CO_SETUP){unsigned p=setup_pair_start()+(x>=112);if(y<20 && p<setup_players()){setup_cycle_team(p);return 0;}if(y>=160)setup_row=setup_players()*3;else if(p<setup_players())setup_row=p*3+(y<44?2:((x-(p%2?120:8))>=48?1:0));}
- else {
+ {
   for(unsigned row=0;row<ARRAY_COUNT(art_gVsSetupSettingRowX_u8);++row){
-   int left=setting_x[row],top=setting_y[row]+(dual_layout?0:8);
+   int left=setting_x[row],top=setting_y[row]+(dual_layout || versus_ds ? 0 : 8);
    if(x>=left+8 && x<left+24 && y>=top-16 && y<top+48 &&
        (y<top || y>=top+32)){
     setup_row=row;
@@ -455,8 +443,7 @@ static int setup_click(int x,int y){
   }
   return 0;
  }
- if((screen==PORT_FRONT_CO_SETUP && setup_row==setup_players()*3) || (screen==PORT_FRONT_RULES && setup_row==9))return setup_next();
- setup_change(x%72<36?-1:1);return 0;
+
 }
 
 void port_front_apply_setup(void){setup_commit_skill_sets();setup_apply_current(0);}

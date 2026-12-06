@@ -149,6 +149,6 @@
       "sources": []
     }
   },
-  "already_provided_functions": 2515,
+  "already_provided_functions": 2585,
   "note": "File-level lexical dependency inventory; preprocessor, data aliases, callback signatures and hardware services still require review."
 }

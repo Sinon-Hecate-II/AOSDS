@@ -1143,7 +1143,22 @@ static int war_room_checks(int retail){
  front_tap(PAD_KEY_RIGHT);CHECK(port_front_war_table()==1);CHECK(!port_front_click(40,48));CHECK(port_front_war_table()==0);
  front_tap(PAD_BUTTON_X);CHECK(port_front_war_position()==7);front_tap(PAD_BUTTON_Y);CHECK(port_front_war_position()==0);
  CHECK(!port_front_click(150,90));CHECK(port_front_war_position()==1);CHECK(!port_front_click(150,74));CHECK(port_front_war_position()==0);
- port_front_input(0);CHECK(port_front_input(PAD_BUTTON_A)==PORT_FRONT_LAUNCH_WAR_ROOM);port_front_input(0);CHECK(port_front_screen()==PORT_FRONT_WAR_ROOM);front_tap(PAD_BUTTON_B);CHECK(port_front_page()==2);CHECK(port_front_screen()==PORT_FRONT_MODES);CHECK(!runtime.failed);
+ port_front_input(0);CHECK(port_front_input(PAD_BUTTON_A)==PORT_FRONT_LAUNCH_WAR_ROOM);port_front_input(0);CHECK(port_front_screen()==PORT_FRONT_WAR_ROOM);
+#ifdef AWDS_RETAIL_AI_INTEGRATION
+ if(!retail){
+  /* The linked catalogue must permit the same unlocked map in either layout. */
+  front_tap(PAD_BUTTON_R);front_tap(PAD_BUTTON_R);front_tap(PAD_BUTTON_R);
+  CHECK(port_front_war_list()==3);
+  unsigned map=port_front_war_map();CHECK(port_war_second_map(map));
+  gGameFlagsMid.value[10+map/8]|=1u<<(map%8);
+  for(int dual=0;dual<=1;++dual){
+   port_front_dual(dual);port_front_input(0);
+   CHECK(port_front_input(PAD_BUTTON_A)==PORT_FRONT_LAUNCH_WAR_ROOM);
+   port_front_input(0);CHECK(port_front_war_map()==map);
+  }
+ }
+#endif
+ front_tap(PAD_BUTTON_B);CHECK(port_front_page()==2);CHECK(port_front_screen()==PORT_FRONT_MODES);CHECK(!runtime.failed);
  port_front_close();puts("PASS: War Room entry, map lists, page and ruleset switching, touch, map launch request and return");return 0;
 }
 static unsigned war_test_rules,war_test_map=139;

@@ -2,7 +2,7 @@
 
 [Contributor guide index](README.md)
 
-The game renders two 256×192 logical buffers independently. `sdl_runtime.c` composes them into a dual layout or displays one physical view. The single-screen default is lower; the configured screen-swap binding (Tab by default) is an edge-triggered host toggle and does not change DS input state or active game mode. During the boot sequence `port_sdl_intro_view` temporarily selects upper content, then the adapted title is presented in the single lower view. Mouse/touch coordinate mapping must reject upper-only view and account for layout and window scale.
+The game renders two 256×192 logical buffers independently. `sdl_runtime.c` composes them into a dual layout or displays one physical view. The single-screen default is lower; the configured screen-swap binding (Tab by default) is an edge-triggered host toggle and does not change DS input state or active game mode. `port_front_screen_swap_allowed` supplies the screen policy; `port_sdl_set_swap_allowed` forces the lower view when entering the combined Versus map selector and blocks both keyboard and controller swap edges until leaving it. For single-screen linked Versus, War Room and Campaign (including linked deployment), the host follows the current playable front and suppresses DS inputs while viewing the upper screen; it waits for button release when returning. The pure host policy in `ports/windows/linked_display.h` is covered by `native_linked_display_policy`; it does not alter turn order. Both configured swap bindings use `port_sdl_request_screen_swap`, which cancels pointer gestures. During the boot sequence `port_sdl_intro_view` temporarily selects upper content, then the adapted title is presented in the single lower view. Mouse/touch coordinate mapping must reject upper-only view and account for layout and window scale.
 
 | Identifier | Meaning |
 |---|---|
@@ -21,9 +21,9 @@ The game renders two 256×192 logical buffers independently. `sdl_runtime.c` com
 
 These source links identify the complete relevant block. Read the statements in order; the annotations explain the key locals, branches and invariants.
 
-- [`port_sdl_bottom_point` — lines 68–71](../../ports/windows/sdl_runtime.c#L68-L71): `x/y` are mutable host pointer coordinates. The display-mode check rejects upper-only single-screen interaction; layout conversion must produce valid lower-screen coordinates before the game handles touch.
-- [`port_sdl_poll` — lines 211–258](../../ports/windows/sdl_runtime.c#L211-L258): The SDL event path translates host input and tracks pointer events separately from DS button state. Screen-swap handling belongs here, not in original menu code.
-- [`port_sdl_present` — lines 265–275](../../ports/windows/sdl_runtime.c#L265-L275): The input pointer identifies the lower buffer. Upper pixels are supplied separately; display mode and intro/manual upper state decide which buffer is presented. No rule logic belongs in this function.
+- [`port_sdl_bottom_point` — lines 74–77](../../ports/windows/sdl_runtime.c#L74-L77): `x/y` are mutable host pointer coordinates. The display-mode check rejects upper-only single-screen interaction; layout conversion must produce valid lower-screen coordinates before the game handles touch.
+- [`port_sdl_poll` — lines 227–268](../../ports/windows/sdl_runtime.c#L227-L268): The SDL event path translates host input and tracks pointer events separately from DS button state. Screen-swap handling belongs here, not in original menu code.
+- [`port_sdl_present` — lines 275–285](../../ports/windows/sdl_runtime.c#L275-L285): The input pointer identifies the lower buffer. Upper pixels are supplied separately; display mode and intro/manual upper state decide which buffer is presented. No rule logic belongs in this function.
 
 ## Source files and line references
 

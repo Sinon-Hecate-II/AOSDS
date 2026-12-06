@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <wchar.h>
 /* Default updater release tag follows the visible checkpoint. */
-#define AWDS_CHECKPOINT_VERSION L"V2.70"
+#define AWDS_CHECKPOINT_VERSION L"V2.74"
 #define AWDS_CHECKPOINT_TITLE L"Advanced Orbital Strike DS " AWDS_CHECKPOINT_VERSION
 #include "launcher_changelog_history.h"
 #define LAUNCHER_HISTORY_LINE_COUNT (sizeof(launcher_history_lines)/sizeof(launcher_history_lines[0]))

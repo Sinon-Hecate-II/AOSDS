@@ -433,6 +433,21 @@ static int campaign_keys(u16 pressed,u16 repeat){
   if(campaign_y<0)campaign_y=0;
   if(campaign_y>48)campaign_y=48;
  }
+ /* CampaignMap_StartMissionScript starts the retail skip-permitting task
+  * (func_02014c38). The native briefing is a flattened dialogue list;
+  * advance only to the first protected line, or the separate Terms screen.
+  * Never use this action to confirm CO deployment or launch a mission. */
+ if(campaign_phase==5 && (pressed&PAD_BUTTON_START)){
+  if(port_dialogue_protected(Text_Get(campaign_current_dialogue()->text)))return 0;
+  do {
+   if(++campaign_line>=campaign_front_missions[campaign_mission].count){
+    campaign_phase=6;
+    break;
+   }
+  }while(!port_dialogue_protected(Text_Get(campaign_current_dialogue()->text)));
+  campaign_text(campaign_current_dialogue()->text);
+  return 0;
+ }
  if(!(pressed&PAD_BUTTON_A))return 0;
  if (campaign_phase == 4) {
   if (campaign_scroll_frame < 60) {

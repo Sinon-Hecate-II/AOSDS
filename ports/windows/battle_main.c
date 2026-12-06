@@ -42,12 +42,36 @@ void Counter_IncrementCapped(u32 *counter);
 #include "native_startup.h"
 const void *Text_Get(u32);
 #include "native_memory.h"
+#include "linked_display.h"
 #include <stdio.h>
 #include <string.h>
 static PortTaskRuntime runtime;
 static uint32_t pixels[256*192],upper_pixels[256*192];
 int MainLoop_GetFrameCount(void);
 static int two_front_views,rendered_front;
+/* A DS Battle always routes the current playable world through the lower
+ * buffer. The single-screen upper view is a read-only look at the other
+ * world (or the original upper information screen), never a turn switch. */
+static PortLinkedDisplay linked_display = {.front = -1};
+static int single_ds_battle(int frontend)
+{
+ if(frontend || port_sdl_dual())return 0;
+ /* Deployment has two maps before the linked turn scheduler is started. */
+ return port_two_front_active() ||
+        (MAP_STATE->twoMaps && (port_campaign_setup_active() || port_war_setup_active()));
+}
+static void follow_ds_battle_front(int frontend)
+{
+ int enabled=single_ds_battle(frontend);
+ /* Original Map_IsThisMapsTurn and Turn_AdvanceToNextPlayer choose the world. */
+ if(port_linked_display_follow(&linked_display,enabled,enabled?(int)port_two_front_current():-1))
+  port_sdl_show_bottom();
+}
+static uint16_t ds_battle_visible_input(int frontend,uint16_t held)
+{
+ return port_linked_display_input(&linked_display,single_ds_battle(frontend),port_sdl_showing_upper(),held);
+}
+
 static int prepare_two_front_views(void){
  if(!port_two_front_active()){two_front_views=0;return 0;}
  if(!two_front_views){if(port_map_view_init_pair())return -1;two_front_views=1;rendered_front=(int)port_two_front_current();}
@@ -87,7 +111,11 @@ static unsigned advance_battle_wipe(unsigned progress)
 }
 
 static int present_frame(int front){
+ /* Apply the new screen policy before presentation, including the frame
+  * that enters or leaves map selection. The next poll uses this same lock. */
+ port_sdl_set_swap_allowed(!front || port_front_screen_swap_allowed());
  port_sdl_intro_view(front && port_front_intro_frame());
+ follow_ds_battle_front(front);
  int upper_visible=port_sdl_dual() || port_sdl_showing_upper();
  int wiping=front?battle_wipe_close!=0:battle_wipe_open<BATTLE_WIPE_END;
  unsigned progress=front?battle_wipe_close:battle_wipe_open;
@@ -351,7 +379,8 @@ int main(int argc,char **argv) {
  if(retail_record){fprintf(stderr,"--record requires --import-save\n");return 2;}
  if(port_sdl_display_mode(dual))return 2;
  port_front_dual(dual);
- port_campaign_enable_linked(dual);
+ /* Linked campaign support depends on the retail AI build, not the layout. */
+ port_campaign_enable_linked(1);
  port_front_campaign_unlock_all(unlock_campaign);
  if(argc==2 && (!strcmp(argv[1],"--intro-preview") || !strcmp(argv[1],"--intro-preview-smoke")))return intro_preview(!strcmp(argv[1],"--intro-preview-smoke"));
  unsigned frame=0,visual_frame=0;
@@ -434,7 +463,9 @@ int main(int argc,char **argv) {
  port_power_present_enable(1);port_power_present_dual(dual);
  port_match_result_enable(1);
  port_sdl_intro_view(front && port_front_intro_frame());
+ port_sdl_set_swap_allowed(!front || port_front_screen_swap_allowed());
  while(port_sdl_poll(&keys)) {
+  keys=ds_battle_visible_input(front,keys);
   Counter_IncrementCapped(&gPlayRecords.playFrames);
   PortPointerEvent pointer;
   int in_sound_room=front&&port_front_screen()==PORT_FRONT_SOUND_ROOM;
@@ -459,7 +490,15 @@ int main(int argc,char **argv) {
    }
    if (ds_launch_smoke) {
     if (menu_frame == 69) keys = PAD_KEY_DOWN;
-    if (menu_frame == 74) keys = PAD_KEY_RIGHT;
+    /* Both layouts must select the same second map, not jump by their
+     * different page widths. Alara Range is nine rows after Bean Island. */
+    if (menu_frame == 74) {
+     if(dual)keys=PAD_KEY_RIGHT;
+     else{
+      for(unsigned i=0;i<9;++i){port_front_input(0);port_front_input(PAD_KEY_DOWN);}
+      keys=0;
+     }
+    }
     if (menu_frame == 76) keys = PAD_BUTTON_A;
     if (menu_frame == 79 || menu_frame == 81) keys = PAD_BUTTON_START;
    }
@@ -567,7 +606,8 @@ int main(int argc,char **argv) {
     if (ds_launch_smoke) {
      if (!linked_versus || !port_two_front_active() || !port_two_front_other_open() ||
          MAP_STATE->unk_1c4->mapId != port_front_first_map() ||
-         MAP_STATE->secondMapId != port_front_second_map()) {
+         MAP_STATE->secondMapId != port_front_second_map() ||
+         port_front_first_map()!=1 || port_front_second_map()!=10) {
       fprintf(stderr, "DS launch smoke did not start the selected map pair\n");
       goto done;
      }
@@ -576,9 +616,37 @@ int main(int argc,char **argv) {
       if (port_map_camera_draw_current(pixels) || present_frame(0)) goto done;
       if (progress==9*BATTLE_WIPE_SPEED) dump_frame("build/native/versus-corner-wipe.ppm");
      }
-     if (port_map_camera_draw_current(pixels) || present_frame(0)) goto done;
+     if (port_map_camera_draw_current(pixels)) goto done;
+     port_feedback_cursor(pixels,visual_frame);
+     port_battle_draw_field_hud(pixels,dual);
+     if(present_frame(0))goto done;
      dump_frame("build/native/versus-corner-wipe-full.ppm");
-     puts("PASS: DS Battle launched from Versus with both selected maps");
+     printf("PASS: DS Battle launched from Versus with maps %u and %u\n",
+            port_front_first_map(),port_front_second_map());
+     if(!dual){
+      if(!single_ds_battle(0) || linked_display.front!=0 || port_sdl_showing_upper())goto done;
+      if(ds_battle_visible_input(0,0)!=0 || ds_battle_visible_input(0,PAD_KEY_RIGHT)!=PAD_KEY_RIGHT)goto done;
+      if(!port_sdl_request_screen_swap() || !port_sdl_showing_upper())goto done;
+      int tx=32,ty=32;
+      if(port_sdl_bottom_point(&tx,&ty) || ds_battle_visible_input(0,PAD_BUTTON_A|PAD_KEY_RIGHT)!=0)goto done;
+      if(present_frame(0) || port_two_front_current()!=0)goto done;
+      dump_frame("build/native/ds-single-other-front.ppm");
+      if(!port_sdl_request_screen_swap() || port_sdl_showing_upper())goto done;
+      if(ds_battle_visible_input(0,PAD_BUTTON_A)!=0 || ds_battle_visible_input(0,0)!=0 ||
+         ds_battle_visible_input(0,PAD_BUTTON_A)!=PAD_BUTTON_A)goto done;
+      /* Original turn progression: both players on primary, then secondary.
+       * Leave upper preview visible at handoff; the active map must take over. */
+      if(!port_sdl_request_screen_swap() || !port_turn_end() || port_two_front_current()!=0 ||
+         !port_turn_end() || port_two_front_current()!=1 || prepare_two_front_views())goto done;
+      if(port_map_camera_draw_current(pixels))goto done;
+      port_feedback_cursor(pixels,visual_frame);
+      port_battle_draw_field_hud(pixels,0);
+      if(present_frame(0) || port_sdl_showing_upper() || linked_display.front!=1)goto done;
+      dump_frame("build/native/ds-single-secondary-active.ppm");
+      if(ds_battle_visible_input(0,PAD_BUTTON_A)!=0 || ds_battle_visible_input(0,0)!=0 ||
+         ds_battle_visible_input(0,PAD_KEY_RIGHT)!=PAD_KEY_RIGHT)goto done;
+      puts("PASS: read-only upper preview, input release, and automatic active-front handoff");
+     }else if(port_sdl_request_screen_swap())goto done;
      status = 0;
      goto done;
     }
@@ -771,7 +839,14 @@ int main(int argc,char **argv) {
        data_027c027c->unk_48[1]->players[1].controller!=PLAYER_CONTROLLER_AI ||
        !two_front_views))goto done;
    if(present_frame(0))goto done;
-   char shot[96];snprintf(shot,sizeof(shot),"build/native/campaign-live-%u.ppm",campaign_smoke_mission+1);dump_frame(shot);printf("PASS: SDL dual-screen campaign mission %u, original briefing, CO setup, deployment and tutorial completion\n",campaign_smoke_mission+1);status=0;goto done;
+   if(!dual && port_two_front_active()){
+    if(!single_ds_battle(0) || linked_display.front!=(int)port_two_front_current() || port_sdl_showing_upper())goto done;
+    if(!port_sdl_request_screen_swap() || ds_battle_visible_input(0,PAD_BUTTON_A)!=0)goto done;
+    if(present_frame(0) || !port_sdl_request_screen_swap())goto done;
+    if(ds_battle_visible_input(0,PAD_BUTTON_A)!=0 || ds_battle_visible_input(0,0)!=0 ||
+       ds_battle_visible_input(0,PAD_BUTTON_A)!=PAD_BUTTON_A)goto done;
+   }
+   char shot[96];snprintf(shot,sizeof(shot),dual?"build/native/campaign-live-%u.ppm":"build/native/campaign-live-single-%u.ppm",campaign_smoke_mission+1);dump_frame(shot);printf("PASS: SDL %s-screen campaign mission %u, original briefing, CO setup, deployment and tutorial completion\n",dual?"dual":"single",campaign_smoke_mission+1);status=0;goto done;
   }
   if(campaign_smoke && frame>6000){fprintf(stderr,"campaign live smoke exceeded frame guard\n");goto done;}
   if(route_smoke && frame==2)dump_frame("build/native/route-preview.ppm");

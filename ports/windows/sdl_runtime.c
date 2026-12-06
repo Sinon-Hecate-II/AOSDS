@@ -49,7 +49,7 @@ static PortFramePacer frame_pacer;
 static PortIntroClock intro_clock;
 unsigned port_sdl_intro_steps(int music_backed){return port_intro_clock_steps(&intro_clock,sdl_fn_GetPerformanceCounter(),sdl_fn_GetPerformanceFrequency(),music_backed);}
 static void *window,*renderer,*texture;
-static int dual_screen=1, single_upper, intro_view;
+static int dual_screen=1, single_upper, intro_view, swap_allowed=1;
 static InputBindings bindings;
 static int pad_swap_held, pad_focused;
 static void *(*sdl_fn_GetKeyboardFocus)(void);
@@ -62,6 +62,12 @@ void port_sdl_intro_view(int active){
  if(!dual_screen && active && !intro_view)single_upper=0;
  intro_view=active!=0;
 }
+void port_sdl_set_swap_allowed(int allowed){
+ swap_allowed=allowed!=0;
+ if(!swap_allowed)single_upper=0;
+}
+static int can_swap_screen(void){return !dual_screen && !intro_view && swap_allowed;}
+void port_sdl_show_bottom(void){single_upper=0;}
 int port_sdl_showing_upper(void){return !dual_screen && (intro_view || single_upper);}
 const uint32_t *port_sdl_visible_pixels(const uint32_t *bottom){return port_sdl_showing_upper()?upper_pixels:bottom;}
 void port_sdl_upper(const uint32_t *pixels){memcpy(upper_pixels,pixels,sizeof(upper_pixels));}
@@ -131,6 +137,16 @@ static void queue_pointer(PortPointerPhase phase,int x,int y)
  pointer_events[pointer_count++]=(PortPointerEvent){phase,x,y};
  if(phase==PORT_POINTER_PRESS)pointer_held=1;
 }
+int port_sdl_request_screen_swap(void)
+{
+ if(!can_swap_screen())return 0;
+ /* Drop queued gestures and cancel any gesture already delivered to the game. */
+ pointer_count=pointer_read=0;
+ queue_pointer(PORT_POINTER_CANCEL,0,0);
+ pointer_held=0;
+ single_upper=!single_upper;
+ return 1;
+}
 static int (*sdl_fn_SetHint)(const char *,const char *);
 static int (*sdl_fn_RenderSetLogicalSize)(void *,int,int);
 static const char *failure="SDL2 runtime is unavailable";
@@ -148,7 +164,7 @@ void port_sdl_close(void) {
  if(audio_device){sdl_fn_CloseAudioDevice(audio_device);audio_device=0;}
  if(use_driver){fprintf(stderr,"SDAT audio: %u requests, %u unresolved\n",awds_driver_runtime_requests(),awds_driver_runtime_missing());awds_driver_runtime_close();use_driver=0;}
  audio_output=effect_output=0;muted=m_key=0;intro_clock=(PortIntroClock){0};
- single_upper=intro_view=0;pointer_held=0;pointer_read=pointer_count=0;
+ single_upper=intro_view=0;swap_allowed=1;pointer_held=0;pointer_read=pointer_count=0;
  if(texture && sdl_fn_DestroyTexture) sdl_fn_DestroyTexture(texture);
  if(renderer && sdl_fn_DestroyRenderer) sdl_fn_DestroyRenderer(renderer);
  if(window && sdl_fn_DestroyWindow) sdl_fn_DestroyWindow(window);
@@ -156,7 +172,7 @@ void port_sdl_close(void) {
  if(library) { if(sdl_fn_Quit) sdl_fn_Quit(); CLOSE(); library=0; }
 }
 int port_sdl_open(const char *title) {
- single_upper=intro_view=0;pad_swap_held=pad_focused=0;
+ single_upper=intro_view=0;swap_allowed=1;pad_swap_held=pad_focused=0;
  bindings=input_defaults();input_parse(getenv(AWDS_INPUT_ENV),&bindings);
  screen_layout=screen_layout_preset(0);
  if(dual_screen)screen_layout_parse(getenv(SCREEN_LAYOUT_ENV),&screen_layout);
@@ -221,12 +237,8 @@ int port_sdl_poll(uint16_t *buttons) {
  while(sdl_fn_PollEvent(&event)){
   if(event.type==0x100)return 0;
   /* SDL_KEYDOWN: configured host-only swap, ignoring repeats and dual mode. */
-  if(event.type==0x300 && event.key.scancode==bindings.key[INPUT_SWAP] && !event.key.repeat && !dual_screen && !intro_view){
-   /* Drop queued gestures and cancel any gesture already delivered to the game. */
-   pointer_count=pointer_read=0;
-   queue_pointer(PORT_POINTER_CANCEL,0,0);pointer_held=0;
-   single_upper=!single_upper;swapped=1;
-  }
+  if(event.type==0x300 && event.key.scancode==bindings.key[INPUT_SWAP] && !event.key.repeat)
+   swapped|=port_sdl_request_screen_swap();
   if(event.type==0x401 && event.mouse.button==1)
    queue_pointer(PORT_POINTER_PRESS,event.mouse.x,event.mouse.y);
   if(event.type==0x400 && pointer_held)
@@ -248,10 +260,8 @@ int port_sdl_poll(uint16_t *buttons) {
  uint32_t pad=controller_poll();
  int focused=sdl_fn_GetKeyboardFocus()==window;
  int pad_swap=input_pad_action(&bindings,pad,INPUT_SWAP);
- if(focused && pad_focused && pad_swap && !pad_swap_held && !swapped && !dual_screen && !intro_view){
-  pointer_count=pointer_read=0;queue_pointer(PORT_POINTER_CANCEL,0,0);pointer_held=0;
-  single_upper=!single_upper;
- }
+ if(focused && pad_focused && pad_swap && !pad_swap_held && !swapped)
+  port_sdl_request_screen_swap();
  pad_swap_held=pad_swap;pad_focused=focused;
  *buttons=input_ds_bits(&bindings,keys,key_count,focused?pad:0);
  return 1;

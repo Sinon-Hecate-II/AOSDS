@@ -39,3 +39,7 @@ Companion to [Campaign](../campaign.md) and [Force Rank](../force-rank.md). The 
 ## Regression cases
 
 Use Normal Mission 5 (Jake/Rachel/Max), Hard Mission 1, a mission with a fixed primary/partner, and a dual-front mission. For each, verify holes, required slots, wrap direction, duplicate swaps, B from list, B from overview, Start confirm, R info and X skills. Keep mission fixtures separate from natural progression evidence.
+
+## Dialogue skip
+
+Press Start during an eligible briefing to stop at Terms or protected text; confirm deployment separately. In battle, Start requests skip only while eligible text is active. Keep regular event callbacks and waits executing, and verify protected final-mission choices and linked-front handoffs in retail comparisons.

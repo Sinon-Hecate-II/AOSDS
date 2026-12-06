@@ -22,7 +22,14 @@ int port_sdl_display_mode(int dual);
 int port_sdl_dual(void);
 /* Intro automatically shows the upper display; manual Tab is available afterwards. */
 void port_sdl_intro_view(int active);
+/* A combined menu may require the lower view; releasing the lock does not
+ * restore a previously selected upper view. Applies to every swap binding. */
+void port_sdl_set_swap_allowed(int allowed);
 int port_sdl_showing_upper(void);
+/* Follow the playable lower screen after a linked battlefield handoff. */
+void port_sdl_show_bottom(void);
+/* Same host-only swap operation for keyboard and controller bindings. */
+int port_sdl_request_screen_swap(void);
 const uint32_t *port_sdl_visible_pixels(const uint32_t *bottom);
 void port_sdl_upper(const uint32_t *);
 int port_sdl_bottom_point(int *,int *);

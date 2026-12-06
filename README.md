@@ -17,7 +17,7 @@ Windows x64 is the current development and playable target. PlayStation Vita is 
 | Native Windows gameplay | Working in maintainer testing |
 | Campaign and Normal Battle | Working in maintainer testing; campaign parity review continues |
 | War Room, Survival and Combat | Implemented; mode-specific verification in contributor guides |
-| DS Battle | Implemented; complete linked-front retail verification pending |
+| DS Battle | Single and dual screen; complete linked-front retail verification pending |
 | System Menu and Design Room | Implemented; see mode-specific guides |
 | Wireless and Mods | Interface placeholders; no multiplayer/mod loading |
 | Keyboard and controller bindings | Configurable; mapped SDL2 devices supported |

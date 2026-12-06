@@ -11,6 +11,7 @@ unsigned port_front_shop_page(void);
 unsigned port_front_shop_prompt(void);
 enum PortFrontScreen { PORT_FRONT_TITLE,PORT_FRONT_MODES,PORT_FRONT_NOTICE,PORT_FRONT_START_VERSUS,PORT_FRONT_MAPS,PORT_FRONT_CO_SETUP,PORT_FRONT_RULES,PORT_FRONT_CAMPAIGN,PORT_FRONT_DESIGN,PORT_FRONT_DISPLAY,PORT_FRONT_CAMPAIGN_SLOTS,PORT_FRONT_CAMPAIGN_DIFFICULTY,PORT_FRONT_HISTORY,PORT_FRONT_WAR_ROOM,PORT_FRONT_SHOP,PORT_FRONT_SOUND_ROOM,PORT_FRONT_DESIGN_CO,PORT_FRONT_SURVIVAL,PORT_FRONT_COMBAT,PORT_FRONT_GALLERY };
 void port_front_dual(int enabled);
+int port_front_screen_swap_allowed(void);
 void port_front_intro_enable(int);
 int port_front_intro_active(void);
 int port_front_intro_frame(void);

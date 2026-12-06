@@ -4,7 +4,7 @@
 
 [Contributor guide index](README.md)
 
-Start opens page 13; Continue selects the saved Versus suspend. `versus_mode(ds)` filters the map catalogue for the chosen battle type. The six list categories retain independent cursors; DS Battle requires two suitable maps. Map selection opens CO setup then rules. `setup_next` returns `PORT_FRONT_LAUNCH_VERSUS` or `PORT_FRONT_LAUNCH_TWO_FRONTS`; the latter is currently gated by retail AI integration and dual layout. Do not claim single-screen DS Battle support from main-menu parity.
+Start opens page 13; Continue selects the saved Versus suspend. `versus_mode(ds)` filters the map catalogue for the chosen battle type. The six list categories retain independent cursors; DS Battle requires two suitable maps. Map selection opens CO setup then rules. `setup_next` returns `PORT_FRONT_LAUNCH_VERSUS` or `PORT_FRONT_LAUNCH_TWO_FRONTS`; the latter requires retail AI integration but works with either host layout.
 
 | Identifier | Meaning |
 |---|---|
@@ -21,13 +21,25 @@ Start opens page 13; Continue selects the saved Versus suspend. `versus_mode(ds)
 
 ## Single-screen map selection
 
-Normal and DS Battle setup use the same filtered map catalogue and selected map ID in both layouts. Dual screen retains its 3×9 map grid and original upper preview. Single screen instead composes the heading, category strip, five map rows, property counts and a fitted minimap in the primary lower buffer, with the original upper preview available through the screen-swap binding. This is a host layout adaptation, not a new retail mode.
+Normal and DS Battle setup use the same filtered map catalogue and selected map ID in both layouts. Dual screen retains its 3×9 map grid and original upper preview. Single screen instead composes the heading, category strip, five map rows, property counts and a fitted minimap in the primary lower buffer, with screen swapping disabled while this combined selector is active. This is a host layout adaptation, not a new retail mode.
 
 - `single_map_first` is the first visible **relative** map index in the active category; it is clamped to `max(0, count - SINGLE_MAP_ROWS)` and adjusted to keep `versus_choice` visible. Category changes preserve the selected index in `versus_saved` and reset the viewport. No additional profile or save fields are written.
 - `SINGLE_MAP_LIST_*`, `SINGLE_MAP_ROW_*`, `SINGLE_MAP_TRACK_*`, and `SINGLE_MAP_CATEGORY_*` define logical DS pixels shared by drawing and pointer hit testing. Use Up/Down to move one row, Left/Right to jump five, X/Y for page navigation, L/R or the visible arrows to change category, and A/B to confirm/cancel. Click a different map to highlight it; click the selected map again to confirm. Dragging rows changes the highlight without confirming. The scrollbar keeps the selected row within its moving five-row viewport and clamps drag coordinates outside the track.
 - `single_map_thumb_height`, `single_map_scroll_begin`, and `single_map_scroll_to` derive proportional thumb size, grab offset and bounded relative position. `single_map_list` reuses the original first-column list background, font, corners and palette; its text colours are presentation only, not new unlock rules. The five 19-pixel rows and seven-pixel scrollbar fit entirely between the original red top and blue bottom frame tiles. The scrollbar uses the original row-edge and border colours. `single_map_title` draws only the original mode-letter sprites, not the decorative ends. `selector_properties_spaced` uses the same original property icons and counts with compact row spacing; the dual-screen wrapper retains the original 28-pixel spacing.
 - `selector_tile_pixel` decodes the original four-by-four terrain pictures using the same tables as retail [`MapPreview_DrawBlock`](../../src/game/main/menus/map_preview_draw_block.c). `selector_properties` counts all map cells in the original six-icon order (base, airport, port, city, communications tower, silo), following [`MapPreview_Draw`](../../src/game/main/menus/map_preview_draw.c) and [`MapSelect_Draw`](../../src/game/main/menus/map_select_draw.c). The single-screen preview fits the whole map, preserving aspect ratio. The dual upper preview keeps its centred 48×40-tile crop. Category artwork, list frames, arrows and property icons are loaded from the original asset banks; no new retail asset is distributed.
-- DS Battle retains first/second map selection and cancellation, including its original stage indicator. The existing two-front gameplay launch restrictions remain unchanged.
+- DS Battle retains first/second map selection and cancellation, including its original stage indicator. The selected pair is passed unchanged to linked battle initialization.
+
+## Shared CO selection
+
+Both layouts use `setup_draw_cos`, `setup_co_input` and the same pointer hitboxes. Single screen presents the lower CO selection buffer directly; the screen-swap binding is available again after map selection, including for the four upper skill-set previews. Left/Right selects a controller or commander control; Up/Down changes its value. A/Start advances, B returns, and Y opens the existing team editor.
+
+`setup_skills_enabled` checks original profile flag `0x27` before drawing skill strips or accepting skill inputs. Retail [`skills_are_disabled`](../../src/game/main/skills/skills_are_disabled.c) and [`co_exp_check_first_level_up`](../../src/game/main/menus/co_exp_check_first_level_up.c) are the reference for the initial Force Rank unlock. Do not enable skills on a fresh profile merely because a different retail save displays them. When unlocked, L/R cycles the four sets, and X/Select opens the selected ranked CO's skill editor. The original [`vs_setup_handle_keys`](../../src/game/main/menus/vs_setup_handle_keys.c) and [`vs_setup_redraw_skills`](../../src/game/main/menus/vs_setup_redraw_skills.c) define this selection flow. The four upper previews and selected lower strip use the same equipped-skill data in both layouts.
+
+## Single-screen DS Battle
+
+The current playable world is always the lower framebuffer; the upper buffer uses the existing other-map renderer and information views. `setup_next` no longer requires dual display. Rules and hitboxes use the same DS Battle coordinates in both layouts. [`Map_IsThisMapsTurn`](../../src/game/main/map/map_is_this_maps_turn.c) defines day priority and first-front ties, and `port_two_front_after_advance` follows it. `port_front_prepare_two_maps` and the original two-front runtime remain responsible for the selected maps, COs, rules, unit transfers and merge. Tab or its remapped controller binding changes only the host view; it cannot change the active front.
+
+In `battle_main.c`, `linked_display.front` records the last presented active front, or -1 outside single-screen linked play or deployment. `follow_ds_battle_front` returns to the lower view on entry, on a front handoff and on leaving the battle. `linked_display.wait_for_release` blocks gameplay buttons in upper view and until all DS buttons are released after returning, preventing a held input from acting on the hidden map. CPU and turn logic continue normally. Mouse input remains restricted to the lower view. `native_ds_battle_single_integration` exercises launch, preview isolation, held-input release and the first automatic handoff; `native_ds_battle_dual_integration` verifies launch with the same map IDs. These are focused tests, not a complete retail playthrough. Linked Campaign and War Room use the same host policy; retail AI and original map availability still gate linked modes.
 
 ## Annotated code blocks
 
@@ -53,7 +65,8 @@ These source links identify the complete relevant block. Read the statements in 
 
 These are validation entry points, not recorded test results. Some standalone sources need explicit compilation or inclusion in a test target; check CMake first.
 
-- [`ports/tests/single_map_checks.c`](../../ports/tests/single_map_checks.c) — `native_single_map_integration` (all catalogue entries, scrolling, input, upper view and first DS map handoff).
+- [`ports/tests/single_map_checks.c`](../../ports/tests/single_map_checks.c) — `native_single_map_integration` (all catalogue entries, scrolling, input, screen-swap policy and first DS map handoff).
+- [`ports/tests/versus_co_layout_checks.c`](../../ports/tests/versus_co_layout_checks.c) — `native_versus_co_layout_integration` (shared framebuffers, unlock gating, skill editing and map transition).
 - [`ports/tests/versus_checks.c`](../../ports/tests/versus_checks.c)
 - [`ports/tests/versus_co_setup_checks.c`](../../ports/tests/versus_co_setup_checks.c)
 - [`ports/tests/versus_skill_editor_checks.c`](../../ports/tests/versus_skill_editor_checks.c)

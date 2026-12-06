@@ -1,3 +1,25 @@
+## Advanced Orbital Strike DS V2.74 — Campaign dialogue skip
+
+- Use Start to skip eligible mission briefings and battlefield dialogue in Normal and Hard Campaign.
+- Respect protected text, final-mission choices and the original conditional event commands; retain Terms and deployment.
+- Add ROM-free dialogue-skip policy regression checks.
+
+## Advanced Orbital Strike DS V2.73 — Single-screen linked modes
+
+- Enable linked War Room and Campaign launch in single-screen mode with retail AI integration.
+- Share active-front display handoff and read-only previews across linked modes, including deployment.
+- Add linked display policy and mode-specific launch regression checks.
+
+## Advanced Orbital Strike DS V2.72 — Single-screen DS Battle
+
+- Enable linked Versus DS Battles in single-screen mode, with a read-only upper preview and automatic active-front handoff.
+- Share DS Battle rule controls across display modes.
+
+## Advanced Orbital Strike DS V2.71 — Shared Versus CO selector
+
+- Use the retail-style CO selector and Force Rank set controls in both display modes.
+- Keep the combined single-screen map selector on the lower view; restore screen swapping after leaving it.
+
 ## Advanced Orbital Strike DS V2.70 — Single-screen map selector polish
 
 - Use the original Select Map lettering without decorative end sprites.

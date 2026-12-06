@@ -72,8 +72,11 @@ int main(void)
 {
  port_task_init(&runtime);port_event_prepare();
  CHECK(!open_maps(0));
- /* The original upper view is still available at the same animation phase. */
+ /* The upper buffer remains available for diagnostics and dual display,
+  * but the combined single-screen selector locks host swapping. */
+ CHECK(!port_front_screen_swap_allowed());
  CHECK(!port_front_draw_top(upper));port_front_dual(1);
+ CHECK(port_front_screen_swap_allowed());
  CHECK(!port_front_draw_top(dual_upper));
  CHECK(!memcmp(upper,dual_upper,sizeof(upper)));port_front_dual(0);
  /* All maps in all categories render in list order, wrapping independently. */
@@ -126,6 +129,7 @@ int main(void)
  CHECK(!pointer(PORT_POINTER_PRESS,20,124));
  CHECK(!pointer(PORT_POINTER_RELEASE,20,124));
  CHECK(port_front_screen()==PORT_FRONT_CO_SETUP);
+ CHECK(port_front_screen_swap_allowed());
  tap(PAD_BUTTON_B);CHECK(port_front_screen()==PORT_FRONT_MAPS && port_front_map_id()==3);
  CHECK(!port_front_click(240,176));CHECK(port_front_screen()==PORT_FRONT_START_VERSUS);
  port_front_close();
@@ -136,6 +140,6 @@ int main(void)
  tap(PAD_KEY_DOWN);CHECK(port_front_map_id()==2);
  tap(PAD_BUTTON_B);CHECK(port_front_first_map()==0 && port_front_map_id()==1);
  port_front_close();CHECK(!runtime.failed);port_task_destroy_all(&runtime);
- printf("PASS: %u Versus map renders; category/row wrap, scrolling, pointer, confirmation/back, upper view and DS first-map selection\n",seen);
+ printf("PASS: %u Versus map renders; category/row wrap, scrolling, pointer, confirmation/back, swap policy and DS first-map selection\n",seen);
  return 0;
 }

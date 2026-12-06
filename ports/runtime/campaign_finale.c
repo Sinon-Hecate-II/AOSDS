@@ -1,5 +1,6 @@
 /* Native presentation callbacks used by the final campaign maps' scripts. */
 #include "campaign_finale.h"
+#include "campaign_dialogue_skip.h"
 #include "task_runtime.h"
 #include "native_audio.h"
 #include "unit_audio.h"
@@ -26,7 +27,13 @@ void port_campaign_finale_reset(void)
 #endif
 }
 
-void port_campaign_choice_enable(void) { choice_enabled = 1; }
+void port_campaign_choice_enable(void)
+{
+    choice_enabled = 1;
+    /* The retail task data_02158344 blocks func_02014b28. Stop any
+     * active native skip before reaching the protected choice text. */
+    gEventSkipState = PORT_EVENT_SKIP_PROTECTED;
+}
 void port_campaign_choice_disable(void) { choice_enabled = 0; }
 int port_campaign_choice_first(void) { return choice_answer == 0; }
 

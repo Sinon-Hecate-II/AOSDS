@@ -22,6 +22,7 @@
 #include "game/unit_stats.h"
 #include "battle_actions.h"
 #include "campaign_battle.h"
+#include "campaign_dialogue_skip.h"
 #include "map_view.h"
 #include "unit_audio.h"
 #include "native_audio.h"
@@ -122,6 +123,9 @@ enum { MENU_SCREEN_CENTER_Y = 96 };
 static int menu_row_y(unsigned row){return MENU_SCREEN_CENTER_Y-((int)page.entryCount+1)*12+16+(int)row*24;}
 static unsigned map_page_size(void){return dual_layout?27:SINGLE_MAP_ROWS;}
 void port_front_dual(int enabled){dual_layout=enabled!=0;}
+/* The combined single-screen map selector already displays both sets of
+ * information. Its interactive lower view must remain visible. */
+int port_front_screen_swap_allowed(void){return dual_layout || screen!=PORT_FRONT_MAPS;}
 static void versus_page(int next){
  unsigned size=map_page_size(),count=versus_count(),pages=(count+size-1)/size,row=versus_choice-versus_start();
  if(!count)return;
@@ -863,7 +867,8 @@ int port_front_draw_top(u32 *pixels){
  if(screen==PORT_FRONT_CAMPAIGN)return campaign_draw(pixels,1);
  if(screen==PORT_FRONT_TITLE)return title_draw(pixels,1);
  if(screen==PORT_FRONT_CO_SETUP || screen==PORT_FRONT_RULES)return setup_draw(pixels,1);
- /* The swapped upper screen keeps its original preview in either layout. */
+ /* Retain the original upper map preview for dual rendering and diagnostics.
+  * The host disallows swapping to it in the combined single-screen selector. */
  if(screen==PORT_FRONT_MAPS)return map_selector_top(pixels);
  if(wallpaper(pixels,1))return -1;
  mode_heading(pixels,0x7d00000a);

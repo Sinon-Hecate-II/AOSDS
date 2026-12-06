@@ -12,7 +12,7 @@ cmake --build build/core
 ctest --test-dir build/core --output-on-failure
 ```
 
-The following 14 checks are registered in the ROM-free configuration. They need no cartridge dump or extracted game data.
+The following 15 checks are registered in the ROM-free configuration. They need no cartridge dump or extracted game data.
 
 | CTest name | Source and purpose |
 |---|---|
@@ -30,6 +30,7 @@ The following 14 checks are registered in the ROM-free configuration. They need 
 | `intro_data_reader` | [intro_data_reader_checks.c](../../ports/tests/intro_data_reader_checks.c): intro resources reader. |
 | `background_and_sprite_composition` | [compose_checks.c](../../ports/tests/compose_checks.c): compositor. |
 | `original_task_scheduler` | [task_checks.c](../../ports/tests/task_checks.c): reconstructed task interpreter. |
+| `native_linked_display_policy` | [linked_display_checks.c](../../ports/tests/linked_display_checks.c): linked view handoff and preview input isolation. |
 
 Example: `ctest --test-dir build/core -R '^launcher_' --output-on-failure` runs the launcher-related portable tests, not the actual Win32 launcher.
 
@@ -41,7 +42,9 @@ Follow [setup](../setup.md) to extract your own matching ROM resources and confi
 |---|---|
 | Controller backend | `native_sdl_virtual_controller` (SDL virtual-device test; skips if API unavailable or physical device attached) |
 | Main menu / display | `native_single_menu_integration`, `native_single_map_integration`, `native_battle_menu_integration`, `native_display_default_integration`, `native_release_startup_diagnostics` |
-| History / War Room | `native_history_integration`, `native_war_room_integration` |
+| Versus CO selection | `native_versus_co_layout_integration` (shared renderer, locked/unlocked skill sets and map swap policy) |
+| History / War Room | `native_history_integration`, `native_war_room_integration` (linked map launch in both layouts with retail AI) |
+| Linked display | `native_ds_battle_single_integration`, `native_ds_battle_dual_integration`, `native_linked_campaign_single_integration` (retail AI and local data) |
 | Campaign mission openings | `native_campaign_opening_*` (56 difficulty/map fixtures), `native_campaign_audit_*` (early and middle objective regressions) |
 | Campaign tutorial meter | `native_campaign_power_meter` (Normal 1–5 and Hard 1 opening-turn HUD visibility) |
 | Battle renderer | `native_battlefield_ambient`, `native_hq_army_styles`, `native_power_highlight_timing`, `native_active_power_glow` |
