@@ -42,11 +42,12 @@
 #include <stdlib.h>
 #include <string.h>
 #include "native_map_data.h"
-static VersusMap versus_maps[PORT_VERSUS_CATALOG_COUNT];
+enum { VERSUS_LIST_COUNT=7, VERSUS_DESIGN_LIST=6 };
+static VersusMap versus_maps[PORT_VERSUS_CATALOG_COUNT+LINK_DESIGN_MAPS_PER_PLAYER];
 static unsigned versus_visible_count;
 static int versus_ds,setup_blocked;
 static unsigned ds_first_map,ds_first_choice;
-static unsigned versus_choice,versus_playlist,versus_saved[6];
+static unsigned versus_choice,versus_playlist,versus_saved[VERSUS_LIST_COUNT];
 static unsigned map_page_size(void);
 /* Single-screen viewport coordinates (DS logical pixels). Keep rendering and
  * hit testing on the same grid; the dual-screen selector stays 3 x 9. */
@@ -65,18 +66,26 @@ static unsigned single_map_visible_start(void);
 static void single_map_scroll_begin(int y);
 static void single_map_scroll_to(int y);
 #define VERSUS_MAP_COUNT versus_visible_count
+static unsigned versus_category(unsigned list){return list==VERSUS_DESIGN_LIST?MAP_CASE_DESIGN:list+2;}
+static unsigned versus_list(unsigned category){return category==MAP_CASE_DESIGN?VERSUS_DESIGN_LIST:category-2;}
 static void versus_mode(int ds){
+ port_custom_maps_refresh();
  versus_ds=ds;ds_first_map=ds_first_choice=0;setup_blocked=0;versus_visible_count=0;
  for(unsigned i=0;i<PORT_VERSUS_CATALOG_COUNT;++i){
   const VersusMap *m=&port_versus_catalog[i];
   if(!ds || (m->players==2 && m->category>=2 && m->category<=6))versus_maps[versus_visible_count++]=*m;
  }
+ for(unsigned slot=0;slot<LINK_DESIGN_MAPS_PER_PLAYER;++slot){
+  VersusMap m;
+  if(port_custom_map_preview(MAP_CUSTOM_FIRST+slot,&m) && (!ds || m.players==2))
+   versus_maps[versus_visible_count++]=m;
+ }
  versus_choice=versus_playlist=single_map_first=0;memset(versus_saved,0,sizeof(versus_saved));
 }
-static unsigned versus_start(void){unsigned i;for(i=0;i<VERSUS_MAP_COUNT;++i)if(versus_maps[i].category==versus_playlist+2)return i;return 0;}
-static unsigned versus_count(void){unsigned i,count=0;for(i=0;i<VERSUS_MAP_COUNT;++i)count+=versus_maps[i].category==versus_playlist+2;return count;}
+static unsigned versus_start(void){unsigned i;for(i=0;i<VERSUS_MAP_COUNT;++i)if(versus_maps[i].category==versus_category(versus_playlist))return i;return 0;}
+static unsigned versus_count(void){unsigned i,count=0;for(i=0;i<VERSUS_MAP_COUNT;++i)count+=versus_maps[i].category==versus_category(versus_playlist);return count;}
 static unsigned versus_neighbor(unsigned list,int right){
- for(unsigned step=0;step<6;++step){list=(list+(right?1:5))%6;for(unsigned i=0;i<VERSUS_MAP_COUNT;++i)if(versus_maps[i].category==list+2)return list;}
+ for(unsigned step=0;step<VERSUS_LIST_COUNT;++step){list=(list+(right?1:VERSUS_LIST_COUNT-1))%VERSUS_LIST_COUNT;for(unsigned i=0;i<VERSUS_MAP_COUNT;++i)if(versus_maps[i].category==versus_category(list))return list;}
  return versus_playlist;
 }
 static void versus_cycle(int right){
@@ -125,7 +134,7 @@ static unsigned map_page_size(void){return dual_layout?27:SINGLE_MAP_ROWS;}
 void port_front_dual(int enabled){dual_layout=enabled!=0;}
 /* The combined single-screen map selector already displays both sets of
  * information. Its interactive lower view must remain visible. */
-int port_front_screen_swap_allowed(void){return dual_layout || screen!=PORT_FRONT_MAPS;}
+int port_front_screen_swap_allowed(void){return dual_layout || (screen!=PORT_FRONT_MAPS && screen!=PORT_FRONT_WAR_ROOM);}
 static void versus_page(int next){
  unsigned size=map_page_size(),count=versus_count(),pages=(count+size-1)/size,row=versus_choice-versus_start();
  if(!count)return;
@@ -143,7 +152,7 @@ static int versus_pick(void){
  return setup_open();
 }
 static void versus_back(void){
- if(versus_ds && ds_first_map){ds_first_map=0;versus_choice=ds_first_choice;versus_playlist=versus_maps[versus_choice].category-2;}
+ if(versus_ds && ds_first_map){ds_first_map=0;versus_choice=ds_first_choice;versus_playlist=versus_list(versus_maps[versus_choice].category);}
  else screen=PORT_FRONT_START_VERSUS;
 }
 static int versus_input(void){
@@ -803,11 +812,17 @@ int port_front_click(int x,int y){
 
 int port_front_pointer(const PortPointerEvent *event)
 {
- static int list_press=-1,confirm_on_release,scroll_drag;
+ static int list_press=-1,confirm_on_release,scroll_drag,war_press=-1,war_confirm_release;
  int x=event->x,y=event->y;
  if(screen==PORT_FRONT_GALLERY){gallery_pointer(event);return 0;}
  if(event->phase==PORT_POINTER_PRESS){
-  list_press=-1;scroll_drag=0;
+  list_press=war_press=-1;scroll_drag=0;
+  if(screen==PORT_FRONT_WAR_ROOM && !dual_layout && !war_notice){
+   if(x>=WAR_RECORD_X && x<WAR_RECORD_X+WAR_RECORD_W && y>=WAR_RECORD_Y)return port_front_click(x,y);
+   if(single_map_track_hit(x,y)){scroll_drag=2;war_scroll_begin(y);return 0;}
+   int index=war_pointer_index(x,y);
+   if(index>=0){war_press=index;war_confirm_release=(unsigned)index==war_positions[war_list];war_positions[war_list]=(unsigned)index;return 0;}
+  }
   if(screen==PORT_FRONT_MAPS && !dual_layout && single_map_track_hit(x,y)){
    scroll_drag=1;single_map_scroll_begin(y);return 0;
   }
@@ -824,8 +839,10 @@ int port_front_pointer(const PortPointerEvent *event)
  }
 
  if(scroll_drag){
-  if(screen==PORT_FRONT_MAPS && !dual_layout && event->phase!=PORT_POINTER_CANCEL)
+  if(scroll_drag==1 && screen==PORT_FRONT_MAPS && !dual_layout && event->phase!=PORT_POINTER_CANCEL)
    single_map_scroll_to(y);
+  if(scroll_drag==2 && screen==PORT_FRONT_WAR_ROOM && !dual_layout && !war_notice && event->phase!=PORT_POINTER_CANCEL)
+   war_scroll_to(y);
   if(event->phase!=PORT_POINTER_DRAG)scroll_drag=0;
   return 0;
  }
@@ -834,6 +851,15 @@ int port_front_pointer(const PortPointerEvent *event)
    design_stroke(x,y);
   if(event->phase!=PORT_POINTER_DRAG)design_stroke_active=0;
  }
+ if(screen==PORT_FRONT_WAR_ROOM && !dual_layout && !war_notice && war_press>=0 && event->phase!=PORT_POINTER_CANCEL){
+  int index=war_pointer_index(x,y);
+  if(index!=war_press)war_confirm_release=0;
+  if(index>=0)war_positions[war_list]=(unsigned)index;
+  if(event->phase==PORT_POINTER_RELEASE && war_confirm_release){
+   war_press=-1;war_confirm();int launch=launch_pending;launch_pending=0;return launch;
+  }
+ }
+ if(event->phase!=PORT_POINTER_DRAG)war_press=-1;
  if(screen==PORT_FRONT_MAPS && list_press>=0 && event->phase!=PORT_POINTER_CANCEL){
   int index=versus_pointer_index(x,y);
   if(index!=list_press)confirm_on_release=0;

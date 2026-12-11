@@ -7,6 +7,8 @@
 Retail compatibility is a core requirement; the native format remains available as a separate fallback. Do not change raw struct layouts or checksums without verifying original files in melonDS. `retail_save.h` is the public API for imported retail data, profile/ending state, progress and feature-specific record updates. `battle_save.c` handles suspended battle state. Mode-specific callers should use public adapters, not directly seek into a save file.
 
 ### APIs and state boundaries
+Custom Normal Battle suspends keep the full battlefield independent of the original Design Room slot. Native format uses its existing full-cell snapshot; retail format uses the original `BattleSave_Save` design slots 3/4 (records 10/11) in addition to the ordinary battle record. Primary-front custom DS Battle retail suspend/resume is supported; secondary-front custom retail writes/imports are explicitly guarded pending active-first ordering verification. Editor Test Battles and native-format two-front suspends retain their previous restrictions.
+
 | API / state | Purpose |
 |---|---|
 | `port_retail_save_read`, `port_retail_save_install`, `port_retail_save_prepare`, `port_retail_save_enabled` | Validate/import/prepare and distinguish retail mode. |

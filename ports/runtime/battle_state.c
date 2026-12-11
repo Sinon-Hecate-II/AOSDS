@@ -136,7 +136,7 @@ static int prepare_map(unsigned map_id,int hard_campaign) {
   TileCodeTable_Load();
   Map_LoadIntoState((int)map_id);
   data_0229eadc=NULL; /* Original Map_LoadIntoState frees the temporary buffer. */
-  return 0;
+  return MAP_STATE->unk_1c4->mapWidth && MAP_STATE->unk_1c4->mapHeight?0:-1;
 }
 int port_battle_prepare(unsigned map_id)
 {
@@ -154,7 +154,7 @@ unsigned port_battle_campaign_second_map(unsigned map) {
 int port_battle_versus_ds_map(unsigned map) {
   if(!port_battle_map_supported(map))return 0;
   unsigned category=Ov000_gMapHeaders[map].mapCase;
-  return category>=MAP_CASE_VERSUS_FIRST && category<=MAP_CASE_VERSUS_LAST && port_battle_map_players(map)==2;
+  return ((category>=MAP_CASE_VERSUS_FIRST && category<=MAP_CASE_VERSUS_LAST) || category==MAP_CASE_DESIGN) && port_battle_map_players(map)==2;
 }
 static void prepare_deployment(int hard_campaign)
 {
@@ -186,6 +186,7 @@ static int prepare_two_maps(unsigned main_map,unsigned second_map,int hard_campa
   TileCodeTable_Load();
   Map_LoadIntoState((int)second_map);
   data_0229eadc=NULL;
+  if(!MAP_STATE->unk_1c4->mapWidth || !MAP_STATE->unk_1c4->mapHeight) goto failed;
   for(i=0;i<2;++i){
     Screen_SetCurrentBoth((&data_027c0288.unk_00)[i]);
     prepare_deployment(hard_campaign);
@@ -220,10 +221,41 @@ int port_battle_prepare_hard_campaign(unsigned map_id)
   return 0;
 }
 
-/* These unsupported branches must fail if later used, rather than fabricate data. */
-void Map_LoadCustomIntoState(int id) { (void)id; port_task_fault("custom map loading not implemented"); }
-const void *DesignMap_GetName(u8 id) { (void)id; port_task_fault("custom map names not implemented"); return NULL; }
-u8 DesignMap_GetPlayerCount(u8 id) { (void)id; port_task_fault("custom map player count not implemented"); return 0; }
+/* Native adapter for DesignMap_UnpackRecord and Map_LoadCustomIntoState.
+ * Spawn units later via Map_LoadPredeployedUnits, after player setup, just as
+ * the host does for built-in maps (including either linked front). */
+void Map_LoadCustomIntoState(int id)
+{
+ const DesignMapRecord *r=port_custom_map_record(id);
+ if(!r){port_task_fault("custom map slot unavailable");return;}
+ u8 tiles[600];unsigned count=r->width*r->height,sites=0;
+ extern s8 Ov000_gUrbanTerrain[];
+ for(unsigned cell=0;cell<count;++cell){
+  unsigned tile=MAP_STATE->tileCodeTerrain[r->tileCodes[cell]];
+  if(MAP_TILE_OWNER(tile)>r->playerCount){port_task_fault("invalid custom map owner");return;}
+  tiles[cell]=tile;
+  sites+=Ov000_gUrbanTerrain[MAP_TILE_TERRAIN(tile)] || MAP_TILE_TERRAIN(tile)==16;
+ }
+ if(sites>=MAP_SITE_COUNT){port_task_fault("too many custom map properties");return;}
+ if(!port_battle_apply_design_cells(r->tileCodes,tiles,r->width,r->height)){
+  port_task_fault("invalid custom map cells");return;
+ }
+ /* This is a normal Versus battle, not the editor's disposable Test Battle. */
+ design_battle=0;
+ MAP_STATE->unk_1c4->playerCount=r->playerCount;
+ memset(MAP_STATE->unk_1c4->pad_00,0,sizeof MAP_STATE->unk_1c4->pad_00);
+ memcpy(MAP_STATE->unk_1c4->pad_00,r->name,sizeof r->name);
+ void Camera_ResetToPreset0(void *);
+ Camera_ResetToPreset0(&data_022a7d5c);
+ MAP_STATE->unk_1c4->scrollX=MAP_STATE->unk_1c4->scrollY=0;
+ MAP_STATE->unk_1c4->unk_22=MAP_STATE->unk_1c4->unk_24=0;
+ MAP_STATE->unk_1c4->unk_26=MAP_STATE->unk_1c4->unk_28=0;
+ MAP_STATE->unk_1c4->scrollFlags=0;
+ for(unsigned p=1;p<ARMY_SLOT_COUNT;++p){
+  MAP_STATE->army[p]=p<=r->playerCount?r->armyColours[p]:p;
+  if(p>r->playerCount)MAP_STATE->slotControllers[p]=PLAYER_CONTROLLER_NONE;
+ }
+}
 
 /* War Room keeps its own header rules and CO picks. The linked maps use
  * the same two-front lifecycle as Versus but each CO commands one front. */

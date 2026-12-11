@@ -2,7 +2,7 @@
 
 [Contributor guide index](README.md)
 
-The page-8 Map entry opens `design_open` and `PORT_FRONT_DESIGN`. The editor supports terrain, unit placement, ownership, file operations, naming, fill, guides and transition panels. `frontend_design.inc.c` owns editing state and lifecycle; `frontend_design_tools.inc.c` owns palettes/popups/confirmations and file/name operations; `frontend_design_view.inc.c` renders both displays. Retail design records and native map files are different representations. `design_retail_draft` is the editable retail record, not the committed save. Keep preview/validation separate from the act of saving.
+The page-8 Map entry opens `design_open` and `PORT_FRONT_DESIGN`. The editor supports terrain, unit placement, ownership, file operations, naming, fill, guides and transition panels. `frontend_design.inc.c` owns editing state and lifecycle; `frontend_design_tools.inc.c` owns palettes/popups/confirmations and file/name operations; `frontend_design_view.inc.c` renders both displays. Retail design records and native map files are different representations. `design_retail_draft` is the editable retail record, not the committed save. Keep preview/validation separate from the act of saving. Entry follows `DesignRoom_Init` → `Ov006_ResetMapView(0)` → `Ov006_NewMap`: generate a fresh 30×20 draft, even if slot 1 exists. Saved records only affect the welcome guide and are opened through explicit slot selection. The live upper minimap follows `MapPreviewTask_Update`: clear upper/lower terrain at phases 0/1 and restore dots at phase 22 of each 64-frame cycle.
 
 | Identifier | Meaning |
 |---|---|
@@ -20,12 +20,14 @@ The page-8 Map entry opens `design_open` and `PORT_FRONT_DESIGN`. The editor sup
 
 Follow `design_input`, `design_click`, `design_draw` and `design_front_action` for dispatch, plus `port_front_prepare_design_battle` for launch. `design_terrain.c` / `design_connected.c` resolve connected tile rules; preserve ownership and validity when painting/filling. `port_retail_design_save` commits a validated record. Test tools, corner bounds, drag cancellation, tile connectivity, invalid maps, load/save/name and discard confirmation; compare actual retail UI including panel transitions.
 
+Committed local slots become available in Versus → Design Maps on entry. Only two-player records qualify for DS Battle. The selector shares saved map data, not the editor draft. See [Versus](versus.md) for the battle integration.
+
 ## Annotated code blocks
 
 These source links identify the complete relevant block. Read the statements in order; the annotations explain the key locals, branches and invariants.
 
-- [`design_input` — lines 893–958](../../ports/runtime/frontend_design.inc.c#L893-L958): Follow panel and transition branches before editing the map. The function is called with edge and repeated keypad states; preserve the distinction between a one-time command and a repeated movement.
-- [`port_front_prepare_design_battle` — lines 612–637](../../ports/runtime/frontend_design.inc.c#L612-L637): Prepares a playable map from editor state through the battle adapter. Invalid or unsaved map state must not silently overwrite the active battle or stored design record.
+- [`design_input` — lines 906–971](../../ports/runtime/frontend_design.inc.c#L906-L971): Follow panel and transition branches before editing the map. The function is called with edge and repeated keypad states; preserve the distinction between a one-time command and a repeated movement.
+- [`port_front_prepare_design_battle` — lines 624–649](../../ports/runtime/frontend_design.inc.c#L624-L649): Prepares a playable map from editor state through the battle adapter. Invalid or unsaved map state must not silently overwrite the active battle or stored design record.
 
 ## Source files and line references
 
@@ -43,6 +45,7 @@ These are validation entry points, not recorded test results. Some standalone so
 
 - [`ports/tests/design_connected_checks.c`](../../ports/tests/design_connected_checks.c)
 - [`ports/tests/design_ui_checks.c`](../../ports/tests/design_ui_checks.c)
+- `awds_battle_menu_checks --design-entry`: requires ROM-extracted resources and a **disposable** `AWDS_DESIGN_DIR`; repeat with `AWDS_SAVE_FORMAT=retail` and a disposable `AWDS_RETAIL_SAVE`. Checks occupied slot preservation, fresh/repeated entry, explicit load and rendered dot timing.
 - [`ports/tools/verify_design_melonds_x11.py`](../../ports/tools/verify_design_melonds_x11.py)
 
 ## Original editor routines and invariants

@@ -4,6 +4,11 @@
 #include "game/map_header.h"
 #include "video.h"
 #include <string.h>
+#include <stdlib.h>
+#include <errno.h>
+#include "retail_save.h"
+#include "game/Unk_02080440.h"
+#include "game/terrain.h"
 
 enum {
     TILE_ADDRESS = 0x022b386c, TILE_BYTES = 0x159e8,
@@ -26,6 +31,143 @@ static struct {
 MapHeader Ov000_gMapHeaders[MAP_COUNT];
 VersusMap port_versus_catalog[PORT_VERSUS_CATALOG_COUNT];
 static u8 preview_tiles[PORT_VERSUS_CATALOG_COUNT][PORT_MAP_MAX_CELLS];
+
+/* The retail table has no full headers for the three local Design Room IDs.
+ * Supply only the metadata and deployment rows needed by shared host services.
+ * The map cells themselves always come from the original DesignMapRecord. */
+static struct CustomMapSlot {
+    DesignMapRecord record;
+    char name[sizeof(((DesignMapRecord *)0)->name)+1];
+    u8 preview[600];
+    PredeployedUnit deployment[600+ARMY_SLOT_COUNT];
+    int present;
+} custom[LINK_DESIGN_MAPS_PER_PLAYER];
+static int custom_initialized;
+
+static int read_custom_record(unsigned slot, DesignMapRecord *out)
+{
+    const DesignMapRecord *imported=port_retail_design_map(slot);
+    if (!port_retail_save_enabled()) {
+        const char *dir=getenv("AWDS_DESIGN_DIR");
+        char path[1024];
+        int n=snprintf(path,sizeof path,"%s/awds-design-new-%u.map",dir && *dir?dir:".",slot+1);
+        if (n<0 || (size_t)n>=sizeof path-4) return 0;
+        FILE *f=fopen(path,"rb");
+        if (!f && errno==ENOENT) { strcat(path,".bak"); f=fopen(path,"rb"); }
+        if (f) {
+            int ok=fread(out,1,sizeof *out,f)==sizeof *out && fgetc(f)==EOF && !ferror(f);
+            fclose(f);
+            return ok && port_retail_design_record_valid(out);
+        }
+        if (errno!=ENOENT) return 0;
+    }
+    if (!imported) return 0;
+    *out=*imported;
+    return port_retail_design_record_valid(out);
+}
+
+int port_custom_map_valid(const DesignMapRecord *r)
+{
+    if (!r || !port_native_maps_load() || !port_retail_design_record_valid(r)) return 0;
+    unsigned sites=0;
+    extern s8 Ov000_gUrbanTerrain[];
+    for (unsigned cell=0;cell<r->width*r->height;++cell) {
+        unsigned tile=maps.preview_conversion[r->tileCodes[cell]];
+        if (MAP_TILE_OWNER(tile)>r->playerCount) return 0;
+        unsigned terrain=MAP_TILE_TERRAIN(tile);
+        if (Ov000_gUrbanTerrain[terrain] || terrain==16) ++sites;
+    }
+    return sites<MAP_SITE_COUNT;
+}
+
+/* Install a bounded record for a local slot. Native suspend restoration also
+ * uses this adapter to reconstruct the original battlefield from saved cells,
+ * independently of later edits to the user's Design Room slots. */
+int port_custom_map_install(unsigned id,const DesignMapRecord *record)
+{
+    if (id<MAP_CUSTOM_FIRST || id>=MAP_CUSTOM_FIRST+LINK_DESIGN_MAPS_PER_PLAYER ||
+        !port_custom_map_valid(record)) return 0;
+    unsigned slot=id-MAP_CUSTOM_FIRST;
+    struct CustomMapSlot *m=&custom[slot];
+    MapHeader *h=&Ov000_gMapHeaders[id];
+    memset(m,0,sizeof *m); memset(h,0,sizeof *h);
+    h->mapCase=MAP_CASE_DESIGN;
+    m->record=*record;
+    const DesignMapRecord *r=&m->record;
+    unsigned count=r->width*r->height, n=0;
+    for (unsigned cell=0;cell<count;++cell)
+        m->preview[cell]=maps.preview_conversion[r->tileCodes[cell]];
+    memcpy(m->name,r->name,sizeof r->name);
+    if (!m->name[0]) snprintf(m->name,sizeof m->name,"Map %u",slot+1);
+    for (unsigned p=1;p<=r->playerCount;++p) {
+        m->deployment[n++]=(PredeployedUnit){.x=PREDEPLOYED_ARMY,.y=p};
+        for (unsigned cell=0;cell<count;++cell) {
+            unsigned unit=r->units[cell];
+            if (unit && (unit>>6)+1==p)
+                m->deployment[n++]=(PredeployedUnit){.x=cell%r->width,.y=cell/r->width,
+                    .type=unit&63,.hp=100,.ammo=PREDEPLOYED_AMMO_FULL,.fuel=99,.unk_0a=1};
+        }
+    }
+    m->deployment[n].x=PREDEPLOYED_END;
+    h->playerCount=r->playerCount;
+    h->units=m->deployment;
+    for (unsigned p=0;p<ARMY_SLOT_COUNT;++p) {
+        h->slotFlags[p].unk_0=0xff;
+        h->army[p]=p && p<=r->playerCount?r->armyColours[p]:p;
+        h->team[p]=p?p-1:0;
+    }
+    m->present=1;
+    return 1;
+}
+
+void port_custom_maps_refresh(void)
+{
+    custom_initialized=1;
+    if (!port_native_maps_load()) return;
+    for (unsigned slot=0;slot<LINK_DESIGN_MAPS_PER_PLAYER;++slot) {
+        unsigned id=MAP_CUSTOM_FIRST+slot;
+        memset(&custom[slot],0,sizeof custom[slot]);
+        memset(&Ov000_gMapHeaders[id],0,sizeof Ov000_gMapHeaders[id]);
+        Ov000_gMapHeaders[id].mapCase=MAP_CASE_DESIGN;
+        DesignMapRecord record;
+        if (read_custom_record(slot,&record)) port_custom_map_install(id,&record);
+    }
+}
+
+static struct CustomMapSlot *custom_slot(unsigned id)
+{
+    if (id<MAP_CUSTOM_FIRST || id>=MAP_CUSTOM_FIRST+LINK_DESIGN_MAPS_PER_PLAYER) return NULL;
+    if (!custom_initialized) port_custom_maps_refresh();
+    struct CustomMapSlot *m=&custom[id-MAP_CUSTOM_FIRST];
+    return m->present?m:NULL;
+}
+const DesignMapRecord *port_custom_map_record(unsigned id)
+{
+    struct CustomMapSlot *m=custom_slot(id);
+    return m?&m->record:NULL;
+}
+const void *DesignMap_GetName(u8 slot)
+{
+    struct CustomMapSlot *m=custom_slot(MAP_CUSTOM_FIRST+slot);
+    return m?m->name:"";
+}
+u8 DesignMap_GetPlayerCount(u8 slot)
+{
+    const DesignMapRecord *r=port_custom_map_record(MAP_CUSTOM_FIRST+slot);
+    return r?r->playerCount:0;
+}
+int port_custom_map_preview(unsigned id, VersusMap *preview)
+{
+    struct CustomMapSlot *m=custom_slot(id);
+    if (!m || !preview) return 0;
+    *preview=(VersusMap){id,0,m->record.width,m->record.height,MAP_CASE_DESIGN,m->record.playerCount,m->preview};
+    return 1;
+}
+extern const void *Text_Get(u32);
+const char *port_versus_map_name(const VersusMap *map)
+{
+    return MAP_IS_CUSTOM(map->id)?DesignMap_GetName(map->id-MAP_CUSTOM_FIRST):Text_Get(map->name);
+}
 
 static int supported_id(unsigned id)
 {
@@ -104,7 +246,7 @@ void port_native_register_map_tiles(void)
 
 int port_battle_map_supported(unsigned id)
 {
-    return supported_id(id) && port_native_maps_load();
+    return MAP_IS_CUSTOM(id)?port_custom_map_record(id)!=NULL:supported_id(id) && port_native_maps_load();
 }
 
 unsigned port_battle_map_players(unsigned id)
@@ -141,6 +283,10 @@ int port_campaign_recap_tiles(unsigned id,int hard,u16 *codes,unsigned *width,un
 static int map_size(unsigned id, unsigned width, unsigned height, int hard)
 {
     if (!port_battle_map_supported(id)) return 0;
+    if (MAP_IS_CUSTOM(id)) {
+        const DesignMapRecord *r=port_custom_map_record(id);
+        return !hard && r && r->width==width && r->height==height;
+    }
     const MapHeader *header = &Ov000_gMapHeaders[id];
     u8 tiles[2 + 2 * PORT_MAP_MAX_CELLS];
     const u8 *packed = hard && header->hardMapData ? header->hardMapData : header->mapData;

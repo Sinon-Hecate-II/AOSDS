@@ -2,7 +2,7 @@
 
 [Source index](README.md) · [Contributor guides](../README.md)
 
-[Open source](../../../ports/runtime/retail_save.h) · 69 lines.
+[Open source](../../../ports/runtime/retail_save.h) · 71 lines.
 
 Generated lexical navigation. Signatures and selected declarations are copied from source; call names are syntactic candidates, not a verified call graph. See the linked mode guide for behaviour and state semantics. Unknown identifiers remain unknown.
 
@@ -16,8 +16,8 @@ The declaration excerpt is intentionally truncated; consult the linked source fo
 
 | Declaration | Line | Source excerpt |
 |---|---|---|
-| `unsigned score` | [47](../../../ports/runtime/retail_save.h#L47) | `unsigned score, const u32 experience[CO_COUNT],` |
-| `unsigned rank_total` | [48](../../../ports/runtime/retail_save.h#L48) | `unsigned rank_total, unsigned days, unsigned battle_score);` |
+| `unsigned score` | [49](../../../ports/runtime/retail_save.h#L49) | `unsigned score, const u32 experience[CO_COUNT],` |
+| `unsigned rank_total` | [50](../../../ports/runtime/retail_save.h#L50) | `unsigned rank_total, unsigned days, unsigned battle_score);` |
 
 ## Selected local variable landmarks
 

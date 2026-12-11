@@ -232,11 +232,9 @@ static void design_load_retail(void)
 }
 
 /* Versioned byte format: signature, width, height, then row-major brush IDs. */
-static void design_load(void)
+static void design_reset_draft(void)
 {
  port_map_editor_reset_view();
- char path[1024];
- design_slot_path(path,sizeof(path),design_slot,0);
  memset(design_tiles,0,sizeof(design_tiles));
  memset(design_roster,0,sizeof(design_roster));
  design_status="Empty slot";
@@ -247,6 +245,14 @@ static void design_load(void)
  design_panel=DESIGN_PANEL_NONE;design_no_data=0;
  design_transition=0;design_toolbar_frame=frame;design_stroke_active=0;
  design_pointer_tool=-1;
+}
+
+/* Saved records are opened only by the explicit slot-loading paths. */
+static void design_load(void)
+{
+ design_reset_draft();
+ char path[1024];
+ design_slot_path(path,sizeof(path),design_slot,0);
  if(design_retail){
   design_load_retail();
   return;
@@ -373,12 +379,18 @@ static void design_open(void)
   * welcome script. Keep the native Back shortcut to skip the guide. */
  design_intro_pages=design_introduction_seen()?1:6;
  design_intro=1;design_guide_prepare();
- if(port_retail_save_enabled())design_retail=DESIGN_NEW_SLOT;
- design_load();
- if(design_retail==DESIGN_LEGACY_SLOT && !design_invalid &&
-    !strcmp(design_status,"Empty slot")){
-  design_retail=DESIGN_NEW_SLOT;
-  design_load();
+ /* DesignRoom_Init -> Ov006_ResetMapView(0) -> Ov006_NewMap.
+  * Enter with a fresh 30x20 draft, regardless of the contents of slot 1.
+  * Saved maps only influence the length of the welcome dialogue. */
+ design_retail=DESIGN_NEW_SLOT;
+ design_slot=0;
+ design_reset_draft();
+ if(load("bmap/003",design_tile_codes,sizeof(design_tile_codes),1)){
+  design_status="Terrain table unavailable";
+  design_invalid=1;
+ }else{
+  design_generate_map();
+  design_retail_map=&design_retail_draft;
  }
  port_diagnostic("Design Room: draft ready (retail mode %u, intro %u)",
                  design_retail, design_intro);
@@ -643,6 +655,7 @@ int port_front_design_transition_active(void){return screen==PORT_FRONT_DESIGN &
  (design_panel==DESIGN_PANEL_NAME && frame-design_name_frame<32));}
 unsigned port_front_design_panel(void){return (unsigned)design_panel;}
 unsigned port_front_design_selection(void){return design_panel_selection;}
+const DesignMapRecord *port_front_design_draft(void){return screen==PORT_FRONT_DESIGN?design_retail_map:NULL;}
 
 void port_front_return_to_design(void)
 {

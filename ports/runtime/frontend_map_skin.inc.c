@@ -68,7 +68,7 @@ static void selector_map_name(u32 *pixels,int x,int y,unsigned width,const char 
  }
 }
 static void playlist_strip(u32 *pixels,int centre,unsigned list){
- static const unsigned art[]={0,2,1,3,4,5};unsigned part;
+ static const unsigned art[]={0,2,1,3,4,5,7};unsigned part;
  for(part=0;part<4;++part)sprite(pixels,centre-64+(int)part*32,8,32,16,map_bar_tiles+art[list]*1024+part*256,map_bar_palette);
 }
 static int map_selector_bottom(u32 *pixels){
@@ -80,7 +80,7 @@ static int map_selector_bottom(u32 *pixels){
   sprite(pixels,128,8,32,16,map_bar_tiles+(tile+8)*32,map_bar_palette);
  }else{playlist_strip(pixels,0,versus_neighbor(versus_playlist,0));playlist_strip(pixels,128,versus_playlist);playlist_strip(pixels,256,versus_neighbor(versus_playlist,1));}
  sprite(pixels,32,0,32,32,tp_icons+3*512,common_palette);sprite(pixels,192,0,32,32,tp_icons+4*512,common_palette);
- for(i=0;i<27 && offset+i<count;++i){x=8+(i/9)*72;y=40+(i%9)*16;selector_map_name(pixels,(int)x,(int)y,68,(const char *)Text_Get(versus_maps[start+i].name),1);}
+ for(i=0;i<27 && offset+i<count;++i){x=8+(i/9)*72;y=40+(i%9)*16;selector_map_name(pixels,(int)x,(int)y,68,port_versus_map_name(&versus_maps[start+i]),1);}
  x=4+(selected/9)*72;y=36+(selected%9)*16;
  corner(pixels,(int)x,(int)y,0,0);corner(pixels,(int)x+64,(int)y,1,0);corner(pixels,(int)x,(int)y+16,0,1);corner(pixels,(int)x+64,(int)y+16,1,1);
  sprite(pixels,224,96,32,32,map_tp3+512,common_palette);sprite(pixels,224,128,32,32,map_tp3+1024,common_palette);back_button(pixels);
@@ -94,6 +94,10 @@ static u32 selector_tile_pixel(const VersusMap *map,unsigned tx,unsigned ty,
 {
  unsigned tile=map->tiles[ty*map->width+tx];
  unsigned terrain=tile&31,owner=tile>>5,base=mini_terrain[terrain];
+ if(MAP_IS_CUSTOM(map->id) && owner){
+  const DesignMapRecord *record=port_custom_map_record(map->id);
+  if(record && owner<=record->playerCount)owner=record->armyColours[owner];
+ }
  if(terrain==TERRAIN_MINICANNON || terrain==TERRAIN_BLACK_CANNON ||
     terrain==TERRAIN_VOLCANO)owner=0;
  if(terrain==TERRAIN_OBJECT_PART && ty>0){
@@ -109,8 +113,8 @@ static u32 selector_tile_pixel(const VersusMap *map,unsigned tx,unsigned ty,
 
 /* MapPreview_Draw counts all cells, not just the visible preview crop.
  * MapSelect_Draw orders its six icons base, airport, port, city, tower, silo. */
-static void selector_properties_spaced(u32 *pixels,const VersusMap *map,int unlocked,
-                                       int x,int y,int row_spacing)
+static void selector_properties_grid(u32 *pixels,const VersusMap *map,int unlocked,
+                                     int x,int y,int column_spacing,int row_spacing,unsigned columns)
 {
  static const unsigned properties[]={TERRAIN_BASE,TERRAIN_AIRPORT,TERRAIN_PORT,
   TERRAIN_CITY,TERRAIN_COM_TOWER,TERRAIN_SILO};
@@ -125,10 +129,16 @@ static void selector_properties_spaced(u32 *pixels,const VersusMap *map,int unlo
   dim_palette[i*2]=(u8)c;dim_palette[i*2+1]=(u8)(c>>8);
  }
  for(unsigned i=0;i<6;++i){
-  int px=x+(int)(i%3)*21,py=y+(int)(i/3)*row_spacing;
+  int px=x+(int)(i%columns)*column_spacing,py=y+(int)(i/columns)*row_spacing;
   sprite(pixels,px,py,16,32,property_pictures+properties[i]*256,counts[i]?pal:dim_palette);
   if(counts[i])selector_number(pixels,px+(counts[i]<10?8:0),py+24,counts[i],266);
  }
+}
+
+static void selector_properties_spaced(u32 *pixels,const VersusMap *map,int unlocked,
+                                       int x,int y,int row_spacing)
+{
+ selector_properties_grid(pixels,map,unlocked,x,y,21,row_spacing,3);
 }
 
 /* Keep the original dual-screen arrangement at its retail row spacing. */
@@ -148,7 +158,7 @@ static int map_selector_preview(u32 *pixels,const VersusMap *m,int unlocked){
   u32 ink=selector_tile_pixel(m,(unsigned)tx,(unsigned)ty,x%4,y%4);
   if(ink)pixels[(y+16)*256+x+32]=ink;
  }
- selector_window(pixels,88,160,10,4);selector_map_name(pixels,96,168,64,unlocked?(const char *)Text_Get(m->name):"???????",0);
+ selector_window(pixels,88,160,10,4);selector_map_name(pixels,96,168,64,unlocked?port_versus_map_name(m):"???????",0);
  selector_window(pixels,-8,128,10,9);
  selector_properties(pixels,m,unlocked,4,128);
  mode_heading(pixels,0x7d000005);return 0;

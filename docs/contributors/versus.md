@@ -4,12 +4,12 @@
 
 [Contributor guide index](README.md)
 
-Start opens page 13; Continue selects the saved Versus suspend. `versus_mode(ds)` filters the map catalogue for the chosen battle type. The six list categories retain independent cursors; DS Battle requires two suitable maps. Map selection opens CO setup then rules. `setup_next` returns `PORT_FRONT_LAUNCH_VERSUS` or `PORT_FRONT_LAUNCH_TWO_FRONTS`; the latter requires retail AI integration but works with either host layout.
+Start opens page 13; Continue selects the saved Versus suspend. `versus_mode(ds)` filters the map catalogue for the chosen battle type. The six built-in list categories and optional Design Maps category retain independent cursors; DS Battle requires two suitable maps. Map selection opens CO setup then rules. `setup_next` returns `PORT_FRONT_LAUNCH_VERSUS` or `PORT_FRONT_LAUNCH_TWO_FRONTS`; the latter requires retail AI integration but works with either host layout.
 
 | Identifier | Meaning |
 |---|---|
 | `versus_maps`, `versus_visible_count`, `versus_ds` | Filtered catalogue, valid count, DS mode flag. |
-| `versus_choice`, `versus_playlist`, `versus_saved[6]` | Absolute selected map, current list, per-list relative indices. |
+| `versus_choice`, `versus_playlist`, `versus_saved[7]` | Absolute selected map, current list, per-list relative indices. |
 | `ds_first_map`, `ds_first_choice` | First DS map ID and index for back navigation. |
 | `setup_co[4]`, `setup_partner[4]`, `setup_cpu[4]`, `setup_team[4]` | Per-player primary/partner CO, human/CPU and team assignments. |
 | `setup_sets[4][2]` | Selected Force Rank set per player and CO row. |
@@ -18,6 +18,10 @@ Start opens page 13; Continue selects the saved Versus suspend. `versus_mode(ds)
 | `setup_fog`, `setup_weather`, `setup_land`, `setup_powers`, `setup_visual`, `setup_ai` | Chosen battle rules. |
 
 `versus_start/count` find the current list bounds; `versus_neighbor/cycle` skip empty categories; `versus_page/input` update cursor within the current layout. `versus_pick` retains the first map in DS mode. `setup_co_allowed` rejects locked and duplicate partner COs; empty partners are only valid where permitted. `setup_step_co` is bounded and uses retail pick order, not numeric IDs. `setup_begin_cos` seeds initial unlocks when needed, validates defaults and restores set indices. `setup_order_row` places controllers first in navigation order. `setup_step_set` cycles four sets. `setup_change` adjusts the selected field; `setup_next` advances or launches. The launch path applies the selected skills to human and CPU commanders and both fronts. Keep selection changes out of the existing battle renderer and AI policy unless a separately verified bug requires it.
+
+## Local Design Maps
+
+`port_custom_maps_refresh` loads the three local `DesignMapRecord` slots (IDs 0x101–0x103) at Versus entry. The seventh list uses `MAP_CASE_DESIGN`, not a contiguous built-in category ID. Empty, malformed and over-capacity records are omitted; DS Battle accepts only two-player maps. `Map_LoadCustomIntoState` uses the saved cells, and the shared deployment adapter spawns the saved units after CO setup. The original retail selector displays a generic Design Map illustration with dimmed property icons; the native selector intentionally renders actual saved terrain and property counts using existing preview assets. Only committed saves appear, not unsaved editor drafts.
 
 ## Single-screen map selection
 

@@ -1,3 +1,33 @@
+## Advanced Orbital Strike DS V2.79 — Custom maps in Versus
+
+- Expose the three local Design Room slots in both Versus selectors; use original map IDs, category artwork, names, terrain preview and property counts. DS Battle admits only two-player custom maps.
+- Load saved terrain and pre-placed units into normal or linked battles through the existing CO and rules setup; keep the editor Test Battle separate.
+- Preserve independent native Normal Battle snapshots and retail suspend map records 10/11. Custom DS Battle retail suspends currently require the primary front to be active; secondary-front imports are guarded.
+- Add regression checks for native and retail Design Room slots, both layouts, normal and linked launches, and suspend restoration after editing or removing the original slot.
+
+## Advanced Orbital Strike DS V2.78 — Design Room entry and minimap
+
+- Start Map Edit with a fresh 30x20 map from the original random generator; leave saved slots untouched until explicitly loaded.
+- Hide native-only success/status banners over the map canvas; retain error messages and original file dialogs.
+- Animate live upper-screen unit dots with the original 64-frame preview cycle (terrain on frames 0/1, dots on frame 22).
+
+## Advanced Orbital Strike DS V2.77 — War Room D-pad controls
+
+- Replace the single-screen skills/EXP arrows with the original directional D-pad sprites, fitted to the existing 16-pixel controls.
+- Preserve the unscaled EXP strip, touch regions and dual-screen layout.
+
+## Advanced Orbital Strike DS V2.76 — War Room selector polish
+
+- Inset the horizontal property icons and counts inside the single-screen frame.
+- Expand the ruleset frame to show the original 128x16 skills/EXP artwork without scaling; align touch arrows with the new layout.
+- Retain the dual-screen selector and records overlay.
+
+## Advanced Orbital Strike DS V2.75 — Single-screen War Room selector
+
+- Share the existing single-screen Versus map list, title and minimap renderer with War Room.
+- Show map property counts and the original category and ruleset strips; use R or the record hint to toggle a translucent top-three record panel over the map.
+- Keep separate War Room cursor, rule tables, map locks and original dual-screen controls; prevent screen swapping in the combined selector.
+
 ## Advanced Orbital Strike DS V2.74 — Campaign dialogue skip
 
 - Use Start to skip eligible mission briefings and battlefield dialogue in Normal and Hard Campaign.

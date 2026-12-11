@@ -6,6 +6,7 @@
 #include "campaign_satellite.h"
 #include "retail_save.h"
 #include "battle_state.h"
+#include "native_map_data.h"
 #include "battle_actions.h"
 #include "move_route.h"
 #include "cutscene.h"
@@ -102,13 +103,29 @@ static u32 checksum(const NativeBattleSave *s){
  return ~crc;
 }
 static unsigned suspend_game_mode(int mode){return mode==PORT_SUSPEND_SURVIVAL?GAME_MODE_SURVIVAL:mode==PORT_SUSPEND_WAR_ROOM?GAME_MODE_WAR_ROOM:mode==PORT_SUSPEND_CAMPAIGN?GAME_MODE_CAMPAIGN:GAME_MODE_VERSUS;}
+/* The native suspend already contains all map cells and units. Use a temporary
+ * DesignMapRecord only for initial map setup; the full battle state follows. */
+static int native_custom_snapshot(const NativeBattleSave *s,DesignMapRecord *map)
+{
+ if(s->map<MAP_CUSTOM_FIRST || s->map>=MAP_CUSTOM_FIRST+LINK_DESIGN_MAPS_PER_PLAYER ||
+    s->settings[0]!=GAME_MODE_VERSUS || !s->width || !s->height ||
+    s->width>30 || s->height>20 || s->rules.playerCount<2 || s->rules.playerCount>4)return 0;
+ memset(map,0,sizeof *map);
+ map->width=s->width;map->height=s->height;map->playerCount=s->rules.playerCount;
+ memcpy(map->name,s->rules.pad_00,sizeof map->name);
+ memcpy(map->tileCodes,s->cells,s->width*s->height*sizeof(u16));
+ for(unsigned p=1;p<=map->playerCount;++p)map->armyColours[p]=s->players[p].armyColour;
+ return port_custom_map_valid(map);
+}
 static int valid_map(const NativeBattleSave *s,int retail,int human_turn,int hard){
  unsigned i,j;const unsigned count=s->width*s->height;
- if(!(hard?port_battle_hard_map_size:port_battle_map_size)(s->map,s->width,s->height))return 0;
+ int custom=MAP_IS_CUSTOM(s->map);
+ if(custom){DesignMapRecord snapshot;if(!native_custom_snapshot(s,&snapshot))return 0;}
+ else if(!(hard?port_battle_hard_map_size:port_battle_map_size)(s->map,s->width,s->height))return 0;
  if (s->satellite_charge > PORT_SATELLITE_CHARGE_FRAMES ||
      s->satellite_missiles_left > PORT_SATELLITE_MISSILES) return 0;
  if(!s->width || !s->height || s->height>40 || count>TILE_COUNT || s->current<1 || s->current>s->rules.playerCount || (!s->day && !((hard || s->settings[0]==GAME_MODE_WAR_ROOM || s->settings[0]==GAME_MODE_SURVIVAL) && s->settings[0x62]==1)) || s->cursor_x>=s->width || s->cursor_y>=s->height)return 0;
- if(s->rules.mapId!=s->map || s->rules.mapWidth!=s->width || s->rules.mapHeight!=s->height || s->rules.playerCount!=port_battle_map_players(s->map) || s->rules.weather>3 || s->rules.nextWeather>3 || s->rules.defaultWeather>3 || s->rules.randomWeather>1 || s->rules.fog>1 || s->rules.tileset>3)return 0;
+ if(s->rules.mapId!=s->map || s->rules.mapWidth!=s->width || s->rules.mapHeight!=s->height || (!custom && s->rules.playerCount!=port_battle_map_players(s->map)) || s->rules.weather>3 || s->rules.nextWeather>3 || s->rules.defaultWeather>3 || s->rules.randomWeather>1 || s->rules.fog>1 || s->rules.tileset>3)return 0;
  if(!retail && port_campaign_map(s->map)!=(s->settings[0]==GAME_MODE_CAMPAIGN))return 0;
  if(s->settings[0]==GAME_MODE_WAR_ROOM){
   unsigned kind=Ov000_gMapHeaders[s->map].mapCase;
@@ -144,15 +161,16 @@ static int read_save(NativeBattleSave *s,const char *filename){
  if((n!=sizeof(*s) && n!=NATIVE_SAVE_V1_SIZE && n!=NATIVE_SAVE_V2_SIZE) || n!=s->size || extra!=EOF || read_error || !valid(s)){message="Saved battle is invalid or incompatible.";return 0;}
  return 1;
 }
-static int restore_retail_battle(const BattleSaveRecord *record,int validate_only,int hard);
+static int restore_retail_battle(const BattleSaveRecord *record,int validate_only,int hard,const DesignMapRecord maps[2],unsigned mask);
 
 static unsigned read_retail_battle(int campaign,unsigned profile,int validate_only)
 {
  BattleSaveRecord record;
+ DesignMapRecord maps[2];unsigned mask=0;
  int hard=0;
- if(!port_retail_battle_read_profile(&record,campaign,profile,&hard))return 0;
+ if(!port_retail_battle_read_with_maps(&record,campaign,profile,&hard,maps,&mask))return 0;
  if(((const u8 *)&record.maps[0].settings)[0]!=suspend_game_mode(campaign))return 0;
- if(!restore_retail_battle(&record,validate_only,hard))return 0;
+ if(!restore_retail_battle(&record,validate_only,hard,maps,mask))return 0;
  return record.maps[0].unk_6c.mapId;
 }
 
@@ -218,15 +236,17 @@ static int store_retail_map(BattleSaveMap *map)
     return 0;
    }
  unsigned count=MAP_STATE->unk_1c4->mapWidth*MAP_STATE->unk_1c4->mapHeight;
- Map_LoadData(MAP_STATE->unk_1c4->mapId);
- unsigned changed=0;
- for(unsigned cell=0;cell<count;++cell)
-  changed+=MAP_TILES->mapCells[cell]!=data_0229eadc->tileCodes[cell];
- func_020c3e5c();
- if(changed>=BATTLE_SAVE_TILE_COUNT){
-  message="This battle exceeds the retail changed-tile limit.";
-  return 0;
- }
+ if(!MAP_IS_CUSTOM(MAP_STATE->unk_1c4->mapId)){
+  Map_LoadData(MAP_STATE->unk_1c4->mapId);
+  unsigned changed=0;
+  for(unsigned cell=0;cell<count;++cell)
+   changed+=MAP_TILES->mapCells[cell]!=data_0229eadc->tileCodes[cell];
+  func_020c3e5c();
+  if(changed>=BATTLE_SAVE_TILE_COUNT){
+   message="This battle exceeds the retail changed-tile limit.";
+   return 0;
+  }
+ }else map->tiles[0].cell=BATTLE_SAVE_TILES_END;
  u8 packed_hp[sizeof(MAP_STATE->tileHp)+1];
  for(unsigned cell=0;cell<count;++cell)if((MAP_STATE->tileHp[cell]&0x7f)==0x7f){
   message="This battle contains tile HP the retail save cannot encode.";
@@ -241,9 +261,36 @@ static int store_retail_map(BattleSaveMap *map)
  return 1;
 }
 
+/* Retail BattleSave_Save writes the full custom battlefield to record 10/11,
+ * then stores units, rules and HP through the normal BattleSave_StoreMap. */
+static int store_custom_snapshot(DesignMapRecord *map)
+{
+ unsigned width=MAP_STATE->unk_1c4->mapWidth,height=MAP_STATE->unk_1c4->mapHeight;
+ if(!width || !height || width>30 || height>20)return 0;
+ memset(map,0,sizeof *map);
+ map->width=width;map->height=height;map->playerCount=MAP_STATE->unk_1c4->playerCount;
+ memcpy(map->name,MAP_STATE->unk_1c4->pad_00,sizeof map->name);
+ for(unsigned p=1;p<=map->playerCount && p<ARMY_SLOT_COUNT;++p)
+  map->armyColours[p]=MAP_STATE->players[p].armyColour;
+ memcpy(map->tileCodes,MAP_TILES->mapCells,width*height*sizeof(u16));
+ extern s8 Ov000_gUrbanTerrain[];
+ unsigned properties[ARMY_SLOT_COUNT]={0},maximum=0;
+ for(unsigned i=0;i<width*height;++i){
+  unsigned tile=MAP_TILES->tiles[i],owner=MAP_TILE_OWNER(tile),unit=MAP_TILES->unitAt[i];
+  if(owner>=ARMY_SLOT_COUNT)return 0;
+  if(Ov000_gUrbanTerrain[MAP_TILE_TERRAIN(tile)]){
+   ++map->propertyCount;if(++properties[owner]>maximum)maximum=properties[owner];
+  }
+  if(unit && MAP_STATE->units[unit].type)map->units[i]=((unit>>6)<<6)|MAP_STATE->units[unit].type;
+ }
+ map->unk_4ca=maximum+1;
+ return port_custom_map_valid(map);
+}
+
 static int write_retail_battle(void)
 {
  BattleSaveRecord record={0};
+ DesignMapRecord snapshots[2]={{0}};unsigned mask=0;
  const int campaign=MAP_STATE->gameMode==GAME_MODE_CAMPAIGN;
  const int war=MAP_STATE->gameMode==GAME_MODE_WAR_ROOM;
  const int survival=MAP_STATE->gameMode==GAME_MODE_SURVIVAL;
@@ -253,9 +300,18 @@ static int write_retail_battle(void)
  }
  unsigned fronts=MAP_STATE->secondMapId?2:1;
  record.screen=data_027c0284;
+ /* The existing native two-front suspend adapter assumes canonical order.
+  * Do not write a custom-map record in the opposite retail ordering. */
+ if(record.screen && (MAP_IS_CUSTOM(MAP_STATE->unk_1c4->mapId) || MAP_IS_CUSTOM(MAP_STATE->secondMapId))){
+  message="Switch to the primary battlefield before suspending a custom DS Battle.";return 0;
+ }
  for(unsigned front=0;front<fronts;++front){
   data_027c0284=front;
   int stored=store_retail_map(&record.maps[front]);
+  if(stored && MAP_IS_CUSTOM(MAP_STATE->unk_1c4->mapId)){
+   stored=store_custom_snapshot(&snapshots[front]);
+   if(stored)mask|=1u<<front;
+  }
   data_027c0284=record.screen;
   if(!stored)return 0;
  }
@@ -297,14 +353,14 @@ static int write_retail_battle(void)
  record.eventScript=data_022977a4;
  memcpy(record.gameFlagsLow,gGameFlagsLow,sizeof(record.gameFlagsLow));
  memcpy(record.lentSkills,&data_022a72c8[1],sizeof(record.lentSkills));
- int ok=restore_retail_battle(&record,1,campaign && data_02290118.hardMode) && (survival?port_survival_save_battle(&record):port_retail_battle_write(&record,war?PORT_SUSPEND_WAR_ROOM:campaign));
+ int ok=restore_retail_battle(&record,1,campaign && data_02290118.hardMode,snapshots,mask) && (survival?port_survival_save_battle(&record):port_retail_battle_write_with_maps(&record,war?PORT_SUSPEND_WAR_ROOM:campaign,snapshots,mask));
  message=ok?"Battle saved to retail file.":"Could not write a compatible retail battle.";
  return ok;
 }
 
 int port_battle_save_write(void){
  NativeBattleSave *s;FILE *f;char temp[1100],backup[1100];int ok,had_old;
- if(port_battle_is_design()){message="Custom battles do not support suspend yet.";return 0;}
+ if(port_battle_is_design()){message="Design Room test battles cannot be suspended.";return 0;}
  if ((MAP_STATE->twoMaps || MAP_STATE->secondMapId) && !port_retail_save_enabled()) {
   message = "Two-front battles require retail save format.";
   return 0;
@@ -364,6 +420,13 @@ int port_battle_save_load(void){
  NativeBattleSave *s=malloc(sizeof(*s));int ok=0;if(!s){message="Not enough memory to load.";return 0;}
  if(!read_save(s,filename))goto done;
  if(s->settings[0]!=suspend_game_mode(continue_campaign)){message="Saved battle is for a different mode.";goto done;}
+ if(MAP_IS_CUSTOM(s->map)){
+  DesignMapRecord snapshot;
+  port_custom_maps_refresh();
+  if(!native_custom_snapshot(s,&snapshot) || !port_custom_map_install(s->map,&snapshot)){
+   message="Saved custom map is invalid.";goto done;
+  }
+ }
  if(port_battle_prepare(s->map))goto done;
  if(MAP_STATE->unk_1c4->mapWidth!=s->width || MAP_STATE->unk_1c4->mapHeight!=s->height){message="Saved map dimensions do not match.";goto done;}
  port_battle_no_co_init();
@@ -391,12 +454,17 @@ int port_battle_save_load(void){
 /* Retail BattleSaveRecord has fixed DS-width fields, never native pointers.
  * Validate it before calling the original restore routine, then write the
  * ordinary native suspend through its existing atomic replacement path. */
-static int validate_retail_map(const BattleSaveMap *m,int human_turn,int hard)
+static int validate_retail_map(const BattleSaveMap *m,int human_turn,int hard,const DesignMapRecord *snapshot)
 {
  NativeBattleSave *s=calloc(1,sizeof(*s));
  if(!s){message="Not enough memory for retail battle.";return 0;}
  s->rules=retail_map_rules(m);
  s->map=s->rules.mapId;s->width=s->rules.mapWidth;s->height=s->rules.mapHeight;
+ if(MAP_IS_CUSTOM(s->map)){
+  if(!snapshot || !port_custom_map_valid(snapshot) || snapshot->width!=s->width ||
+     snapshot->height!=s->height || snapshot->playerCount!=s->rules.playerCount){free(s);return 0;}
+  memcpy(s->cells,snapshot->tileCodes,s->width*s->height*sizeof(u16));
+ }
  s->day=m->day;s->current=m->currentPlayer;s->cursor_x=m->unk_04.x;s->cursor_y=m->unk_04.y;
  memcpy(s->settings,&m->settings,sizeof(s->settings));
  memcpy(&s->players[1],m->players,sizeof(m->players));
@@ -410,7 +478,7 @@ static int validate_retail_map(const BattleSaveMap *m,int human_turn,int hard)
  Unk_02080440_1c4 rules=retail_map_rules(m);
  unsigned width=rules.mapWidth,height=rules.mapHeight;
  unsigned i=0;
- for(;i<BATTLE_SAVE_TILE_COUNT && m->tiles[i].cell!=BATTLE_SAVE_TILES_END;++i){
+ for(;!MAP_IS_CUSTOM(rules.mapId) && i<BATTLE_SAVE_TILE_COUNT && m->tiles[i].cell!=BATTLE_SAVE_TILES_END;++i){
   const BattleSaveTile *tile=&m->tiles[i];
   if(tile->x>=width || tile->y>=height || tile->cell>=MAP_TILE_CODE_COUNT)return 0;
  }
@@ -431,7 +499,7 @@ static int validate_retail_map(const BattleSaveMap *m,int human_turn,int hard)
  return object_end;
 }
 
-static int apply_retail_map(const BattleSaveMap *map)
+static int apply_retail_map(const BattleSaveMap *map,const DesignMapRecord *snapshot)
 {
  void BattleSave_LoadMap(BattleSaveMap *);
  void func_020c4448(void);
@@ -440,6 +508,11 @@ static int apply_retail_map(const BattleSaveMap *map)
  Unk_02080440_1c4 rules=retail_map_rules(map);
  unsigned count=rules.mapWidth*rules.mapHeight,sites=0;
  BattleSave_LoadMap((BattleSaveMap *)map);
+ if(snapshot){
+  void Map_BuildRowStarts(void);Map_BuildRowStarts();
+  memcpy(MAP_TILES->mapCells,snapshot->tileCodes,count*sizeof(u16));
+  for(unsigned p=1;p<=snapshot->playerCount;++p)MAP_STATE->army[p]=snapshot->armyColours[p];
+ }
  for(unsigned i=0;i<count;++i){
   unsigned tile=MAP_STATE->tileCodeTerrain[MAP_TILES->mapCells[i]];
   if(MAP_TILE_OWNER(tile)>4)return 0;
@@ -457,10 +530,15 @@ static int apply_retail_map(const BattleSaveMap *map)
  return 1;
 }
 
-static int restore_retail_battle(const BattleSaveRecord *record,int validate_only,int hard)
+static int restore_retail_battle(const BattleSaveRecord *record,int validate_only,int hard,const DesignMapRecord maps[2],unsigned mask)
 {
  const BattleSaveMap *primary=&record->maps[0],*secondary=&record->maps[1];
  unsigned main_id=primary->unk_6c.mapId,second_id=primary->settings.secondMapId;
+ const DesignMapRecord *first_snapshot=MAP_IS_CUSTOM(main_id) && maps && (mask&1)?&maps[0]:NULL;
+ const DesignMapRecord *second_snapshot=MAP_IS_CUSTOM(second_id) && maps && (mask&2)?&maps[1]:NULL;
+ if((MAP_IS_CUSTOM(main_id) || MAP_IS_CUSTOM(second_id)) && record->screen){
+  message="Secondary-front custom retail suspends are not supported yet.";return 0;
+ }
  int campaign=((const u8 *)&primary->settings)[0]==GAME_MODE_CAMPAIGN;
  int two=second_id!=0;
  int war=((const u8 *)&primary->settings)[0]==GAME_MODE_WAR_ROOM;
@@ -471,7 +549,7 @@ static int restore_retail_battle(const BattleSaveRecord *record,int validate_onl
     (campaign && port_battle_campaign_second_map(main_id)!=second_id) ||
     (survival && (two || !port_battle_map_supported(main_id) || Ov000_gMapHeaders[main_id].mapCase!=MAP_CASE_SURVIVAL)) ||
     (war && (!port_battle_map_supported(main_id) || Ov000_gMapHeaders[main_id].mapCase!=MAP_CASE_WAR_ROOM || port_war_second_map(main_id)!=second_id)) ||
-    !validate_retail_map(primary,record->screen==0,hard)){
+    !validate_retail_map(primary,record->screen==0,hard,first_snapshot)){
   message="Unsupported or invalid retail battlefield.";
   return 0;
  }
@@ -479,8 +557,8 @@ static int restore_retail_battle(const BattleSaveRecord *record,int validate_onl
     secondary->settings.secondMapId!=second_id ||
     ((const u8 *)&secondary->settings)[0]!=((const u8 *)&primary->settings)[0] ||
     (!campaign && ((const u8 *)&secondary->settings)[0x32]>1) ||
-    (!campaign && !war && (!port_battle_versus_ds_map(main_id) || !port_battle_versus_ds_map(second_id))) ||
-    !validate_retail_map(secondary,record->screen==1,hard))){
+    (!campaign && !war && (!(first_snapshot?first_snapshot->playerCount==2:port_battle_versus_ds_map(main_id)) || !(second_snapshot?second_snapshot->playerCount==2:port_battle_versus_ds_map(second_id)))) ||
+    !validate_retail_map(secondary,record->screen==1,hard,second_snapshot))){
   message="Invalid retail second battlefield.";
   return 0;
  }
@@ -493,13 +571,18 @@ static int restore_retail_battle(const BattleSaveRecord *record,int validate_onl
   return 0;
  }
  if(validate_only)return 1;
+ if(first_snapshot || second_snapshot){
+  port_custom_maps_refresh();
+  if((first_snapshot && !port_custom_map_install(main_id,first_snapshot)) ||
+     (second_snapshot && !port_custom_map_install(second_id,second_snapshot)))return 0;
+ }
  int prepared=hard?port_battle_prepare_hard_campaign(main_id):
      two?port_battle_prepare_two_maps(main_id,second_id):port_battle_prepare(main_id);
  if(prepared)return 0;
  if(!two)port_battle_no_co_init();
  for(unsigned front=0;front<=(unsigned)two;++front){
   data_027c0284=front;
-  if(!apply_retail_map(&record->maps[front])){
+  if(!apply_retail_map(&record->maps[front],front?second_snapshot:first_snapshot)){
    data_027c0284=0;
    message="Invalid retail property data.";
    return 0;
@@ -536,5 +619,5 @@ int port_battle_save_import_retail(const BattleSaveRecord *record)
   message="Two-front battles require retail save format.";
   return 0;
  }
- return restore_retail_battle(record,0,0) && port_battle_save_write();
+ return restore_retail_battle(record,0,0,NULL,0) && port_battle_save_write();
 }

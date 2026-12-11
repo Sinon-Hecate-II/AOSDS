@@ -269,7 +269,8 @@ static void design_draw_overview(u32 *pixels)
  for(unsigned y=0;y<height;++y)for(unsigned x=0;x<width;++x){
   unsigned tile=design_terrain_at(x,y),terrain=MAP_TILE_TERRAIN(tile);
   unsigned owner=MAP_TILE_OWNER(tile),unit=design_unit_at(x,y);
-  design_draw_preview_tile(pixels,x,y,tile,unit,design_retail_map,6,48);
+  unsigned preview_unit=port_design_preview_unit_visible(frame-design_open_frame,y,height)?unit:0;
+  design_draw_preview_tile(pixels,x,y,tile,preview_unit,design_retail_map,6,48);
   if(Ov006_GetPropertyKind(tile))++properties;
   silos += terrain==TERRAIN_SILO;
   seams += terrain==TERRAIN_PIPE_SEAM;
@@ -733,7 +734,10 @@ static void design_draw_panel(u32 *pixels)
 static void design_draw_status(u32 *pixels)
 {
  if(!strcmp(design_status,"Empty slot") || !strcmp(design_status,"Imported map") ||
-    !strcmp(design_status,"Unsaved changes"))return;
+    !strcmp(design_status,"Unsaved changes") || !strcmp(design_status,"Retail map loaded") ||
+    !strcmp(design_status,"Retail draft loaded") || !strcmp(design_status,"New retail draft") ||
+    !strcmp(design_status,"Saved map loaded") || !strcmp(design_status,"Returned from test battle") ||
+    !strcmp(design_status,"Map saved") || !strcmp(design_status,"Map saved to retail file"))return;
  selector_window(pixels,0,168,32,3);
  selector_map_name(pixels,8,173,240,design_status,0);
 }

@@ -2,7 +2,7 @@
 
 [Source index](README.md) · [Contributor guides](../README.md)
 
-[Open source](../../../ports/runtime/design_ui_layout.h) · 195 lines.
+[Open source](../../../ports/runtime/design_ui_layout.h) · 204 lines.
 
 Generated lexical navigation. Signatures and selected declarations are copied from source; call names are syntactic candidates, not a verified call graph. See the linked mode guide for behaviour and state semantics. Unknown identifiers remain unknown.
 
@@ -24,6 +24,7 @@ Generated lexical navigation. Signatures and selected declarations are copied fr
 | `static inline unsigned port_design_name_fade(unsigned age,int leaving)` | [146–150](../../../ports/runtime/design_ui_layout.h#L146-L150) | — |
 | `static inline PortDesignWindow port_design_palette_window(unsigned age,int units,int closing)` | [156–175](../../../ports/runtime/design_ui_layout.h#L156-L175) | — |
 | `static inline unsigned port_design_palette_scale(unsigned age)` | [178–182](../../../ports/runtime/design_ui_layout.h#L178-L182) | — |
+| `static inline int port_design_preview_unit_visible(unsigned age,unsigned row,unsigned height)` | [198–202](../../../ports/runtime/design_ui_layout.h#L198-L202) | — |
 
 ## File-scope declaration landmarks
 
@@ -46,3 +47,4 @@ These are lexical declaration candidates, not exhaustive variable documentation.
 - `port_design_name_fade` ([146–150](../../../ports/runtime/design_ui_layout.h#L146-L150)): `unsigned level` ([148](../../../ports/runtime/design_ui_layout.h#L148))
 - `port_design_palette_window` ([156–175](../../../ports/runtime/design_ui_layout.h#L156-L175)): `PortDesignWindow w` ([158](../../../ports/runtime/design_ui_layout.h#L158)); `unsigned ticks` ([160](../../../ports/runtime/design_ui_layout.h#L160))
 - `port_design_palette_scale` ([178–182](../../../ports/runtime/design_ui_layout.h#L178-L182)): `static const unsigned steps[]` ([180](../../../ports/runtime/design_ui_layout.h#L180))
+- `port_design_preview_unit_visible` ([198–202](../../../ports/runtime/design_ui_layout.h#L198-L202)): `unsigned phase` ([200](../../../ports/runtime/design_ui_layout.h#L200))

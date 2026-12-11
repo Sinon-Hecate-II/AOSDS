@@ -36,6 +36,7 @@
 #endif
 #include "game/build_menu.h"
 #include "game/map_header.h"
+#include "game/map_data.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -105,6 +106,8 @@ static int production_checks(void){
 #include "linked_campaign_checks.inc.c"
 /* Capture the same saved slot that was opened in melonDS. AWDS_RETAIL_SAVE
  * points to the emulator save and AWDS_DESIGN_DIR to an empty draft folder. */
+static int design_wait_transition(void);
+static int design_wait_ui(void);
 static int design_capture(const char *column, const char *row, const char *phase)
 {
  unsigned x = (unsigned)strtoul(column, NULL, 10);
@@ -136,11 +139,12 @@ static int design_capture(const char *column, const char *row, const char *phase
  for(unsigned i=0;i<45;++i)CHECK(!port_front_draw(pixels));
  if(port_front_design_intro_active())front_tap(PAD_BUTTON_B);
  for(unsigned i=0;i<16;++i)CHECK(!port_front_draw(pixels));
- front_tap(PAD_BUTTON_L | PAD_BUTTON_R);
- /* The retail editor starts with Infantry retained in the unit card. */
- front_tap(PAD_BUTTON_START);
- front_tap(PAD_BUTTON_R);
- front_tap(PAD_BUTTON_START);
+ CHECK(!design_wait_ui());
+ CHECK(!port_front_click(16,16));CHECK(!design_wait_transition());
+ front_tap(PAD_BUTTON_A);front_tap(PAD_BUTTON_A);CHECK(!design_wait_transition());
+ CHECK(port_front_design_panel()==DESIGN_PANEL_LOAD);
+ front_tap(PAD_BUTTON_A);CHECK(!design_wait_transition());
+ /* The fresh editor retains Infantry and Plain when the saved map is loaded. */
  for (unsigned i = 0; i < x; ++i) front_tap(PAD_KEY_RIGHT);
  for (unsigned i = 0; i < y; ++i) front_tap(PAD_KEY_DOWN);
  Unk_02080440_1c4 saved_header=*MAP_STATE->unk_1c4;
@@ -164,6 +168,162 @@ static int design_wait_transition(void){
  CHECK(!port_front_design_transition_active());return 0;
 }
 static int design_wait_ui(void){for(unsigned i=0;i<64;++i)CHECK(!port_front_draw(pixels));return 0;}
+
+/* Run twice with isolated directories: once with local slots and once with
+ * AWDS_SAVE_FORMAT=retail and a disposable AWDS_RETAIL_SAVE. */
+/* Verify saved slots, both selector layouts, player filtering and deployment. */
+static int custom_versus_checks(void)
+{
+ const char *dir=getenv("AWDS_DESIGN_DIR"); CHECK(dir && *dir);
+ DesignMapRecord saved[2]={{.width=16,.height=12,.playerCount=2,.armyColours={0,1,2}},
+                           {.width=16,.height=12,.playerCount=3,.armyColours={0,1,2,3}}};
+ /* Read original terrain codes instead of guessing HQ tile numbers. */
+ for(unsigned m=0;m<2;++m){
+  snprintf(saved[m].name,sizeof saved[m].name,"DESIGN TEST %u",m+1);
+  for(unsigned i=0;i<16*12;++i)saved[m].tileCodes[i]=1;
+  for(unsigned p=1;p<=saved[m].playerCount;++p){
+   unsigned code=0;
+   while(code<MAP_TILE_CODE_COUNT && MAP_STATE->tileCodeTerrain[code]!=(TERRAIN_HQ|(p<<5)))++code;
+   CHECK(code<MAP_TILE_CODE_COUNT);saved[m].tileCodes[(p-1)*16]=code;
+   saved[m].units[(p-1)*16+1]=((p-1)<<6)|UNIT_INFANTRY;
+  }
+  saved[m].propertyCount=saved[m].playerCount;saved[m].unk_4ca=2;
+  CHECK(port_retail_design_record_valid(&saved[m]));
+  if(port_retail_save_enabled()) { CHECK(port_retail_save_prepare());CHECK(port_retail_design_save(m,&saved[m])); }
+  else {char path[1024];snprintf(path,sizeof path,"%s/awds-design-new-%u.map",dir,m+1);
+   FILE *f=fopen(path,"wb");CHECK(f);CHECK(fwrite(&saved[m],1,sizeof saved[m],f)==sizeof saved[m]);CHECK(!fclose(f));}
+ }
+ port_custom_maps_refresh();
+ CHECK(port_battle_map_players(MAP_CUSTOM_FIRST)==2 && port_battle_map_players(MAP_CUSTOM_FIRST+1)==3);
+ CHECK(port_battle_versus_ds_map(MAP_CUSTOM_FIRST) && !port_battle_versus_ds_map(MAP_CUSTOM_FIRST+1));
+ CHECK(!port_battle_map_supported(MAP_CUSTOM_FIRST+2));
+ for(unsigned dual=0;dual<2;++dual){
+  port_front_setup_enable(1);port_front_dual(dual);port_front_intro_enable(0);
+  CHECK(!port_front_init());CHECK(port_front_map_count()==189);
+  front_tap(PAD_BUTTON_A);for(unsigned i=0;i<20;++i)CHECK(!port_front_draw(pixels));
+  front_tap(PAD_KEY_DOWN);front_tap(PAD_KEY_DOWN);front_tap(PAD_BUTTON_A);for(unsigned i=0;i<20;++i)CHECK(!port_front_draw(pixels));
+  front_tap(PAD_BUTTON_A);front_tap(PAD_BUTTON_A);CHECK(port_front_screen()==PORT_FRONT_MAPS);
+  front_tap(PAD_BUTTON_L);CHECK(port_front_map_id()==MAP_CUSTOM_FIRST && port_front_map_players()==2);
+  CHECK(!port_front_draw(pixels));dump(dual?"build/native/custom-versus-dual-lower.ppm":"build/native/custom-versus-single.ppm");
+  CHECK(!port_front_draw_top(pixels));if(dual)dump("build/native/custom-versus-dual-upper.ppm");
+  front_tap(PAD_KEY_DOWN);CHECK(port_front_map_id()==MAP_CUSTOM_FIRST+1 && port_front_map_players()==3);
+  front_tap(PAD_BUTTON_A);CHECK(port_front_screen()==PORT_FRONT_CO_SETUP);
+  front_tap(PAD_BUTTON_START);CHECK(port_front_screen()==PORT_FRONT_RULES);
+  CHECK(!options_load_map(MAP_CUSTOM_FIRST+1));port_front_apply_setup();
+  CHECK(!runtime.failed && !port_battle_is_design() && MAP_STATE->unk_1c4->mapId==MAP_CUSTOM_FIRST+1);
+  CHECK(MAP_STATE->unk_1c4->mapWidth==16 && MAP_STATE->unk_1c4->playerCount==3);
+  CHECK(!memcmp(MAP_TILES->mapCells,saved[1].tileCodes,16*12*2));
+  for(unsigned p=1;p<=3;++p){unsigned slot=MAP_TILES->unitAt[(p-1)*16+1];CHECK(slot && MAP_STATE->units[slot].type==UNIT_INFANTRY && (slot>>6)+1==p);}
+  CHECK(!port_map_camera_draw_current(pixels));dump("build/native/custom-versus-battle.ppm");
+  if(!port_retail_save_enabled()) {
+   CHECK(port_battle_save_write());
+   char path[1024];snprintf(path,sizeof path,"%s/awds-design-new-2.map",dir);
+   CHECK(!remove(path));port_custom_maps_refresh();CHECK(!port_battle_map_supported(MAP_CUSTOM_FIRST+1));
+   CHECK(port_battle_save_map()==MAP_CUSTOM_FIRST+1);CHECK(!port_task_start(&runtime,load));
+   CHECK(MAP_STATE->unk_1c4->mapId==MAP_CUSTOM_FIRST+1);
+   CHECK(!memcmp(MAP_TILES->mapCells,saved[1].tileCodes,16*12*2));
+   FILE *f=fopen(path,"wb");CHECK(f);CHECK(fwrite(&saved[1],1,sizeof saved[1],f)==sizeof saved[1]);CHECK(!fclose(f));
+   port_custom_maps_refresh();
+  }else{
+   CHECK(port_battle_save_write());
+   DesignMapRecord changed=saved[1];changed.width=12;changed.height=8;
+   memset(changed.units,0,sizeof changed.units);memset(changed.tileCodes,0,sizeof changed.tileCodes);
+   CHECK(port_retail_design_save(1,&changed));port_custom_maps_refresh();
+   CHECK(port_battle_save_map()==MAP_CUSTOM_FIRST+1);CHECK(!port_task_start(&runtime,load));
+   CHECK(MAP_STATE->unk_1c4->mapWidth==16 && MAP_STATE->unk_1c4->mapHeight==12);
+   CHECK(!memcmp(MAP_TILES->mapCells,saved[1].tileCodes,16*12*2));
+   CHECK(port_retail_design_save(1,&saved[1]));port_custom_maps_refresh();
+  }
+  front_tap(PAD_BUTTON_B);front_tap(PAD_BUTTON_B);front_tap(PAD_BUTTON_B);CHECK(port_front_screen()==PORT_FRONT_START_VERSUS);
+  front_tap(PAD_KEY_DOWN);front_tap(PAD_BUTTON_A);CHECK(port_front_two_maps());front_tap(PAD_BUTTON_L);
+  CHECK(port_front_map_id()==MAP_CUSTOM_FIRST);front_tap(PAD_KEY_DOWN);CHECK(port_front_map_id()==MAP_CUSTOM_FIRST);
+  front_tap(PAD_BUTTON_A);CHECK(port_front_first_map()==MAP_CUSTOM_FIRST);front_tap(PAD_BUTTON_A);
+  CHECK(port_front_screen()==PORT_FRONT_CO_SETUP);front_tap(PAD_BUTTON_START);CHECK(port_front_screen()==PORT_FRONT_RULES);
+  CHECK(port_front_prepare_two_maps());
+  data_027c0284=0;CHECK(MAP_STATE->unk_1c4->mapId==MAP_CUSTOM_FIRST && MAP_STATE->unk_1c4->playerCount==2);
+  CHECK(!memcmp(MAP_TILES->mapCells,saved[0].tileCodes,16*12*2));CHECK(MAP_TILES->unitAt[1]);
+  data_027c0284=1;CHECK(MAP_STATE->unk_1c4->mapId==1);data_027c0284=0;
+  if(port_retail_save_enabled()){
+   int port_two_front_begin(void);CHECK(port_two_front_begin());
+   CHECK(port_battle_save_write());CHECK(port_battle_save_map()==MAP_CUSTOM_FIRST);
+   CHECK(!port_task_start(&runtime,load));CHECK(MAP_STATE->unk_1c4->mapId==MAP_CUSTOM_FIRST);
+   CHECK(!memcmp(MAP_TILES->mapCells,saved[0].tileCodes,16*12*2));
+   data_027c0284=1;CHECK(MAP_STATE->unk_1c4->mapId==1);data_027c0284=0;
+  }
+  CHECK(!runtime.failed);port_front_close();
+ }
+ puts("PASS: saved Design Room maps in both layouts, three-player battle and two-player DS filter/launch");return 0;
+}
+
+static int design_entry_checks(void)
+{
+ const char *directory=getenv("AWDS_DESIGN_DIR");char path[1024];
+ CHECK(directory && *directory);
+ CHECK(snprintf(path,sizeof path,"%s/awds-design-new-1.map",directory)<(int)sizeof path);
+ DesignMapRecord saved={.width=16,.height=12,.playerCount=2,.armyColours={0,1,2},.unk_4ca=1};
+ memcpy(saved.name,"ENTRY TEST",10);
+ for(unsigned i=0;i<16*12;++i)saved.tileCodes[i]=1;
+ saved.units[1]=UNIT_INFANTRY;saved.units[8*16+1]=(1<<6)|UNIT_MECH;
+ CHECK(port_retail_design_record_valid(&saved));
+ if(port_retail_save_enabled()){
+  CHECK(getenv("AWDS_RETAIL_SAVE") && port_retail_save_prepare());
+  CHECK(port_retail_design_save(0,&saved));
+ }else{
+  FILE *f=fopen(path,"wb");CHECK(f);CHECK(fwrite(&saved,1,sizeof saved,f)==sizeof saved);CHECK(!fclose(f));
+ }
+ void MainMenu_StartPageFlip(int,int);
+ port_front_intro_enable(0);port_front_dual(1);CHECK(!port_front_init());
+ front_tap(PAD_BUTTON_A);for(unsigned i=0;i<120;++i)CHECK(!port_front_draw(pixels));
+ if(port_front_screen()==PORT_FRONT_TITLE)front_tap(PAD_BUTTON_A);
+ CHECK(port_front_screen()==PORT_FRONT_MODES);
+ for(unsigned i=0;i<120;++i)CHECK(!port_front_draw(pixels));
+ MainMenu_StartPageFlip(8,1);for(unsigned i=0;i<24;++i)CHECK(!port_front_draw(pixels));
+ CHECK(port_front_page()==8);MenuButton_Select(1);front_tap(PAD_BUTTON_A);
+ CHECK(port_front_screen()==PORT_FRONT_DESIGN);
+ const DesignMapRecord *draft=port_front_design_draft();
+ CHECK(draft && draft->width==30 && draft->height==20 && !draft->name[0]);
+ for(unsigned i=0;i<600;++i)CHECK(!draft->units[i]);
+ DesignMapRecord first=*draft;
+ CHECK(!design_wait_ui());if(port_front_design_intro_active())front_tap(PAD_BUTTON_B);
+ CHECK(!design_wait_transition());CHECK(!design_wait_ui());
+ CHECK(!port_front_draw(pixels));dump("build/native/design-v278-entry-lower.ppm");
+ CHECK(!port_front_draw_top(pixels));dump("build/native/design-v278-entry-upper.ppm");
+ /* Leave and reopen the same page, which must create a different draft. */
+ CHECK(!port_front_click(16,16));CHECK(!design_wait_transition());
+ front_tap(PAD_KEY_UP);CHECK(port_front_design_selection()==3);front_tap(PAD_BUTTON_A);
+ CHECK(!design_wait_transition());front_tap(PAD_KEY_LEFT);front_tap(PAD_BUTTON_A);
+ CHECK(port_front_screen()==PORT_FRONT_MODES);MenuButton_Select(1);front_tap(PAD_BUTTON_A);
+ CHECK(port_front_screen()==PORT_FRONT_DESIGN);draft=port_front_design_draft();
+ CHECK(draft && draft->width==30 && draft->height==20 && memcmp(first.tileCodes,draft->tileCodes,sizeof first.tileCodes));
+ CHECK(!design_wait_ui());if(port_front_design_intro_active())front_tap(PAD_BUTTON_B);
+ CHECK(!design_wait_transition());CHECK(!design_wait_ui());
+ /* File -> Load is the sole normal editor entry point to the saved map. */
+ CHECK(!port_front_click(16,16));CHECK(!design_wait_transition());
+ front_tap(PAD_BUTTON_A);front_tap(PAD_BUTTON_A);CHECK(!design_wait_transition());
+ CHECK(port_front_design_panel()==DESIGN_PANEL_LOAD);front_tap(PAD_BUTTON_A);
+ CHECK(!design_wait_transition());draft=port_front_design_draft();
+ CHECK(draft && draft->width==16 && draft->height==12 && !memcmp(draft->units,saved.units,sizeof saved.units));
+ CHECK(!design_wait_ui());
+ unsigned visible[2]={0};
+ for(unsigned age=0;age<64;++age){
+  CHECK(!port_front_draw(pixels));CHECK(!port_front_draw_top(pixels));
+  for(unsigned unit=0;unit<2;++unit){
+   unsigned row=unit?8:0;int different=0;
+   for(unsigned y=48+row*4;y<52+row*4;++y)
+    for(unsigned x=10;x<14;++x)different|=pixels[y*256+x]!=pixels[y*256+x+4];
+   visible[unit]+=different;
+   if(!unit){
+    if(different && visible[0]==1)dump("build/native/design-v278-dots-on.ppm");
+    if(!different && age+1-visible[0]==1)dump("build/native/design-v278-dots-off.ppm");
+   }
+  }
+ }
+ CHECK(visible[0]==42 && visible[1]==43);
+ CHECK(!port_front_draw(pixels));dump("build/native/design-v278-loaded-lower.ppm");
+ if(port_retail_save_enabled())CHECK(!memcmp(port_retail_design_map(0),&saved,sizeof saved));
+ else {DesignMapRecord unchanged;FILE *f=fopen(path,"rb");CHECK(f);CHECK(fread(&unchanged,1,sizeof unchanged,f)==sizeof unchanged);fclose(f);CHECK(!memcmp(&saved,&unchanged,sizeof saved));}
+ port_front_close();puts("PASS: random entry/re-entry, explicit load, unchanged save, 42/43 visible dot frames per cycle");return 0;
+}
 
 /* Replay with ROM-derived data and a new scratch folder, never live saves. */
 static int design_transition_checks(void)
@@ -1143,6 +1303,39 @@ static int war_room_checks(int retail){
  front_tap(PAD_KEY_RIGHT);CHECK(port_front_war_table()==1);CHECK(!port_front_click(40,48));CHECK(port_front_war_table()==0);
  front_tap(PAD_BUTTON_X);CHECK(port_front_war_position()==7);front_tap(PAD_BUTTON_Y);CHECK(port_front_war_position()==0);
  CHECK(!port_front_click(150,90));CHECK(port_front_war_position()==1);CHECK(!port_front_click(150,74));CHECK(port_front_war_position()==0);
+ /* Single-screen selector keeps the current map and rules while records toggle. */
+ port_front_dual(0);CHECK(!port_front_screen_swap_allowed());
+ CHECK(!port_front_war_records_visible());CHECK(!port_front_draw(pixels));
+ dump("build/native/war-single-map-lower.ppm");
+ /* Each compact retail D-pad changes the rules table, not category. */
+ CHECK(!port_front_click(248,54));CHECK(port_front_war_table()==1 && port_front_war_list()==0);
+ CHECK(!port_front_click(104,54));CHECK(port_front_war_table()==0 && port_front_war_list()==0);
+ CHECK(!port_front_click(88,54));CHECK(port_front_war_list()==1 && port_front_war_table()==0);
+ CHECK(!port_front_click(8,54));CHECK(port_front_war_list()==0);
+ for(unsigned table=0;table<4;++table){
+  CHECK(port_front_war_table()==table);CHECK(!port_front_draw(pixels));
+  char path[128];snprintf(path,sizeof(path),"build/native/war-single-table-%u.ppm",table);dump(path);
+  front_tap(PAD_KEY_RIGHT);
+ }
+ CHECK(port_front_war_table()==0);
+ front_tap(PAD_BUTTON_R);CHECK(port_front_war_records_visible());
+ CHECK(port_front_war_map()==139 && port_front_war_table()==0 && port_front_war_list()==0);
+ CHECK(!port_front_draw(pixels));
+ dump("build/native/war-single-records-lower.ppm");
+ front_tap(PAD_KEY_DOWN);CHECK(port_front_war_position()==1 && port_front_war_records_visible());
+ CHECK(!port_front_draw(pixels));
+ front_tap(PAD_KEY_UP);CHECK(port_front_war_map()==139);
+ front_tap(PAD_KEY_RIGHT);CHECK(port_front_war_table()==1 && port_front_war_records_visible());
+ front_tap(PAD_KEY_LEFT);CHECK(port_front_war_table()==0);
+ CHECK(!port_front_click(48,184));CHECK(!port_front_war_records_visible());
+ front_tap(PAD_BUTTON_L);CHECK(port_front_war_list()==1);
+ CHECK(!port_front_click(8,54));CHECK(port_front_war_list()==0);
+ front_tap(PAD_BUTTON_X);CHECK(port_front_war_position()==5);
+ front_tap(PAD_BUTTON_Y);CHECK(port_front_war_position()==0);
+ CHECK(!port_front_click(18,106));CHECK(port_front_war_position()==1);
+ CHECK(!port_front_click(18,90));CHECK(port_front_war_position()==0);
+ port_front_dual(1);CHECK(port_front_screen_swap_allowed());
+
  port_front_input(0);CHECK(port_front_input(PAD_BUTTON_A)==PORT_FRONT_LAUNCH_WAR_ROOM);port_front_input(0);CHECK(port_front_screen()==PORT_FRONT_WAR_ROOM);
 #ifdef AWDS_RETAIL_AI_INTEGRATION
  if(!retail){
@@ -1930,6 +2123,8 @@ int main(int argc,char **argv){
  if(argc==2 && !strcmp(argv[1],"--expanded-versus"))return expanded_versus_checks();
  if(argc==2 && !strcmp(argv[1],"--selected-unit-hud"))return selected_unit_hud_checks();
  if(argc==2 && !strcmp(argv[1],"--battle-pointer"))return battle_pointer_checks();
+ if(argc==2 && !strcmp(argv[1],"--custom-versus"))return custom_versus_checks();
+ if(argc==2 && !strcmp(argv[1],"--design-entry"))return design_entry_checks();
  if(argc==5 && !strcmp(argv[1],"--design-capture"))return design_capture(argv[2],argv[3],argv[4]);
  if(cold_design){
   CHECK(!port_diagnostic_open("build/native/design-cold.log"));

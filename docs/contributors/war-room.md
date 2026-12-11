@@ -14,6 +14,10 @@ War Room uses the original map case and four map lists; the variant list is inde
 
 Follow `port_front_war_picker_*` for CO selection and `port_war_skill_apply` for battle handoff. Verify fresh/unlocked maps, CPU turns through the original AI integration, results/rank and suspend/resume.
 
+## Single-screen map selection
+
+The native combined selector shares the Versus five-row list skin, title and full-map minimap renderer. War Room retains a separate viewport per category and the original record substrip and map-unlock checks. The horizontal property icons are drawn from the same original property art in six 16x32 cells at 20-pixel pitch, inset inside the frame. The 96-pixel category frame and 160-pixel ruleset frame share the second row. The ruleset uses all four original 32x16 strip pieces at native resolution, as in `MapSelect_DrawSubStrip`, and the two 32x32 retail TpIcon3 D-pad sprites are rendered at 16x16 in the existing touch regions, following `MapSelect_AddTouchButtons`. The EXP strip is not scaled. R toggles the record panel, and the on-screen R RECORD hint does the same. L advances the category; touch arrows can select either direction. Up/Down move through maps, Left/Right change the ruleset, X/Y page, A confirms and B returns. The records are read directly from `gPlayRecords.warRoomRecords` using the currently selected map and substrip, and update when either changes. The window interior uses a native 75% opacity composite over the minimap; record sprites remain opaque. This is a new layout, not an original DS screen. Dual-screen input and rendering are retained. Test both layouts with the same disposable retail profile.
+
 ## Annotated code blocks
 
 These source links identify the complete relevant block. Read the statements in order; the annotations explain the key locals, branches and invariants.

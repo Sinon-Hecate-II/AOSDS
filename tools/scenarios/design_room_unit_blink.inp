@@ -1,0 +1,34 @@
+# Retail AWRE, empty save. Place Infantry and sample the animated minimap.
+@ Ov004Task_RunPressStartScreen
++60 press start until MainMenu_Setup
++60 press right until MainMenu_BuildPage6
++60 press up
++10 press a until MainMenu_BuildPage8
++60 shot design-menu
++10 press down
++10 press a until DesignRoom_Init
++120 shot intro
++30 press a
++60 shot intro-next
++160 press a
++160 press a
++160 press a
++160 press a
++160 press a
++160 press a
++90 shot editor
++10 shot touch-80-16
++12 shot release-touch
++50 shot paint-selected
++10 shot touch-111-95
++12 shot release-touch
++50 shot placed
++8 shot blink-0
++8 shot blink-1
++8 shot blink-2
++8 shot blink-3
++8 shot blink-4
++8 shot blink-5
++8 shot blink-6
++8 shot blink-7
+end

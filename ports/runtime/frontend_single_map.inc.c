@@ -130,35 +130,41 @@ static void single_map_track(u32 *pixels,unsigned first,unsigned count)
  }
 }
 
+static int single_map_list_begin(u32 *pixels)
+{
+ selector_window(pixels,0,SINGLE_MAP_FRAME_Y,13,SINGLE_MAP_FRAME_ROWS);
+ return port_text_bg(map_frame_tiles,sizeof(map_frame_tiles),map_list_map,
+                     sizeof(map_list_map),ui_palette,32,4,32,32,0,0,scratch);
+}
+/* Shared row skin; the caller owns the catalogue, selection and locks. */
+static void single_map_draw_row(u32 *pixels,unsigned row,const VersusMap *map,
+                                int selected,int unlocked)
+{
+ int y=SINGLE_MAP_LIST_Y+(int)row*SINGLE_MAP_ROW_HEIGHT;
+ single_map_blit(pixels,scratch,4,40,68,16,SINGLE_MAP_LIST_X,y,
+                 SINGLE_MAP_ROW_WIDTH,SINGLE_MAP_ROW_HEIGHT);
+ if(!map)return;
+ unsigned flag_byte=0x34+map->id/8;
+ int marked=flag_byte<sizeof(gGameFlagsMid.value) &&
+            (gGameFlagsMid.value[flag_byte]&(1u<<(map->id%8)));
+ selector_map_name(pixels,SINGLE_MAP_LIST_X+6,y+2,SINGLE_MAP_ROW_WIDTH-14,
+                   unlocked?port_versus_map_name(map):"? ? ? ? ? ?",
+                   !selected && !marked);
+ if(selected){
+  int x=SINGLE_MAP_LIST_X-2,right=SINGLE_MAP_LIST_X+SINGLE_MAP_ROW_WIDTH-8;
+  corner(pixels,x,y,0,0);corner(pixels,right,y,1,0);
+  corner(pixels,x,y+SINGLE_MAP_ROW_HEIGHT-8,0,1);
+  corner(pixels,right,y+SINGLE_MAP_ROW_HEIGHT-8,1,1);
+ }
+}
 static int single_map_list(u32 *pixels)
 {
- unsigned count=versus_count(),start=versus_start();
- unsigned first=single_map_visible_start();
- selector_window(pixels,0,SINGLE_MAP_FRAME_Y,13,SINGLE_MAP_FRAME_ROWS);
- if(port_text_bg(map_frame_tiles,sizeof(map_frame_tiles),map_list_map,
-                 sizeof(map_list_map),ui_palette,32,4,32,32,0,0,scratch))return -1;
+ unsigned count=versus_count(),start=versus_start(),first=single_map_visible_start();
+ if(single_map_list_begin(pixels))return -1;
  for(unsigned row=0;row<SINGLE_MAP_ROWS;++row){
-  int y=SINGLE_MAP_LIST_Y+(int)row*SINGLE_MAP_ROW_HEIGHT;
   unsigned index=first+row;
-  /* Use the retail first-column row tilemap for all five rows. */
-  single_map_blit(pixels,scratch,4,40,68,16,SINGLE_MAP_LIST_X,y,
-                  SINGLE_MAP_ROW_WIDTH,SINGLE_MAP_ROW_HEIGHT);
-  if(index>=count)continue;
-  const VersusMap *map=&versus_maps[start+index];
-  int selected=start+index==versus_choice;
-  /* The retail map-name palette uses a separate profile flag. Preserve the
-   * existing catalogue/selection policy; the colour is presentation only. */
-  unsigned flag_byte=0x34+map->id/8;
-  int marked=flag_byte<sizeof(gGameFlagsMid.value) &&
-             (gGameFlagsMid.value[flag_byte]&(1u<<(map->id%8)));
-  selector_map_name(pixels,SINGLE_MAP_LIST_X+6,y+2,SINGLE_MAP_ROW_WIDTH-14,
-                    (const char *)Text_Get(map->name),!selected && !marked);
-  if(selected){
-   int x=SINGLE_MAP_LIST_X-2,right=SINGLE_MAP_LIST_X+SINGLE_MAP_ROW_WIDTH-8;
-   corner(pixels,x,y,0,0);corner(pixels,right,y,1,0);
-   corner(pixels,x,y+SINGLE_MAP_ROW_HEIGHT-8,0,1);
-   corner(pixels,right,y+SINGLE_MAP_ROW_HEIGHT-8,1,1);
-  }
+  single_map_draw_row(pixels,row,index<count?&versus_maps[start+index]:NULL,
+                      start+index==versus_choice,1);
  }
  single_map_track(pixels,first,count);
  return 0;
@@ -167,22 +173,27 @@ static int single_map_list(u32 *pixels)
 /* Fit the complete map in the right-hand preview area. Small maps use the
  * original four pixels per tile; larger maps are reduced without distortion.
  * The DS upper-screen renderer retains its original centred 48x40 crop. */
-static void single_map_preview(u32 *pixels,const VersusMap *map)
+static void single_map_preview_area(u32 *pixels,const VersusMap *map,
+                                    int area_x,int area_y,unsigned area_w,unsigned area_h)
 {
- enum { AREA_X=108, AREA_Y=66, AREA_W=144, AREA_H=106 };
  unsigned source_w=map->width*4,source_h=map->height*4;
  unsigned width=source_w,height=source_h;
  if(!width || !height)return;
- if(width>AREA_W){height=height*AREA_W/width;width=AREA_W;}
- if(height>AREA_H){width=width*AREA_H/height;height=AREA_H;}
+ if(width>area_w){height=height*area_w/width;width=area_w;}
+ if(height>area_h){width=width*area_h/height;height=area_h;}
  if(!width)width=1;
  if(!height)height=1;
- int ox=AREA_X+(AREA_W-(int)width)/2,oy=AREA_Y+(AREA_H-(int)height)/2;
+ int ox=area_x+(area_w-(int)width)/2,oy=area_y+(area_h-(int)height)/2;
  for(unsigned y=0;y<height;++y)for(unsigned x=0;x<width;++x){
   unsigned sx=x*source_w/width,sy=y*source_h/height;
   u32 ink=selector_tile_pixel(map,sx/4,sy/4,sx%4,sy%4);
   if(ink)pixels[(oy+(int)y)*256+ox+(int)x]=ink;
  }
+}
+
+static void single_map_preview(u32 *pixels,const VersusMap *map)
+{
+ single_map_preview_area(pixels,map,108,66,144,106);
 }
 
 static int single_map_draw(u32 *pixels)

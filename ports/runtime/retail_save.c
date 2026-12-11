@@ -1012,7 +1012,7 @@ int port_front_wallpaper_store(unsigned wallpaper)
  return 1;
 }
 
-int port_retail_battle_read_profile(BattleSaveRecord *record,int campaign,unsigned profile,int *hard)
+int port_retail_battle_read_with_maps(BattleSaveRecord *record,int campaign,unsigned profile,int *hard,DesignMapRecord maps[2],unsigned *mask)
 {
  if(profile>=SAVE_PROFILE_COUNT)return 0;
  PortRetailSave *save;
@@ -1026,10 +1026,17 @@ int port_retail_battle_read_profile(BattleSaveRecord *record,int campaign,unsign
  int ok=(save->battle_mask&(1u<<id))!=0;
  if(ok){
   *record=save->battles[id-1];
+  if(maps)memcpy(maps,save->suspend_maps,sizeof save->suspend_maps);
+  if(mask)*mask=save->suspend_map_mask;
   if(hard)*hard=campaign==PORT_SUSPEND_CAMPAIGN && save->progress.playRecords.profiles[profile].hardMode;
  }
  free(save);
  return ok;
+}
+
+int port_retail_battle_read_profile(BattleSaveRecord *record,int campaign,unsigned profile,int *hard)
+{
+ return port_retail_battle_read_with_maps(record,campaign,profile,hard,NULL,NULL);
 }
 
 int port_retail_battle_read(BattleSaveRecord *record,int campaign)
@@ -1037,7 +1044,7 @@ int port_retail_battle_read(BattleSaveRecord *record,int campaign)
  return port_retail_battle_read_profile(record,campaign,active_profile,NULL);
 }
 
-int port_retail_battle_write(const BattleSaveRecord *record,int campaign)
+int port_retail_battle_write_with_maps(const BattleSaveRecord *record,int campaign,const DesignMapRecord maps[2],unsigned mask)
 {
  if(campaign==PORT_SUSPEND_SURVIVAL)return port_survival_progress_commit(record,1);
  PortRetailSave *save=open_retail_image();
@@ -1045,7 +1052,10 @@ int port_retail_battle_write(const BattleSaveRecord *record,int campaign)
  unsigned id=campaign==PORT_SUSPEND_WAR_ROOM?5:campaign?active_profile+2:6;
  save->battles[id-1]=*record;
  save->battle_mask|=1u<<id;
- if(campaign==PORT_SUSPEND_VERSUS)save->suspend_map_mask=0;
+ if(campaign==PORT_SUSPEND_VERSUS){
+  save->suspend_map_mask=mask;
+  if(mask && maps)memcpy(save->suspend_maps,maps,sizeof save->suspend_maps);
+ }
  save->progress.gameFlagsMid=gGameFlagsMid;
  save->progress.playRecords=gPlayRecords;
  if(campaign==PORT_SUSPEND_CAMPAIGN){
@@ -1076,6 +1086,11 @@ int port_retail_battle_write(const BattleSaveRecord *record,int campaign)
  if(ok)gPlayRecords=save->progress.playRecords;
  free(save);
  return ok;
+}
+
+int port_retail_battle_write(const BattleSaveRecord *record,int campaign)
+{
+ return port_retail_battle_write_with_maps(record,campaign,NULL,0);
 }
 
 int port_retail_design_save(unsigned slot,const DesignMapRecord *map)

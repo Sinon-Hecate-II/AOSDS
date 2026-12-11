@@ -18,6 +18,8 @@ int port_retail_save_prepare(void);
 int port_retail_battle_read(BattleSaveRecord *,int campaign);
 int port_retail_battle_read_profile(BattleSaveRecord *,int campaign,unsigned profile,int *hard);
 int port_retail_battle_write(const BattleSaveRecord *,int campaign);
+int port_retail_battle_read_with_maps(BattleSaveRecord *,int mode,unsigned profile,int *hard,DesignMapRecord maps[2],unsigned *mask);
+int port_retail_battle_write_with_maps(const BattleSaveRecord *,int mode,const DesignMapRecord maps[2],unsigned mask);
 int port_retail_design_save(unsigned,const DesignMapRecord *);
 int port_retail_save_install(const char *,unsigned);
 int port_retail_progress_load(unsigned);

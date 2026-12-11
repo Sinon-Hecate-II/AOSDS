@@ -2,7 +2,7 @@
 
 [Source index](README.md) · [Contributor guides](../README.md)
 
-[Open source](../../../ports/runtime/frontend.h) · 137 lines.
+[Open source](../../../ports/runtime/frontend.h) · 140 lines.
 
 Generated lexical navigation. Signatures and selected declarations are copied from source; call names are syntactic candidates, not a verified call graph. See the linked mode guide for behaviour and state semantics. Unknown identifiers remain unknown.
 

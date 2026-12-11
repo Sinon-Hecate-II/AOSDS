@@ -53,6 +53,12 @@ static int name_entry(void)
 int main(int argc,char **argv)
 {
  CHECK(!name_entry());
+ for(unsigned age=0;age<192;++age)for(unsigned row=0;row<20;++row){
+  unsigned phase=age%64;
+  CHECK(port_design_preview_unit_visible(age,row,20)==(phase>=22 || (age>=64 && phase==0 && row>=10)));
+ }
+ CHECK(!port_design_preview_unit_visible(64,10,21));
+ CHECK(port_design_preview_unit_visible(64,11,21));
  CHECK(!port_design_retail_entry(0,1,26).w);
  CHECK(port_design_retail_move(5,0,18,1,0)==0);
  CHECK(port_design_retail_move(0,0,18,0,-1)==12);

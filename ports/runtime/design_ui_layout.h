@@ -192,4 +192,13 @@ enum {PORT_DESIGN_INTRO_DELAY=30,PORT_DESIGN_SLOT_WAIT=2,
  PORT_DESIGN_LOAD_AFTER=PORT_DESIGN_LOAD_HOLD+PORT_DESIGN_WIPE_FRAMES+2,
  PORT_DESIGN_SAVE_EMPTY_WAIT=2,PORT_DESIGN_SAVE_OVERWRITE_WAIT=32,
  PORT_DESIGN_SAVE_AFTER=37};
+/* MapPreviewTask_Update: frames 0/1 redraw the upper/lower terrain;
+ * frame 22 restores unit dots. At rollover the lower half retains the
+ * previous dots for one frame. The first cycle starts with no dots. */
+static inline int port_design_preview_unit_visible(unsigned age,unsigned row,unsigned height)
+{
+ unsigned phase=age&63u;
+ return phase>=22 || (age>=64 && phase==0 && row>=((height+1)&~1u)/2);
+}
+
 #endif

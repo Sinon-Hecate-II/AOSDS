@@ -2,7 +2,7 @@
 
 [Source index](README.md) · [Contributor guides](../README.md)
 
-[Open source](../../../ports/runtime/battle_state.c) · 517 lines.
+[Open source](../../../ports/runtime/battle_state.c) · 549 lines.
 
 Generated lexical navigation. Signatures and selected declarations are copied from source; call names are syntactic candidates, not a verified call graph. See the linked mode guide for behaviour and state semantics. Unknown identifiers remain unknown.
 
@@ -20,40 +20,38 @@ Generated lexical navigation. Signatures and selected declarations are copied fr
 | `unsigned port_battle_campaign_second_map(unsigned map)` | [149–153](../../../ports/runtime/battle_state.c#L149-L153) | `port_battle_map_supported` |
 | `int port_battle_versus_ds_map(unsigned map)` | [154–158](../../../ports/runtime/battle_state.c#L154-L158) | `port_battle_map_supported`, `port_battle_map_players` |
 | `static void prepare_deployment(int hard_campaign)` | [159–170](../../../ports/runtime/battle_state.c#L159-L170) | `memset`, `SetupMapRules`, `Map_LoadHeaderSetup`, `Map_SetCoSelectPhase`, `port_battle_no_co_init`, `Map_LoadPredeployedUnits` |
-| `static int prepare_two_maps(unsigned main_map,unsigned second_map,int hard_campaign)` | [172–204](../../../ports/runtime/battle_state.c#L172-L204) | `port_battle_map_supported`, `port_battle_map_players`, `Screen_SetCurrentBoth`, `prepare_map`, `MapRules_SetDefaults`, `TileCodeTable_Load`, `Map_LoadIntoState`, `prepare_deployment`, `Screen_SetCurrent`, `Screen_SetCurrentGfx` |
-| `int port_battle_prepare_two_maps(unsigned main_map,unsigned second_map)` | [205–208](../../../ports/runtime/battle_state.c#L205-L208) | `prepare_two_maps` |
-| `int port_battle_prepare_hard_campaign(unsigned map_id)` | [212–221](../../../ports/runtime/battle_state.c#L212-L221) | `port_battle_map_supported`, `port_battle_campaign_second_map`, `prepare_two_maps`, `prepare_map`, `prepare_deployment` |
-| `void Map_LoadCustomIntoState(int id)` | [224](../../../ports/runtime/battle_state.c#L224) | `port_task_fault` |
-| `const void *DesignMap_GetName(u8 id)` | [225](../../../ports/runtime/battle_state.c#L225) | `port_task_fault` |
-| `u8 DesignMap_GetPlayerCount(u8 id)` | [226](../../../ports/runtime/battle_state.c#L226) | `port_task_fault` |
-| `const PortSurvivalSummary *port_survival_summary(void)` | [257](../../../ports/runtime/battle_state.c#L257) | — |
-| `int port_survival_active(void)` | [263](../../../ports/runtime/battle_state.c#L263) | — |
-| `unsigned port_survival_course_mode(void)` | [264](../../../ports/runtime/battle_state.c#L264) | — |
-| `unsigned port_survival_map_index(void)` | [265](../../../ports/runtime/battle_state.c#L265) | — |
-| `unsigned port_survival_current_map(void)` | [266](../../../ports/runtime/battle_state.c#L266) | `Survival_GetMapId` |
-| `static void survival_snapshot_progress(void)` | [267–270](../../../ports/runtime/battle_state.c#L267-L270) | `memcpy` |
-| `void port_survival_saved(void)` | [271](../../../ports/runtime/battle_state.c#L271) | `survival_snapshot_progress` |
-| `static int survival_read_checkpoint(Unk_022a7b80 *run)` | [272–281](../../../ports/runtime/battle_state.c#L272-L281) | `port_survival_progress_read`, `Survival_GetModeBudget`, `Survival_GetMapCount`, `port_battle_save_map_for`, `Survival_GetMapId` |
-| `int port_survival_can_resume(void)` | [282](../../../ports/runtime/battle_state.c#L282) | `survival_read_checkpoint` |
-| `int port_survival_resume(void)` | [283–288](../../../ports/runtime/battle_state.c#L283-L288) | `survival_read_checkpoint`, `survival_snapshot_progress` |
-| `int port_survival_save_battle(const BattleSaveRecord *battle)` | [289–296](../../../ports/runtime/battle_state.c#L289-L296) | `port_survival_progress_commit`, `port_survival_saved` |
-| `int port_survival_start(unsigned mode)` | [297–304](../../../ports/runtime/battle_state.c#L297-L304) | `GameFlag_IsSet`, `survival_snapshot_progress`, `memset`, `Survival_GetModeBudget` |
-| `void port_survival_abandon(void)` | [305–310](../../../ports/runtime/battle_state.c#L305-L310) | `memcpy`, `port_campaign_reset` |
-| `unsigned port_survival_remaining(void)` | [311–317](../../../ports/runtime/battle_state.c#L311-L317) | `port_match_finished`, `Survival_GetTimeLeft`, `Survival_GetMapCost` |
-| `void port_survival_tick(void)` | [318–320](../../../ports/runtime/battle_state.c#L318-L320) | `port_campaign_busy`, `port_match_finished`, `Counter_IncrementCapped` |
-| `int port_survival_budget_spent(void)` | [321](../../../ports/runtime/battle_state.c#L321) | `Survival_IsBudgetSpent` |
-| `int port_survival_prepare(void)` | [322–357](../../../ports/runtime/battle_state.c#L322-L357) | `port_survival_current_map`, `port_battle_map_supported`, `port_battle_prepare`, `memset`, `SetupMapRules`, `Map_LoadHeaderSetup`, `port_battle_no_co_init`, `port_co_set_pair`, `Map_LoadPredeployedUnits`, `Map_AddBlockedObject`, `Map_FindObjectCovering`, `MAP_TILE_TERRAIN`, `MAP_TILE_AT`, `Map_CountPlayerProperties`, `CurrentPlayer_SyncState` |
-| `static void survival_record_win(void)` | [360–377](../../../ports/runtime/battle_state.c#L360-L377) | `Survival_GetRecordIndex`, `memcpy` |
-| `int port_survival_finish(unsigned winner)` | [378–407](../../../ports/runtime/battle_state.c#L378-L407) | `port_match_finished`, `BattleScore_Compute`, `PlayRecords_AddCoins`, `survival_record_win`, `Survival_RecordMapResult`, `Survival_GetMapCount`, `GameFlag_Set`, `Survival_GetGrade`, `Survival_GetExperienceBonus`, `Survival_SaveRecord`, `Survival_AwardCoExperience`, `port_survival_progress_commit`, `survival_snapshot_progress` |
-| `int port_war_setup_active(void)` | [409](../../../ports/runtime/battle_state.c#L409) | — |
-| `int port_war_co_available(unsigned co)` | [410](../../../ports/runtime/battle_state.c#L410) | — |
-| `unsigned port_war_second_map(unsigned map)` | [411–415](../../../ports/runtime/battle_state.c#L411-L415) | `port_battle_map_supported`, `port_battle_map_players` |
-| `int port_war_requires_partner(void)` | [416](../../../ports/runtime/battle_state.c#L416) | — |
-| `unsigned port_war_setup_partner(void)` | [417–419](../../../ports/runtime/battle_state.c#L417-L419) | — |
-| `int port_war_choose_cos(unsigned co,unsigned partner)` | [420–429](../../../ports/runtime/battle_state.c#L420-L429) | `port_war_setup_active`, `port_war_co_available`, `port_war_requires_partner`, `port_co_set_pair` |
-| `int port_war_prepare(unsigned map,unsigned rules)` | [430–473](../../../ports/runtime/battle_state.c#L430-L473) | `port_battle_map_supported`, `port_war_second_map`, `port_battle_prepare_two_maps`, `port_battle_prepare`, `memset`, `SetupMapRules`, `SetMapWeather`, `Map_LoadHeaderSetup`, `port_battle_no_co_init`, `port_co_set_pair`, `port_war_co_available`, `Map_LoadPredeployedUnits`, `Map_CountPlayerProperties`, `CurrentPlayer_SyncState` |
-| `int port_war_deploy(void)` | [474–494](../../../ports/runtime/battle_state.c#L474-L494) | `port_war_setup_active`, `port_war_requires_partner`, `port_war_setup_partner`, `Survival_LoadFunds`, `port_match_start`, `port_turn_start_battle`, `port_survival_events_begin`, `port_task_fault`, `port_war_skill_apply`, `port_two_front_begin` |
-| `int port_war_record_result(unsigned winner)` | [495–517](../../../ports/runtime/battle_state.c#L495-L517) | `BattleScore_Compute`, `BattleResults_AwardExperience`, `PlayRecords_AddCoins`, `port_war_progress_finish`, `port_battle_save_clear_war`, `port_diagnostic` |
+| `static int prepare_two_maps(unsigned main_map,unsigned second_map,int hard_campaign)` | [172–205](../../../ports/runtime/battle_state.c#L172-L205) | `port_battle_map_supported`, `port_battle_map_players`, `Screen_SetCurrentBoth`, `prepare_map`, `MapRules_SetDefaults`, `TileCodeTable_Load`, `Map_LoadIntoState`, `prepare_deployment`, `Screen_SetCurrent`, `Screen_SetCurrentGfx` |
+| `int port_battle_prepare_two_maps(unsigned main_map,unsigned second_map)` | [206–209](../../../ports/runtime/battle_state.c#L206-L209) | `prepare_two_maps` |
+| `int port_battle_prepare_hard_campaign(unsigned map_id)` | [213–222](../../../ports/runtime/battle_state.c#L213-L222) | `port_battle_map_supported`, `port_battle_campaign_second_map`, `prepare_two_maps`, `prepare_map`, `prepare_deployment` |
+| `void Map_LoadCustomIntoState(int id)` | [227–258](../../../ports/runtime/battle_state.c#L227-L258) | `port_custom_map_record`, `port_task_fault`, `MAP_TILE_OWNER`, `MAP_TILE_TERRAIN`, `port_battle_apply_design_cells`, `memset`, `memcpy`, `Camera_ResetToPreset0` |
+| `const PortSurvivalSummary *port_survival_summary(void)` | [289](../../../ports/runtime/battle_state.c#L289) | — |
+| `int port_survival_active(void)` | [295](../../../ports/runtime/battle_state.c#L295) | — |
+| `unsigned port_survival_course_mode(void)` | [296](../../../ports/runtime/battle_state.c#L296) | — |
+| `unsigned port_survival_map_index(void)` | [297](../../../ports/runtime/battle_state.c#L297) | — |
+| `unsigned port_survival_current_map(void)` | [298](../../../ports/runtime/battle_state.c#L298) | `Survival_GetMapId` |
+| `static void survival_snapshot_progress(void)` | [299–302](../../../ports/runtime/battle_state.c#L299-L302) | `memcpy` |
+| `void port_survival_saved(void)` | [303](../../../ports/runtime/battle_state.c#L303) | `survival_snapshot_progress` |
+| `static int survival_read_checkpoint(Unk_022a7b80 *run)` | [304–313](../../../ports/runtime/battle_state.c#L304-L313) | `port_survival_progress_read`, `Survival_GetModeBudget`, `Survival_GetMapCount`, `port_battle_save_map_for`, `Survival_GetMapId` |
+| `int port_survival_can_resume(void)` | [314](../../../ports/runtime/battle_state.c#L314) | `survival_read_checkpoint` |
+| `int port_survival_resume(void)` | [315–320](../../../ports/runtime/battle_state.c#L315-L320) | `survival_read_checkpoint`, `survival_snapshot_progress` |
+| `int port_survival_save_battle(const BattleSaveRecord *battle)` | [321–328](../../../ports/runtime/battle_state.c#L321-L328) | `port_survival_progress_commit`, `port_survival_saved` |
+| `int port_survival_start(unsigned mode)` | [329–336](../../../ports/runtime/battle_state.c#L329-L336) | `GameFlag_IsSet`, `survival_snapshot_progress`, `memset`, `Survival_GetModeBudget` |
+| `void port_survival_abandon(void)` | [337–342](../../../ports/runtime/battle_state.c#L337-L342) | `memcpy`, `port_campaign_reset` |
+| `unsigned port_survival_remaining(void)` | [343–349](../../../ports/runtime/battle_state.c#L343-L349) | `port_match_finished`, `Survival_GetTimeLeft`, `Survival_GetMapCost` |
+| `void port_survival_tick(void)` | [350–352](../../../ports/runtime/battle_state.c#L350-L352) | `port_campaign_busy`, `port_match_finished`, `Counter_IncrementCapped` |
+| `int port_survival_budget_spent(void)` | [353](../../../ports/runtime/battle_state.c#L353) | `Survival_IsBudgetSpent` |
+| `int port_survival_prepare(void)` | [354–389](../../../ports/runtime/battle_state.c#L354-L389) | `port_survival_current_map`, `port_battle_map_supported`, `port_battle_prepare`, `memset`, `SetupMapRules`, `Map_LoadHeaderSetup`, `port_battle_no_co_init`, `port_co_set_pair`, `Map_LoadPredeployedUnits`, `Map_AddBlockedObject`, `Map_FindObjectCovering`, `MAP_TILE_TERRAIN`, `MAP_TILE_AT`, `Map_CountPlayerProperties`, `CurrentPlayer_SyncState` |
+| `static void survival_record_win(void)` | [392–409](../../../ports/runtime/battle_state.c#L392-L409) | `Survival_GetRecordIndex`, `memcpy` |
+| `int port_survival_finish(unsigned winner)` | [410–439](../../../ports/runtime/battle_state.c#L410-L439) | `port_match_finished`, `BattleScore_Compute`, `PlayRecords_AddCoins`, `survival_record_win`, `Survival_RecordMapResult`, `Survival_GetMapCount`, `GameFlag_Set`, `Survival_GetGrade`, `Survival_GetExperienceBonus`, `Survival_SaveRecord`, `Survival_AwardCoExperience`, `port_survival_progress_commit`, `survival_snapshot_progress` |
+| `int port_war_setup_active(void)` | [441](../../../ports/runtime/battle_state.c#L441) | — |
+| `int port_war_co_available(unsigned co)` | [442](../../../ports/runtime/battle_state.c#L442) | — |
+| `unsigned port_war_second_map(unsigned map)` | [443–447](../../../ports/runtime/battle_state.c#L443-L447) | `port_battle_map_supported`, `port_battle_map_players` |
+| `int port_war_requires_partner(void)` | [448](../../../ports/runtime/battle_state.c#L448) | — |
+| `unsigned port_war_setup_partner(void)` | [449–451](../../../ports/runtime/battle_state.c#L449-L451) | — |
+| `int port_war_choose_cos(unsigned co,unsigned partner)` | [452–461](../../../ports/runtime/battle_state.c#L452-L461) | `port_war_setup_active`, `port_war_co_available`, `port_war_requires_partner`, `port_co_set_pair` |
+| `int port_war_prepare(unsigned map,unsigned rules)` | [462–505](../../../ports/runtime/battle_state.c#L462-L505) | `port_battle_map_supported`, `port_war_second_map`, `port_battle_prepare_two_maps`, `port_battle_prepare`, `memset`, `SetupMapRules`, `SetMapWeather`, `Map_LoadHeaderSetup`, `port_battle_no_co_init`, `port_co_set_pair`, `port_war_co_available`, `Map_LoadPredeployedUnits`, `Map_CountPlayerProperties`, `CurrentPlayer_SyncState` |
+| `int port_war_deploy(void)` | [506–526](../../../ports/runtime/battle_state.c#L506-L526) | `port_war_setup_active`, `port_war_requires_partner`, `port_war_setup_partner`, `Survival_LoadFunds`, `port_match_start`, `port_turn_start_battle`, `port_survival_events_begin`, `port_task_fault`, `port_war_skill_apply`, `port_two_front_begin` |
+| `int port_war_record_result(unsigned winner)` | [527–549](../../../ports/runtime/battle_state.c#L527-L549) | `BattleScore_Compute`, `BattleResults_AwardExperience`, `PlayRecords_AddCoins`, `port_war_progress_finish`, `port_battle_save_clear_war`, `port_diagnostic` |
 
 ## File-scope declaration landmarks
 
@@ -68,14 +66,14 @@ The declaration excerpt is intentionally truncated; consult the linked source fo
 | `static int design_battle` | [51](../../../ports/runtime/battle_state.c#L51) | `static int design_battle;` |
 | `unsigned width` | [66](../../../ports/runtime/battle_state.c#L66) | `unsigned width,unsigned height)` |
 | `unsigned terrain_count` | [82](../../../ports/runtime/battle_state.c#L82) | `unsigned terrain_count,unsigned width,unsigned height)` |
-| `extern Unk_022a7b80 data_022a7b80` | [241](../../../ports/runtime/battle_state.c#L241) | `extern Unk_022a7b80 data_022a7b80;` |
-| `static int survival_session` | [255](../../../ports/runtime/battle_state.c#L255) | `static int survival_session,survival_waiting;` |
-| `static PortSurvivalSummary survival_summary` | [256](../../../ports/runtime/battle_state.c#L256) | `static PortSurvivalSummary survival_summary;` |
-| `static PlayRecords survival_original_records` | [258](../../../ports/runtime/battle_state.c#L258) | `static PlayRecords survival_original_records;` |
-| `static SaveGameFlagsMid survival_original_flags` | [259](../../../ports/runtime/battle_state.c#L259) | `static SaveGameFlagsMid survival_original_flags;` |
-| `extern u8 gGameFlagsLow[GAME_FLAGS_LOW_SIZE]` | [260](../../../ports/runtime/battle_state.c#L260) | `extern u8 gGameFlagsLow[GAME_FLAGS_LOW_SIZE];` |
-| `static u8 survival_original_low[GAME_FLAGS_LOW_SIZE]` | [261](../../../ports/runtime/battle_state.c#L261) | `static u8 survival_original_low[GAME_FLAGS_LOW_SIZE];` |
-| `static Unk_022a7b80 survival_original_run` | [262](../../../ports/runtime/battle_state.c#L262) | `static Unk_022a7b80 survival_original_run;` |
+| `extern Unk_022a7b80 data_022a7b80` | [273](../../../ports/runtime/battle_state.c#L273) | `extern Unk_022a7b80 data_022a7b80;` |
+| `static int survival_session` | [287](../../../ports/runtime/battle_state.c#L287) | `static int survival_session,survival_waiting;` |
+| `static PortSurvivalSummary survival_summary` | [288](../../../ports/runtime/battle_state.c#L288) | `static PortSurvivalSummary survival_summary;` |
+| `static PlayRecords survival_original_records` | [290](../../../ports/runtime/battle_state.c#L290) | `static PlayRecords survival_original_records;` |
+| `static SaveGameFlagsMid survival_original_flags` | [291](../../../ports/runtime/battle_state.c#L291) | `static SaveGameFlagsMid survival_original_flags;` |
+| `extern u8 gGameFlagsLow[GAME_FLAGS_LOW_SIZE]` | [292](../../../ports/runtime/battle_state.c#L292) | `extern u8 gGameFlagsLow[GAME_FLAGS_LOW_SIZE];` |
+| `static u8 survival_original_low[GAME_FLAGS_LOW_SIZE]` | [293](../../../ports/runtime/battle_state.c#L293) | `static u8 survival_original_low[GAME_FLAGS_LOW_SIZE];` |
+| `static Unk_022a7b80 survival_original_run` | [294](../../../ports/runtime/battle_state.c#L294) | `static Unk_022a7b80 survival_original_run;` |
 
 ## Selected local variable landmarks
 
@@ -85,19 +83,20 @@ These are lexical declaration candidates, not exhaustive variable documentation.
 - `port_battle_apply_design_terrain` ([81–106](../../../ports/runtime/battle_state.c#L81-L106)): `u16 codes[32]` ([84](../../../ports/runtime/battle_state.c#L84)); `unsigned code` ([91](../../../ports/runtime/battle_state.c#L91))
 - `port_battle_campaign_second_map` ([149–153](../../../ports/runtime/battle_state.c#L149-L153)): `unsigned second` ([151](../../../ports/runtime/battle_state.c#L151))
 - `port_battle_versus_ds_map` ([154–158](../../../ports/runtime/battle_state.c#L154-L158)): `unsigned category` ([156](../../../ports/runtime/battle_state.c#L156))
-- `prepare_two_maps` ([172–204](../../../ports/runtime/battle_state.c#L172-L204)): `Unk_02080440 *saved` ([173](../../../ports/runtime/battle_state.c#L173)); `Unk_027c0280 *saved_gfx` ([174](../../../ports/runtime/battle_state.c#L174)); `unsigned i` ([175](../../../ports/runtime/battle_state.c#L175))
-- `port_battle_prepare_hard_campaign` ([212–221](../../../ports/runtime/battle_state.c#L212-L221)): `unsigned second` ([216](../../../ports/runtime/battle_state.c#L216))
-- `survival_read_checkpoint` ([272–281](../../../ports/runtime/battle_state.c#L272-L281)): `int battle` ([273](../../../ports/runtime/battle_state.c#L273))
-- `port_survival_can_resume` ([282](../../../ports/runtime/battle_state.c#L282)): `Unk_022a7b80 run` ([282](../../../ports/runtime/battle_state.c#L282))
-- `port_survival_resume` ([283–288](../../../ports/runtime/battle_state.c#L283-L288)): `Unk_022a7b80 run` ([284](../../../ports/runtime/battle_state.c#L284)); `int kind` ([284](../../../ports/runtime/battle_state.c#L284))
-- `port_survival_save_battle` ([289–296](../../../ports/runtime/battle_state.c#L289-L296)): `Unk_022a7b80 before` ([291](../../../ports/runtime/battle_state.c#L291))
-- `port_survival_start` ([297–304](../../../ports/runtime/battle_state.c#L297-L304)): `static const unsigned unlock[]` ([298](../../../ports/runtime/battle_state.c#L298))
-- `port_survival_remaining` ([311–317](../../../ports/runtime/battle_state.c#L311-L317)): `unsigned cost` ([316](../../../ports/runtime/battle_state.c#L316))
-- `port_survival_prepare` ([322–357](../../../ports/runtime/battle_state.c#L322-L357)): `unsigned map` ([323](../../../ports/runtime/battle_state.c#L323)); `const MapHeader *h` ([325](../../../ports/runtime/battle_state.c#L325)); `unsigned objects` ([344](../../../ports/runtime/battle_state.c#L344))
-- `survival_record_win` ([360–377](../../../ports/runtime/battle_state.c#L360-L377)): `unsigned mode` ([361](../../../ports/runtime/battle_state.c#L361)); `u32 words[3]` ([363](../../../ports/runtime/battle_state.c#L363)); `const Player *p` ([364](../../../ports/runtime/battle_state.c#L364)); `unsigned co` ([365](../../../ports/runtime/battle_state.c#L365)); `unsigned value` ([366](../../../ports/runtime/battle_state.c#L366)); `unsigned value` ([369](../../../ports/runtime/battle_state.c#L369)); `unsigned value` ([372](../../../ports/runtime/battle_state.c#L372))
-- `port_survival_finish` ([378–407](../../../ports/runtime/battle_state.c#L378-L407)): `PlayRecords previous` ([380](../../../ports/runtime/battle_state.c#L380)); `SaveGameFlagsMid flags` ([380](../../../ports/runtime/battle_state.c#L380)); `Unk_022a7b80 run` ([380](../../../ports/runtime/battle_state.c#L380)); `unsigned mode` ([382](../../../ports/runtime/battle_state.c#L382)); `static const unsigned counters[]` ([382](../../../ports/runtime/battle_state.c#L382)); `unsigned complete` ([385](../../../ports/runtime/battle_state.c#L385)); `int next` ([388](../../../ports/runtime/battle_state.c#L388)); `PortSurvivalSummary summary` ([389](../../../ports/runtime/battle_state.c#L389))
-- `port_war_second_map` ([411–415](../../../ports/runtime/battle_state.c#L411-L415)): `unsigned second` ([413](../../../ports/runtime/battle_state.c#L413))
-- `port_war_choose_cos` ([420–429](../../../ports/runtime/battle_state.c#L420-L429)): `unsigned old` ([425](../../../ports/runtime/battle_state.c#L425)); `int ok` ([426](../../../ports/runtime/battle_state.c#L426))
-- `port_war_prepare` ([430–473](../../../ports/runtime/battle_state.c#L430-L473)): `const MapHeader *h` ([432](../../../ports/runtime/battle_state.c#L432)); `unsigned second` ([432](../../../ports/runtime/battle_state.c#L432)); `const MapHeader *sh` ([447](../../../ports/runtime/battle_state.c#L447))
-- `port_war_deploy` ([474–494](../../../ports/runtime/battle_state.c#L474-L494)): `Player *p` ([476](../../../ports/runtime/battle_state.c#L476)); `unsigned linked` ([476](../../../ports/runtime/battle_state.c#L476))
-- `port_war_record_result` ([495–517](../../../ports/runtime/battle_state.c#L495-L517)): `unsigned map` ([497](../../../ports/runtime/battle_state.c#L497)); `PlayRecords previous` ([499](../../../ports/runtime/battle_state.c#L499)); `WarRoomRecord *table` ([502](../../../ports/runtime/battle_state.c#L502)); `unsigned score` ([503](../../../ports/runtime/battle_state.c#L503)); `u32 *counter` ([511](../../../ports/runtime/battle_state.c#L511))
+- `prepare_two_maps` ([172–205](../../../ports/runtime/battle_state.c#L172-L205)): `Unk_02080440 *saved` ([173](../../../ports/runtime/battle_state.c#L173)); `Unk_027c0280 *saved_gfx` ([174](../../../ports/runtime/battle_state.c#L174)); `unsigned i` ([175](../../../ports/runtime/battle_state.c#L175))
+- `port_battle_prepare_hard_campaign` ([213–222](../../../ports/runtime/battle_state.c#L213-L222)): `unsigned second` ([217](../../../ports/runtime/battle_state.c#L217))
+- `Map_LoadCustomIntoState` ([227–258](../../../ports/runtime/battle_state.c#L227-L258)): `const DesignMapRecord *r` ([229](../../../ports/runtime/battle_state.c#L229)); `u8 tiles[600]` ([231](../../../ports/runtime/battle_state.c#L231)); `unsigned count` ([231](../../../ports/runtime/battle_state.c#L231)); `extern s8 Ov000_gUrbanTerrain[]` ([232](../../../ports/runtime/battle_state.c#L232)); `unsigned tile` ([234](../../../ports/runtime/battle_state.c#L234))
+- `survival_read_checkpoint` ([304–313](../../../ports/runtime/battle_state.c#L304-L313)): `int battle` ([305](../../../ports/runtime/battle_state.c#L305))
+- `port_survival_can_resume` ([314](../../../ports/runtime/battle_state.c#L314)): `Unk_022a7b80 run` ([314](../../../ports/runtime/battle_state.c#L314))
+- `port_survival_resume` ([315–320](../../../ports/runtime/battle_state.c#L315-L320)): `Unk_022a7b80 run` ([316](../../../ports/runtime/battle_state.c#L316)); `int kind` ([316](../../../ports/runtime/battle_state.c#L316))
+- `port_survival_save_battle` ([321–328](../../../ports/runtime/battle_state.c#L321-L328)): `Unk_022a7b80 before` ([323](../../../ports/runtime/battle_state.c#L323))
+- `port_survival_start` ([329–336](../../../ports/runtime/battle_state.c#L329-L336)): `static const unsigned unlock[]` ([330](../../../ports/runtime/battle_state.c#L330))
+- `port_survival_remaining` ([343–349](../../../ports/runtime/battle_state.c#L343-L349)): `unsigned cost` ([348](../../../ports/runtime/battle_state.c#L348))
+- `port_survival_prepare` ([354–389](../../../ports/runtime/battle_state.c#L354-L389)): `unsigned map` ([355](../../../ports/runtime/battle_state.c#L355)); `const MapHeader *h` ([357](../../../ports/runtime/battle_state.c#L357)); `unsigned objects` ([376](../../../ports/runtime/battle_state.c#L376))
+- `survival_record_win` ([392–409](../../../ports/runtime/battle_state.c#L392-L409)): `unsigned mode` ([393](../../../ports/runtime/battle_state.c#L393)); `u32 words[3]` ([395](../../../ports/runtime/battle_state.c#L395)); `const Player *p` ([396](../../../ports/runtime/battle_state.c#L396)); `unsigned co` ([397](../../../ports/runtime/battle_state.c#L397)); `unsigned value` ([398](../../../ports/runtime/battle_state.c#L398)); `unsigned value` ([401](../../../ports/runtime/battle_state.c#L401)); `unsigned value` ([404](../../../ports/runtime/battle_state.c#L404))
+- `port_survival_finish` ([410–439](../../../ports/runtime/battle_state.c#L410-L439)): `PlayRecords previous` ([412](../../../ports/runtime/battle_state.c#L412)); `SaveGameFlagsMid flags` ([412](../../../ports/runtime/battle_state.c#L412)); `Unk_022a7b80 run` ([412](../../../ports/runtime/battle_state.c#L412)); `unsigned mode` ([414](../../../ports/runtime/battle_state.c#L414)); `static const unsigned counters[]` ([414](../../../ports/runtime/battle_state.c#L414)); `unsigned complete` ([417](../../../ports/runtime/battle_state.c#L417)); `int next` ([420](../../../ports/runtime/battle_state.c#L420)); `PortSurvivalSummary summary` ([421](../../../ports/runtime/battle_state.c#L421))
+- `port_war_second_map` ([443–447](../../../ports/runtime/battle_state.c#L443-L447)): `unsigned second` ([445](../../../ports/runtime/battle_state.c#L445))
+- `port_war_choose_cos` ([452–461](../../../ports/runtime/battle_state.c#L452-L461)): `unsigned old` ([457](../../../ports/runtime/battle_state.c#L457)); `int ok` ([458](../../../ports/runtime/battle_state.c#L458))
+- `port_war_prepare` ([462–505](../../../ports/runtime/battle_state.c#L462-L505)): `const MapHeader *h` ([464](../../../ports/runtime/battle_state.c#L464)); `unsigned second` ([464](../../../ports/runtime/battle_state.c#L464)); `const MapHeader *sh` ([479](../../../ports/runtime/battle_state.c#L479))
+- `port_war_deploy` ([506–526](../../../ports/runtime/battle_state.c#L506-L526)): `Player *p` ([508](../../../ports/runtime/battle_state.c#L508)); `unsigned linked` ([508](../../../ports/runtime/battle_state.c#L508))
+- `port_war_record_result` ([527–549](../../../ports/runtime/battle_state.c#L527-L549)): `unsigned map` ([529](../../../ports/runtime/battle_state.c#L529)); `PlayRecords previous` ([531](../../../ports/runtime/battle_state.c#L531)); `WarRoomRecord *table` ([534](../../../ports/runtime/battle_state.c#L534)); `unsigned score` ([535](../../../ports/runtime/battle_state.c#L535)); `u32 *counter` ([543](../../../ports/runtime/battle_state.c#L543))
